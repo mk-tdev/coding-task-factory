@@ -117,3 +117,12 @@ def test_late_infrastructure_failure_keeps_the_task_pending(contract, matrix):
     report = evaluate(contract, matrix)
     assert report.gates["F8"].outcome == "infrastructure_error"
     assert report.decision == "pending"
+
+
+def test_candidate_cannot_skip_an_original_passing_check(contract, matrix):
+    results = matrix[4]
+    for label in ("reference-0/regression", "reference-1/regression"):
+        previous = results[label]
+        tests = [updated(previous.tests[0], status="skipped"), previous.tests[1]]
+        results[label] = updated(previous, tests=tests, passed=1, skipped=1)
+    assert evaluate(contract, matrix).gates["F1"].outcome == "fail"

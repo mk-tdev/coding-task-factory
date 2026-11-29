@@ -5,7 +5,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -14,9 +14,11 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv run task-factory sandbox prepare --pull
+      - run: uv venv .harbor025-venv && uv pip install --python .harbor025-venv/bin/python -r tools/harbor025-requirements.txt
       - run: uv run pytest -q
         env:
           TASK_FACTORY_DOCKER_TESTS: '1'
+          TASK_FACTORY_HARBOR025: '${{ github.workspace }}/.harbor025-venv/bin/harbor'
       - run: uv run task-factory demo --destination artifacts/demo
       - run: uv venv .harbor-venv && uv pip install --python .harbor-venv/bin/python -r tools/harbor-requirements.txt
       - run: uv run task-factory verify-package --tasks artifacts/demo/tasks --destination artifacts/harbor-check --harbor .harbor-venv/bin/harbor

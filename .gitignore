@@ -12,4 +12,5 @@ build/
 !.env.example
 artifacts/
 .harbor-venv/
+.harbor025-venv/
 

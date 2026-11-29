@@ -42,6 +42,7 @@ class CampaignTask(ContractModel):
     repository_id: Identifier
     brief: Text
     seed_parent: str | None = None
+    context_paths: list[Text] = Field(default_factory=list)
 
 
 class CampaignSpec(ContractModel):
@@ -51,7 +52,7 @@ class CampaignSpec(ContractModel):
     repositories: list[CampaignRepository] = Field(min_length=1)
     tasks: list[CampaignTask] = Field(min_length=1, max_length=100)
     limits: CampaignLimits = Field(default_factory=CampaignLimits)
-    image: Text = "python:3.12-slim"
+    image: Text = DEFAULT_IMAGE
     export_image: Text = DEFAULT_IMAGE
     verify_harbor: bool = True
 
@@ -83,17 +84,22 @@ def resolve_manifest(path: Path):
     settings = (path.parent / spec.provider_settings).resolve()
     seeds = {item.name: (path.parent / item.seed_parent).resolve() for item in spec.tasks if item.seed_parent}
     hashes = {"manifest": digest(canonical_bytes(spec)), "provider_settings": digest(settings.read_bytes())}
+    submission_repositories = []
     for item in spec.repositories:
         config, snapshot, _ = read_repository(repositories[item.repository_id])
+        if config.submission:
+            submission_repositories.append(item.repository_id)
         if config.repository_id != item.repository_id or snapshot.tree_sha256 != item.tree_sha256:
             raise StoreError("campaign repository identity or pinned source hash mismatch")
         hashes["repository-" + item.repository_id] = digest(canonical_bytes(directory_manifest(repositories[item.repository_id])))
+    if submission_repositories and (len(spec.repositories) != 1 or len(spec.tasks) != 5):
+        raise StoreError("submission campaigns require five tasks from exactly one designated repository")
     for name, seed in seeds.items():
         hashes["seed-" + name] = digest(seed.read_bytes())
     # Fail closed on resume after implementation changes, before any new calls.
     for module in ("campaign.py", "generation.py", "repair.py", "repository.py", "models.py", "edits.py",
                    "acceptance.py", "sandbox.py", "reports.py", "storage.py", "serialization.py", "exporter.py",
-                   "harbor.py", "codex_provider.py", "fixtures.py", "harness/unittest_driver.py"):
+                   "harbor.py", "codex_provider.py", "fixtures.py", "harness/unittest_driver.py", "harness/pytest_driver.py", "harness/pytest_score.py"):
         hashes["implementation-" + module] = digest((Path(__file__).parent / module).read_bytes())
     return spec, repositories, settings, seeds, hashes
 
@@ -334,7 +340,7 @@ def process_task(campaign, task, provider, seeds):
             record["status"] = "running"
             campaign.save()
             generation = construct(campaign.store, repository, directory / "construction", selected,
-                                   brief=task.brief, config_path=directory / "factory.json")
+                                   brief=task.brief, config_path=directory / "factory.json", context_paths=task.context_paths or None)
             attempt["generation"] = generation
             attempt["phase"] = "validation"
             campaign.save()
@@ -406,7 +412,7 @@ def process_task(campaign, task, provider, seeds):
                 ArtifactRef.model_validate(entry["response"])))
                 for entry in ledger["calls"]}
             request = {"stage": "diagnose", "instructions": DIAGNOSE,
-                "context": {"repository": profile(repository), "artifacts": outputs, "evidence": failure_context(report)},
+                "context": {"repository": profile(repository, task.context_paths or None), "artifacts": outputs, "evidence": failure_context(report)},
                 "output_schema": RepairDiagnosis.model_json_schema()}
             output, _ = provider.complete("diagnose", request, RepairDiagnosis, campaign.remaining())
             attempt["diagnosis"] = output

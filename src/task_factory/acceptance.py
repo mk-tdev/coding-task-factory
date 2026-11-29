@@ -22,7 +22,7 @@ from task_factory.models import (
 from task_factory.patches import apply_text_patch
 from task_factory.repository import is_regression_path
 from task_factory.reports import normalize
-from task_factory.sandbox import Capture, DockerRunner, SandboxExecution, unittest_command
+from task_factory.sandbox import Capture, DockerRunner, SandboxExecution, unittest_command, test_command
 from task_factory.serialization import atomic_write, canonical_bytes, digest
 from task_factory.storage import RunStore, StoreError, now
 
@@ -136,6 +136,10 @@ def assess(contract: TaskContract, case: FixtureCase, mapping: dict[str, list[st
             regression_inventory if key.endswith("/regression") else requirement_inventory)
         for key in inventory_keys
     )
+    baseline_skips = {test.test_id for test in executions["baseline-0/regression"].tests if test.status == "skipped"} if "baseline-0/regression" in executions else set()
+    inventories_preserved = inventories_preserved and all(
+        {test.test_id for test in executions[key].tests if test.status == "skipped"} == baseline_skips
+        for key in keys(baseline + reference + ["alternative", "removal"], "regression") if key in executions)
     ids = {item.id for item in contract.requirements + contract.compatibility_requirements}
     mapped_ids = {test for tests in mapping.values() for test in tests}
     gate("F0", provenance_ok, "Fixture identity, base hash, and frozen source provenance agree")
@@ -163,7 +167,7 @@ def assess(contract: TaskContract, case: FixtureCase, mapping: dict[str, list[st
         result = executions.get(check)
         targets = set(mapping.get(variant.requirement, []))
         variants_valid = variants_valid and passed(build) and result is not None and result.outcome == "failed" and any(
-            test.test_id in targets and variant.expected_failed_test in (test.test_id, test.test_id.split(".")[-1])
+            test.test_id in targets and variant.expected_failed_test in (test.test_id, test.test_id.split("::")[-1].split("[")[0].split(".")[-1])
             and any(diagnostic.exception_type == "AssertionError" for diagnostic in test.diagnostics)
             for test in result.tests
         )
@@ -234,7 +238,7 @@ def validate_fixture(store: RunStore, fixture: Path, case_dir: Path, *,
             names.update(_freeze_tree(store, run_id, case_dir, prefix + "-case", frozen / "case"))
             # Fingerprint the implementation as well as the task assets.
             for module in ("acceptance.py", "models.py", "patches.py", "reports.py", "sandbox.py",
-                           "serialization.py", "storage.py", "fixtures.py", "repository.py", "harness/unittest_driver.py"):
+                           "serialization.py", "storage.py", "fixtures.py", "repository.py", "harness/unittest_driver.py", "harness/pytest_driver.py"):
                 name = "implementation-" + module.replace("/", "-").replace(".", "-")
                 bound = store.bind_input(run_id, name, Path(__file__).parent / module)
                 names[name] = bound.inputs[name].artifact.sha256
@@ -249,18 +253,25 @@ def validate_fixture(store: RunStore, fixture: Path, case_dir: Path, *,
                 raise StoreError("invalid requirement-to-test mapping")
             argv = config.regression.argv
             if ((not general and not config.development_fixture) or config.language != "python"
-                    or config.install or config.build or config.report_format != "unittest"
-                    or len(argv) != 7 or argv[:4] != ["python", "-m", "unittest", "discover"]
-                    or argv[4] != "-s" or argv[6] != "-v" or config.regression.cwd != "."):
+                    or config.install or config.build or config.report_format not in ("unittest", "pytest")
+                    or (config.report_format == "unittest" and (len(argv) != 7 or argv[:4] != ["python", "-m", "unittest", "discover"]
+                        or argv[4] != "-s" or argv[6] != "-v"))
+                    or (config.report_format == "pytest" and (argv != ["python", "-m", "pytest", "tests"] or not config.runtime_image))
+                    or config.regression.cwd != "."):
                 raise StoreError("this adapter supports dependency-free Python/unittest repositories only")
             if config.development_fixture != case.development_only:
                 raise StoreError("case and repository development scope disagree")
             local = general and not config.development_fixture
-            test_dir = relative_path(argv[5], allow_root=True)
+            if config.submission and (contract.task_kind == "bug_fix" or not snapshot.commit or len(snapshot.commit) != 40):
+                raise StoreError("submission tasks require a real Git commit and feature/behavior-change scope")
+            test_dir = relative_path("tests" if config.report_format == "pytest" else argv[5], allow_root=True)
             if any(not path.endswith(".py") or is_regression_path(path, test_dir)
                    or not (repo / path).is_file() for path in contract.allowed_change_scope):
                 raise StoreError("change scope must contain existing Python implementation files outside regression tests")
             settings = settings or (runner.settings if runner else SandboxSettings(timeout_seconds=state.config.timeouts.command_seconds))
+            if config.report_format == "pytest":
+                settings = settings.model_copy(update={"image": config.runtime_image, "memory_mb": max(512, settings.memory_mb),
+                                                       "pids_limit": max(256, settings.pids_limit)})
             if runner is not None and runner.settings != settings:
                 raise StoreError("provided runner settings disagree with the recorded sandbox settings")
             runner = runner or DockerRunner(settings)
@@ -299,10 +310,10 @@ def validate_fixture(store: RunStore, fixture: Path, case_dir: Path, *,
                     raw = runner.run(source, command, checks=checks if report else None, test_report=report,
                                      timeout=min(settings.timeout_seconds, state.config.timeouts.command_seconds,
                                                  deadline - time.monotonic()))
-                executions[label] = normalize(raw, purpose, store)
+                executions[label] = normalize(raw, purpose, store, allow_skips=config.report_format == "pytest")
             def suites(label, source):
-                observe(label + "/regression", source, unittest_command(discover=test_dir), "regression", True)
-                observe(label + "/requirements", source, unittest_command(file="feature_checks.py"), "requirements", True)
+                observe(label + "/regression", source, test_command(config, discover=test_dir), "regression", True)
+                observe(label + "/requirements", source, test_command(config, file="feature_checks.py"), "requirements", True)
             reference = frozen / "reference"
             alternative = frozen / "alternative"
             removal = frozen / "removal"
@@ -331,7 +342,7 @@ def validate_fixture(store: RunStore, fixture: Path, case_dir: Path, *,
                     "import ast,pathlib; [ast.parse(p.read_text(),filename=str(p)) for p in pathlib.Path('.').rglob('*.py')]"])
                 observe(f"variant-{variant.name}/build", source, syntax, "build")
                 observe(f"variant-{variant.name}/requirements", source,
-                        unittest_command(file="feature_checks.py"), "variant", True)
+                        test_command(config, file="feature_checks.py"), "variant", True)
             validation = assess(contract, case, mapping, executions, provenance_ok=provenance_ok,
                                 distinct_changes=distinct_changes, removal_restores_base=tree_digest(removal) == tree_digest(repo),
                                 repetitions=repetitions, evidence=evidence, store=store, artifacts_sha256=evidence.sha256,

@@ -139,6 +139,7 @@ class DockerRunner:
         beginning = time.monotonic()
         name = f"task-factory-{uuid4().hex}"
         settings = self.settings
+        executable_tmpfs = ",exec" if "/work/pytest_driver.py" in command.argv else ""
         result = SandboxExecution(command, self.image_id or settings.image, None, started, 0.0, Capture(None))
         attempted = False
         try:
@@ -152,8 +153,8 @@ class DockerRunner:
                 "--pids-limit", str(settings.pids_limit), "--memory", f"{settings.memory_mb}m",
                 "--memory-swap", f"{settings.memory_mb}m",
                 "--cpus", str(settings.cpus), "--user", "65532:65532",
-                "--tmpfs", "/work:rw,nosuid,nodev,size=134217728,mode=0755",
-                "--tmpfs", "/tmp:rw,nosuid,nodev,size=67108864,mode=1777",
+                "--tmpfs", "/work:rw,nosuid,nodev,size=134217728,mode=0755" + executable_tmpfs,
+                "--tmpfs", "/tmp:rw,nosuid,nodev,size=67108864,mode=1777" + executable_tmpfs,
                 "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONUNBUFFERED=1",
                 "--workdir", "/work", "--entrypoint", "python", image_id,
                 "-I", "-c", "import time; time.sleep(86400)",
@@ -179,9 +180,11 @@ class DockerRunner:
                 self._upload(name, checks, "/work/checks")
             driver = Path(__file__).parent / "harness/unittest_driver.py"
             self._upload(name, driver, "/work")
+            self._upload(name, Path(__file__).parent / "harness/pytest_driver.py", "/work")
             # Fixed setup code runs as root; candidate/test execution never does.
             setup = (
                 "import os; os.mkdir('/work/results'); os.chmod('/work/results',0o777); "
+                "os.mkdir('/work/venv'); os.chmod('/work/venv',0o777); "
                 "os.chmod('/work/repo',0o777); "
                 "[os.chmod(os.path.join(p,n),os.stat(os.path.join(p,n)).st_mode | "
                 "(0o777 if os.path.isdir(os.path.join(p,n)) else 0o666)) "
@@ -257,3 +260,13 @@ def unittest_command(*, discover: str | None = None, file: str | None = None) ->
         "--report", "/work/results/report.json",
         *( ["--discover", discover] if discover else ["--file", "/work/checks/" + file] ),
     ])
+
+
+def test_command(config, *, discover=None, file=None):
+    if config.report_format != "pytest":
+        return unittest_command(discover=discover, file=file)
+    if bool(discover) == bool(file):
+        raise ValueError("choose discovery or a feature file")
+    return CommandSpec(argv=["python", "-I", "/work/pytest_driver.py", "--repo", "/work/repo",
+                            "--report", "/work/results/report.json",
+                            *(["--discover", discover] if discover else ["--file", "/work/checks/" + file])])

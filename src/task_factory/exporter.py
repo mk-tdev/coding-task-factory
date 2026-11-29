@@ -17,6 +17,7 @@ from task_factory.models import SandboxSettings
 
 VERSION = "harbor-1.4-export-v1"
 HARBOR_VERSION = "0.27.0"
+SUBMISSION_HARBOR_VERSION = "0.25.0"
 DEFAULT_IMAGE = "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
 
 
@@ -61,7 +62,8 @@ def export_task(store: RunStore, repository: Path, case_dir: Path, report_path: 
         contract = TaskContract.model_validate_json((case_dir / "contract.json").read_bytes())
         if digest(canonical_bytes(contract)) != report.validation.contract_sha256 or contract.base_sha256 != snapshot.tree_sha256:
             raise StoreError("export contract identity mismatch")
-        if DockerRunner(SandboxSettings(image=image)).prepare() != report.image_id:
+        native = config.report_format == "pytest"
+        if DockerRunner(SandboxSettings(image=config.runtime_image if native else image)).prepare() != report.image_id:
             raise StoreError("portable export image differs from the validated runtime image")
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".export-") as temp:
@@ -69,18 +71,33 @@ def export_task(store: RunStore, repository: Path, case_dir: Path, report_path: 
             shutil.copytree(repo, staged / "environment/repo")
             atomic_write(staged / "instruction.md", instruction(contract).encode())
             q = json.dumps
+            metadata = (f'repository = {q(snapshot.origin)}\nbase_commit = {q(snapshot.commit)}\n'
+                        f'license = {q(config.license_id)}\ntask_kind = {q(contract.task_kind)}\n') if native else ""
+            if native and (not snapshot.commit or len(snapshot.commit) != 40 or not config.license_id):
+                raise StoreError("native exports require a full base_commit, repository URL and license")
             task_toml = ('schema_version = "1.4"\n'
                 + 'artifacts = ' + q(["/app/" + path for path in contract.allowed_change_scope]) + '\n'
                 + '[task]\nname = ' + q("task-factory/" + contract.task_id) + '\n'
                 + '[metadata]\ncategory = "programming"\n'
+                + metadata
                 + 'factory_policy = ' + q(report.validation.policy) + '\n'
                 + 'development_fixture = ' + str(report.development_only).lower() + '\n'
                 + '[agent]\ntimeout_sec = 600.0\n'
-                + '[verifier]\ntimeout_sec = 120.0\nenvironment_mode = "separate"\n'
-                + '[environment]\nnetwork_mode = "no-network"\ncpus = 1\nmemory_mb = 256\nstorage_mb = 1024\n')
+                + '[verifier]\ntimeout_sec = 300.0\nenvironment_mode = "separate"\n'
+                + f'[environment]\nnetwork_mode = "no-network"\ncpus = 1\nmemory_mb = {512 if native else 256}\nstorage_mb = 1024\n')
             atomic_write(staged / "task.toml", task_toml.encode())
             atomic_write(staged / "environment/Dockerfile", (f"FROM {image}\nWORKDIR /app\nCOPY repo/ /app/\n"
                          "ENV PYTHONDONTWRITEBYTECODE=1\n").encode())
+            if native:
+                recipe = (repository / config.environment_dockerfile).read_text()
+                if recipe.splitlines()[0] != "FROM " + image:
+                    raise StoreError("dependency recipe base image differs from the approved export image")
+                atomic_write(staged / "environment/base-manifest.json", canonical_bytes(directory_manifest(repo)))
+                atomic_write(staged / "environment/verify_base.py", BASE_VERIFIER.encode())
+                atomic_write(staged / "environment/Dockerfile", (recipe + '\nWORKDIR /app\nCOPY repo/ /app/\n'
+                    'COPY base-manifest.json /opt/base-manifest.json\nCOPY verify_base.py /opt/verify_base.py\n'
+                    'RUN python /opt/verify_base.py && python -m pip install --no-deps --no-build-isolation -e /app\n'
+                    f'LABEL org.opencontainers.image.source={q(snapshot.origin)} org.opencontainers.image.revision={q(snapshot.commit)} org.opencontainers.image.licenses={q(config.license_id)}\n').encode())
             with tempfile.TemporaryDirectory() as solution_temp:
                 reference = Path(solution_temp) / "repo"
                 shutil.copytree(repo, reference)
@@ -100,12 +117,27 @@ def export_task(store: RunStore, repository: Path, case_dir: Path, report_path: 
             atomic_write(staged / "tests/feature_checks.py", (case_dir / "feature_checks.py").read_bytes())
             expected = {phase: sorted(test.test_id for test in report.executions[f"reference-0/{phase}"].tests)
                         for phase in ("regression", "requirements")}
-            atomic_write(staged / "tests/inventory.json", canonical_bytes({"inventories": expected, "discover": config.regression.argv[5]}))
+            inventory = {"inventories": expected, "discover": "tests" if native else config.regression.argv[5]}
+            if native:
+                baseline_features = report.executions["baseline-0/requirements"].tests
+                gaps = sorted(test.test_id for test in baseline_features if test.status in ("failed", "error"))
+                compatibility = sorted(test.test_id for test in baseline_features if test.status == "passed")
+                original = report.executions["baseline-0/regression"].tests
+                regressions = sorted(test.test_id for test in original if test.status == "passed")
+                inventory.update(fail_to_pass=gaps, pass_to_pass=sorted(regressions + compatibility),
+                    regression_skips=sorted(test.test_id for test in original if test.status == "skipped"))
+                atomic_write(staged / "tests/fail_to_pass.json", canonical_bytes(gaps))
+                atomic_write(staged / "tests/pass_to_pass.json", canonical_bytes(inventory["pass_to_pass"]))
+                for driver in ("pytest_driver.py", "pytest_score.py"):
+                    atomic_write(staged / "tests" / driver, (Path(__file__).parent / "harness" / driver).read_bytes())
+                atomic_write(staged / "tests/verify.py", PYTEST_VERIFIER.encode())
+                atomic_write(staged / "tests/test.sh", b"#!/bin/bash\nset -euo pipefail\nmkdir -p /logs/verifier\nrm -f /logs/verifier/reward.txt\npython -I /tests/verify.py\n")
+            atomic_write(staged / "tests/inventory.json", canonical_bytes(inventory))
             (staged / "solution/solve.sh").chmod(0o755)
             (staged / "tests/test.sh").chmod(0o755)
             files = {entry["path"]: store.put_artifact((staged / entry["path"]).read_bytes()) for entry in directory_manifest(staged)}
             manifest = PackageManifest(task_id=contract.task_id, contract_sha256=report.validation.contract_sha256,
-                validation_sha256=stage.outputs["report"].sha256, interface_identity="harbor-task-schema-1.4; cli-0.27.0",
+                validation_sha256=stage.outputs["report"].sha256, interface_identity="harbor-task-schema-1.4; cli-" + (SUBMISSION_HARBOR_VERSION if native else HARBOR_VERSION),
                 exporter_version=VERSION, files=files)
             atomic_write(staged / "factory-manifest.json", canonical_bytes(manifest) + b"\n")
             # Recheck source evidence after copying, before publishing any package.
@@ -118,12 +150,45 @@ def export_task(store: RunStore, repository: Path, case_dir: Path, report_path: 
         name = "export-implementation"
         bound = store.bind_input(report.run_id, name, Path(__file__))
         expected_inputs = {**report.input_hashes, name: bound.inputs[name].artifact.sha256}
+        if native:
+            for filename in ("pytest_driver.py", "pytest_score.py"):
+                key = "export-" + filename.replace(".", "-")
+                bound = store.bind_input(report.run_id, key, Path(__file__).parent / "harness" / filename)
+                expected_inputs[key] = bound.inputs[key].artifact.sha256
         store.record_produced_stage(report.run_id, "export-" + prefix, expected_inputs=expected_inputs, dependencies=[stage.name],
             outputs={"manifest": destination / "factory-manifest.json"}, implementation_version=VERSION,
             provenance="export", expected_config=state.config_sha256,
             evidence={f"package-{index}": ref for index, ref in enumerate(files.values())})
         return manifest
 
+
+BASE_VERIFIER = '''import hashlib,json
+from pathlib import Path
+for item in json.loads(Path('/opt/base-manifest.json').read_text()):
+    assert hashlib.sha256((Path('/app') / item['path']).read_bytes()).hexdigest() == item['sha256'], 'base commit source differs'
+'''
+
+PYTEST_VERIFIER = '''import json,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,'/tests')
+from pytest_score import score_reports
+logs=Path('/logs/verifier')
+logs.mkdir(parents=True,exist_ok=True)
+reward=logs/'reward.txt'
+reward.unlink(missing_ok=True)
+inventory=json.loads(Path('/tests/inventory.json').read_text())
+reports={}
+for phase in ('regression','requirements'):
+    output=logs/(phase+'.json')
+    command=[sys.executable,'-I','/tests/pytest_driver.py','--installed','--repo','/app','--report',str(output)]
+    command += ['--discover','tests'] if phase=='regression' else ['--file','/tests/feature_checks.py']
+    result=subprocess.run(command,cwd='/app',timeout=120)
+    if result.returncode not in (0,1):
+        raise RuntimeError('test process did not complete normally')
+    reports[phase]=json.loads(output.read_text())
+value=score_reports(reports['regression'],reports['requirements'],inventory)
+reward.write_text(str(value)+'\\n')
+'''
 
 SOLUTION = '''import hashlib,json
 from pathlib import Path

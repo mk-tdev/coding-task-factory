@@ -26,6 +26,7 @@ from task_factory.harbor import verify_packages
 from task_factory.codex_provider import CodexProvider, CodexSettings
 from task_factory.repair import TestRepairProvider
 from task_factory.campaign import CampaignSpec, RepairDiagnosis, run_campaign, load_campaign
+from task_factory.discovery import propose_campaign
 from task_factory.sandbox import DockerRunner
 from task_factory.storage import RunStore, StoreError
 
@@ -209,7 +210,7 @@ def resume(ctx: typer.Context, run_id: Annotated[str, typer.Option()]):
 
 @sandbox.command("prepare")
 @guarded
-def prepare_sandbox(image: Annotated[str, typer.Option()] = "python:3.12-slim",
+def prepare_sandbox(image: Annotated[str, typer.Option()] = DEFAULT_IMAGE,
                     pull: Annotated[bool, typer.Option(help="Explicitly download/refresh the image.")] = False):
     runner = DockerRunner(SandboxSettings(image=image))
     emit({"image": image, "image_id": runner.prepare(pull=pull)})
@@ -221,7 +222,7 @@ def validate_fixture_command(
     ctx: typer.Context,
     fixture: Annotated[Path, typer.Option(help="Materialized fixture directory, containing repo/ and snapshot.json.")],
     case: Annotated[Path, typer.Option(help="Private fixture task-case directory.")],
-    image: Annotated[str, typer.Option()] = "python:3.12-slim",
+    image: Annotated[str, typer.Option()] = DEFAULT_IMAGE,
     timeout: Annotated[float, typer.Option(help="Maximum seconds per test/build command.")] = 30.0,
     repetitions: Annotated[int, typer.Option(min=2)] = 2,
     run_id: Annotated[str | None, typer.Option()] = None,
@@ -246,6 +247,19 @@ def ingest_repository(source: Path, destination: Annotated[Path, typer.Option()]
                       test_directory: Annotated[str, typer.Option()] = "tests"):
     """Copy a bounded local source tree; never run its setup scripts."""
     emit(ingest(source, destination, repository_id, test_directory))
+
+
+@repos.command("ingest-pytest")
+@guarded
+def ingest_pytest_repository(source: Path, destination: Annotated[Path, typer.Option()],
+                            repository_id: Annotated[str, typer.Option()],
+                            image: Annotated[str, typer.Option()], dockerfile: Annotated[Path, typer.Option()],
+                            repository_url: Annotated[str, typer.Option()], license_id: Annotated[str, typer.Option()],
+                            submission: Annotated[bool, typer.Option()] = False):
+    """Snapshot a pristine Git repository with an offline editable pytest runtime."""
+    emit(ingest(source, destination, repository_id, pytest=True, runtime_image=image,
+                environment_dockerfile=dockerfile, repository_url=repository_url,
+                license_id=license_id, submission=submission))
 
 
 @repos.command("profile")
@@ -276,7 +290,7 @@ def build_task(ctx: typer.Context, repository: Annotated[Path, typer.Option()],
                live_settings: Annotated[Path | None, typer.Option()] = None,
                codex_settings: Annotated[Path | None, typer.Option()] = None,
                config: Annotated[Path | None, typer.Option()] = None,
-               image: Annotated[str, typer.Option()] = "python:3.12-slim",
+               image: Annotated[str, typer.Option()] = DEFAULT_IMAGE,
                export_image: Annotated[str, typer.Option()] = DEFAULT_IMAGE):
     """Construct, evaluate and export one task; failures retain their evidence."""
     if destination.exists() or destination.is_symlink():
@@ -330,7 +344,7 @@ def repair_tests_command(ctx: typer.Context, repository: Annotated[Path, typer.O
 @guarded
 def evaluate_task(ctx: typer.Context, repository: Annotated[Path, typer.Option()],
                   case: Annotated[Path, typer.Option()], run_id: Annotated[str | None, typer.Option()] = None,
-                  image: Annotated[str, typer.Option()] = "python:3.12-slim",
+                  image: Annotated[str, typer.Option()] = DEFAULT_IMAGE,
                   timeout: Annotated[float, typer.Option()] = 30.0):
     """Run local-v1 acceptance (or fixture-v1 for a development repository)."""
     report, path = validate_fixture(ctx.obj, repository, case, run_id=run_id,
@@ -356,7 +370,7 @@ def export_command(ctx: typer.Context, repository: Annotated[Path, typer.Option(
 @guarded
 def demo(ctx: typer.Context, destination: Annotated[Path, typer.Option()] = Path("artifacts/demo"),
          cases: Annotated[Path, typer.Option()] = Path("tests/fixture_cases"),
-         image: Annotated[str, typer.Option()] = "python:3.12-slim",
+         image: Annotated[str, typer.Option()] = DEFAULT_IMAGE,
          export_image: Annotated[str, typer.Option()] = DEFAULT_IMAGE):
     """Replay, validate and export both development tasks with real containers."""
     if destination.exists() or destination.is_symlink():
@@ -413,6 +427,14 @@ def campaign_run(ctx: typer.Context, manifest: Path, destination: Annotated[Path
           "report": str((destination / "report.md").resolve())})
     if state["status"] != "complete":
         raise typer.Exit(4 if state["status"] == "budget_exhausted" else 3)
+
+
+@campaigns.command("propose")
+@guarded
+def campaign_propose(ctx: typer.Context, repository: Annotated[Path, typer.Option()],
+                     codex_settings: Annotated[Path, typer.Option()], destination: Annotated[Path, typer.Option()]):
+    """Propose five distinct feature briefs in one recorded, bounded live call."""
+    emit(propose_campaign(ctx.obj, repository, codex_settings, destination))
 
 
 @campaigns.command("resume")

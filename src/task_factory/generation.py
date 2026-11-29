@@ -59,7 +59,7 @@ class TestMapping(ContractModel):
     def canonical_ids(cls, values):
         # Match the standalone unittest driver's Class.method identity while
         # accepting standard module-qualified unittest IDs at the wire boundary.
-        return [".".join(value.split(".")[-2:]) for value in values]
+        return [value if "::" in value else ".".join(value.split(".")[-2:]) for value in values]
 
 
 class RequirementTests(ContractModel):
@@ -284,7 +284,7 @@ INSTRUCTIONS = {
 
 
 def construct(store: RunStore, repository: Path, destination: Path, provider, *, brief: str,
-              config_path: Path | None = None) -> dict:
+              config_path: Path | None = None, context_paths: list[str] | None = None) -> dict:
     repository, destination = repository.resolve(), destination.absolute()
     if destination.exists() or destination.is_symlink() or destination.is_relative_to(repository):
         raise StoreError("construction requires a new output directory outside repository inputs")
@@ -299,7 +299,8 @@ def construct(store: RunStore, repository: Path, destination: Path, provider, *,
     destination.mkdir(parents=True)
     transcript = destination / "construction.json"
     ledger = {"version": VERSION, "run_id": state.run_id, "mode": provider.mode, "status": "running",
-              "calls": [], "estimated_usd": 0.0, "model_calls": 0, "brief": brief}
+              "calls": [], "estimated_usd": 0.0, "model_calls": 0, "brief": brief,
+              "context_paths": context_paths or getattr(provider, "context_paths", None)}
     if hasattr(provider, "settings"):
         ledger["provider_settings"] = provider.settings.model_dump(mode="json")
     if hasattr(provider, "lineage"):
@@ -341,6 +342,17 @@ def construct(store: RunStore, repository: Path, destination: Path, provider, *,
             raise StoreError("construction elapsed-time budget exhausted")
         request = {"stage": stage, "instructions": INSTRUCTIONS[stage], "context": context,
                    "output_schema": model.model_json_schema()}
+        if context.get("repository", {}).get("report_format") == "pytest":
+            request["instructions"] = request["instructions"].replace(
+                "Independently write a stdlib unittest module", "Independently write a native pytest module").replace(
+                "Test classes must be unittest.TestCase subclasses.", "Use pytest test functions or plain pytest test classes.")
+            request["instructions"] += (" This repository uses native pytest, with an offline editable install. "
+                "Write pytest-compatible tests. Feature mapping IDs must be exact native node IDs such as "
+                "feature_checks.py::test_behavior or feature_checks.py::TestBehavior::test_method, not dotted unittest IDs. "
+                "Avoid parametrization in new feature checks to keep mapped IDs explicit. Reuse existing fixtures only "
+                "when available to an external feature module; define any required local fixtures yourself. "
+                "For missing new APIs, assert callable/presence before access so the baseline fails assertions. "
+                "Produce only new feature or explicit behavior-change tasks; bug fixes are excluded from submission. ")
         if hasattr(provider, "prepare_request"):
             request = provider.prepare_request(stage, request)
         request_ref = store.put_artifact(canonical_bytes(request))
@@ -376,22 +388,27 @@ def construct(store: RunStore, repository: Path, destination: Path, provider, *,
         entry["status"] = "validated"
         return result
     try:
-        context = profile(repository)
+        context = profile(repository, ledger["context_paths"])
         if getattr(provider, "requires_preflight", False):
             # Establish a healthy environment before spending on construction.
-            from task_factory.sandbox import DockerRunner, unittest_command
+            from task_factory.sandbox import DockerRunner, test_command
             from task_factory.reports import normalize
             from task_factory.models import SandboxSettings
-            _, _, base_repo = read_repository(repository)
-            runner = DockerRunner(SandboxSettings(timeout_seconds=state.config.timeouts.command_seconds))
+            repo_config, _, base_repo = read_repository(repository)
+            runner = DockerRunner(SandboxSettings(image=repo_config.runtime_image or SandboxSettings().image,
+                timeout_seconds=state.config.timeouts.command_seconds, memory_mb=512 if repo_config.report_format == "pytest" else 256,
+                pids_limit=256 if repo_config.report_format == "pytest" else 64))
             runner.prepare()
             baseline = normalize(runner.run(base_repo,
-                unittest_command(discover=context["regression_directory"]), test_report=True), "regression", store)
+                test_command(repo_config, discover=context["regression_directory"]), test_report=True), "regression", store,
+                allow_skips=repo_config.report_format == "pytest")
             ledger["preflight"] = baseline.model_dump(mode="json")
             atomic_write(transcript, canonical_bytes(ledger))
             if baseline.outcome != "passed":
                 raise StoreError("repository regressions must pass in Docker before live construction")
         contract = call("contract", TaskContract, {"repository": context, "brief": brief})
+        if context["submission"] and contract.task_kind == "bug_fix":
+            raise StoreError("bug-fix tasks are excluded from the submission campaign")
         _, snapshot, repo = read_repository(repository)
         allowed = contract.allowed_change_scope
         regression = context["regression_directory"]

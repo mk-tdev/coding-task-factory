@@ -32,3 +32,21 @@ def test_missing_trial_report_is_infrastructure_error(tmp_path):
     write_job(tmp_path)
     (tmp_path / "trial/result.json").unlink()
     assert inspect_job(tmp_path, {"task-factory/example"}, 1.0)["status"] == "infrastructure_error"
+
+
+@pytest.mark.parametrize("failure", [None, "exception", "unfinished", "step-error", "invalid-reward", "missing-verifier"])
+def test_025_derives_unserialized_reward_valid_from_strict_completed_evidence(tmp_path, failure):
+    write_job(tmp_path)
+    path = tmp_path / "trial/result.json"
+    trial = json.loads(path.read_text())
+    trial.pop("reward_valid")
+    trial.update(started_at="started", finished_at="finished", verifier={"finished_at": "finished"}, step_results=None)
+    if failure == "exception": trial["exception_info"] = {"exception_type": "Timeout"}
+    if failure == "unfinished": trial["finished_at"] = None
+    if failure == "step-error": trial["step_results"] = [{"exception_info": {"exception_type": "Timeout"}}]
+    if failure == "invalid-reward": trial["reward_valid"] = False
+    if failure == "missing-verifier": trial["verifier"] = None
+    path.write_text(json.dumps(trial))
+    result = inspect_job(tmp_path, {"task-factory/example"}, 1.0, harbor_version="0.25.0")
+    assert result["status"] == ("passed" if failure is None else "infrastructure_error")
+    assert inspect_job(tmp_path, {"task-factory/example"}, 1.0)["status"] == "infrastructure_error"

@@ -18,7 +18,7 @@ class UnittestReport(BaseModel):
     discovery_error: str | None
 
 
-def normalize(raw: SandboxExecution, purpose: str, store: RunStore) -> ExecutionResult:
+def normalize(raw: SandboxExecution, purpose: str, store: RunStore, *, allow_skips: bool = False) -> ExecutionResult:
     logs = {
         "stdout": store.put_artifact(raw.capture.stdout),
         "stderr": store.put_artifact(raw.capture.stderr),
@@ -50,10 +50,10 @@ def normalize(raw: SandboxExecution, purpose: str, store: RunStore) -> Execution
                     issue = "no tests were discovered"
                 elif len(tests) != discovered or len({test.test_id for test in tests}) != len(tests):
                     issue = "test inventory is incomplete or contains duplicate identifiers"
-                elif any(test.status == "skipped" for test in tests):
+                elif any(test.status == "skipped" for test in tests) and not (allow_skips and purpose == "regression"):
                     issue = "skipped or expected-failure tests cannot establish fixture acceptance"
                 else:
-                    expected_code = 0 if all(test.status == "passed" for test in tests) else 1
+                    expected_code = 0 if all(test.status in (("passed", "skipped") if allow_skips and purpose == "regression" else ("passed",)) for test in tests) else 1
                     if raw.capture.exit_code != expected_code:
                         issue = "process exit status disagrees with structured test results"
             except ValidationError:

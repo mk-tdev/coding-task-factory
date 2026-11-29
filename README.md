@@ -2,7 +2,14 @@
 
 A CLI that turns a versioned repository and a behavioral contract into a coding
 task, executes its quality controls, and exports a portable Harbor package.
-The local MVP supports dependency-free Python repositories with unittest.
+The factory supports Python/unittest development cases and a native pytest
+submission adapter for the designated Click repository.
+
+The [Click submission runbook](docs/submission-runbook.md) documents version 0.6.0:
+pristine Git ingestion, automated five-task proposals, offline editable setup,
+native pytest reports and Harbor 0.25.0 export with fractional grading. The live
+five-task dataset is being generated and validated; fixture success alone does
+not establish final submission readiness.
 
 The default demo is an **authored replay**, with zero model calls. Live construction
 supports the OpenAI Responses API or an authenticated Codex CLI. A recorded live

@@ -41,6 +41,7 @@ class StageRepairProvider:
         if set(self.outputs) != {"contract", "reference", "tests", "controls"}:
             raise StoreError("repair parent must contain all four construction stages")
         self.repair_cycle = ledger.get("repair_cycle", 0) + int(bool(self.live_stages))
+        self.context_paths = ledger.get("context_paths")
         self.lineage = {"parent_run_id": ledger["run_id"], "parent_ledger_sha256": digest(self.parent.read_bytes()),
                         "retained_stages": [item for item in ("contract", "reference", "tests", "controls") if item not in self.live_stages],
                         "repair_stage": stage,

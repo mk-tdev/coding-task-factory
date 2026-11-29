@@ -94,7 +94,11 @@ class RepositoryConfig(ContractModel):
     regression: CommandSpec
     install: list[CommandSpec] = Field(default_factory=list)
     build: list[CommandSpec] = Field(default_factory=list)
-    report_format: Literal["unittest", "junit"] = "unittest"
+    report_format: Literal["unittest", "junit", "pytest"] = "unittest"
+    runtime_image: Text | None = None
+    environment_dockerfile: Text | None = None
+    license_id: Text | None = None
+    submission: bool = False
     development_fixture: bool = False
 
     @field_validator("source_roots")
@@ -249,7 +253,7 @@ class TestRecord(ContractModel):
 
 
 class SandboxSettings(ContractModel):
-    image: Text = "python:3.12-slim"
+    image: Text = "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
     cpus: float = Field(default=1.0, gt=0, le=8)
     memory_mb: int = Field(default=256, ge=64, le=8192)
     pids_limit: int = Field(default=64, ge=16, le=1024)
