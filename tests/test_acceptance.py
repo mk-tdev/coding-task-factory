@@ -64,6 +64,24 @@ def test_variant_target_accepts_the_canonical_test_id(contract, matrix):
     assert evaluate(contract, items).decision == "accepted"
 
 
+@pytest.mark.parametrize("local,exception_type,status,expected", [
+    (True, "Failed", "failed", "pass"),
+    (False, "Failed", "failed", "fail"),
+    (True, "Failed", "error", "fail"),
+    (True, "RuntimeError", "failed", "fail"),
+])
+def test_native_pytest_assertion_failures_remain_distinct_from_runtime_errors(
+        contract, matrix, local, exception_type, status, expected):
+    results = matrix[4]
+    key = "variant-" + matrix[2].variants[0].name + "/requirements"
+    execution = results[key]
+    records = [updated(test, status=status, diagnostics=[Diagnostic(exception_type=exception_type,
+                message="DID NOT RAISE expected exception")]) if test.status == "failed" else test
+               for test in execution.tests]
+    results[key] = updated(execution, tests=records, failed=int(status == "failed"), errors=int(status == "error"))
+    assert evaluate(contract, matrix, local=local).gates["L6" if local else "F6"].outcome == expected
+
+
 def test_variant_target_cannot_match_a_different_class_with_the_same_method(contract, matrix):
     items = list(matrix)
     variants = items[2].variants

@@ -15,7 +15,7 @@
   "provider_settings": "codex.json",
   "repositories": [
     {
-      "path": "../artifacts/click-pilot/verified-base",
+      "path": "../artifacts/click-pilot/retained-base",
       "repository_id": "click",
       "schema_version": "1",
       "tree_sha256": "d1b0e07d55f21f08fa4549f5c67d00f5d297604a0870adce7c6adc21b1834b83"

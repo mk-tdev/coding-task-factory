@@ -1,143 +1,78 @@
-# Submission working brief
+# Submission brief
 
-Local prototype handoff: 29 November 2026. Publishing is deferred at the user's
-request. This document supplies material for the organizer template; it does not
-replace that mandatory template.
+**Team:** PixelTrendAnalytics  
+**Leader:** Muthukumar Arunachalam  
+**Project:** Coding Task Factory
 
-Submission resources are now supplied and reviewed. The written guide requires
-five distinct feature/behavior-change tasks from exactly one of Click, Zod or
-JsonCpp using Harbor 0.25.x. It explicitly excludes bug fixes, conflicting with
-the earlier session. Current appdirs/addict and Harbor 0.27.0 results below are
-development evidence. The inspected template has 11 slides. See the
-[requirements, slide outline and gap analysis](../research/17-submission-requirements-and-slides.md)
-before preparing final deliverables.
+Public source: https://github.com/mk-tdev/coding-task-factory  
+Private complete evidence: https://github.com/mk-tdev/coding-task-factory-evidence  
+Editable official-template deck: https://docs.google.com/presentation/d/1yf_Q5B4uPIftFpC01ZKhuRuEqAg9D52Ybbyx1T3YjNM/edit
 
-Live pilot update: version 0.3.0 now has 133 passing tests and a real appdirs task
-that passes 20 factory observations plus Harbor nop/oracle checks. It required one
-explicit model-written test repair after two rejected attempts. See the
-[live pilot report](../research/13-live-open-source-pilot.md) for the full evidence.
-The earlier replay measurements below remain a separate development record.
+## What it does
 
-Second-repository update: version 0.4.0 has 135 passing tests. Three task families
-on addict pass 56 factory observations and all six Harbor baseline/reference
-trials; two required a one-call test repair. See the
-[second-repository campaign](../research/14-second-repository-campaign.md) for
-that run's result, failure record and limitations.
+The factory generates repository-grounded coding tasks, tests their grading
+quality in isolated containers and exports only accepted packages. It freezes a
+behavioral contract, separates test writing from reference implementation,
+challenges the tests with removals and fault variants, and checks a different
+valid implementation. Immutable evidence links source, model receipts, execution
+reports, acceptance decisions and exports. Bounded repairs preserve rejected
+attempts and avoid silently repeating interrupted model calls.
 
-Automation update: version 0.5.0 passes 150 tests with Docker enabled and adds
-local batch campaigns with shared budgets,
-automatic diagnosis, bounded test/reference/control repair, and audited resume.
-The live automation experiment accepted three tasks across appdirs and addict,
-with 60 final Docker observations and six passing Harbor trials. It used two fresh
-generations plus a retained failed task, then an explicit recovery batch. Both
-initial failures and repair lineage remain recorded. See the
-[automation report](../research/15-automated-campaigns.md) for that experiment.
+## Submission target and interface
 
-Fresh-generation update: version 0.5.1 passes 157 Docker-enabled tests. An all-fresh
-four-task batch exposed generated-test errors, a contradictory contract example,
-and overly strict reconnect handling. Preserved failures, fresh replacement
-generation and bounded repairs produced four reviewed tasks with 76 final Docker
-observations, 14 detected variants and eight passing Harbor trials. Resume made
-no new model calls. See the
-[fresh campaign report](../research/16-fresh-cross-repository-campaign.md) for the
-complete result and the distinction between fresh generation and final collection.
+Version 0.6.0 supports the designated Click repository through its native pytest
+suite. All submission tasks use pristine Click 8.5.1 at commit
+`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause. Only tracked Git blobs
+enter the snapshot. Its original default suite passes with 2,434 passing tests,
+24 platform skips and one expected failure. Upstream configuration deselects
+31,000 stress tests; those are not counted as passing.
 
-## Project name
+Submission packages target **Harbor 0.25.0 / task schema 1.4**. They include
+repository/commit/license metadata, native test inventories, reference patches,
+pristine source verification and dependency setup. Regression failures veto
+credit; otherwise the reward is the passed feature-test fraction. Infrastructure
+failures produce no numeric reward. A separate verifier receives only declared
+candidate source files.
 
-**Coding Task Factory — executable evidence before export**
+The written guide requires five distinct feature tasks from one designated
+repository and excludes bug fixes. This takes precedence in our submission over
+the earlier session's broader bug-fix examples. The supplied mandatory 11-slide
+template has been copied and filled with the actual implementation.
 
-## Short description
+## Verification status
 
-A repository-grounded coding-task factory that freezes behavioral requirements,
-constructs solutions and tests separately, probes incomplete implementations, and
-exports only tasks supported by reproducible execution evidence.
+The published adapter commit passed **176 tests in hosted GitHub Actions**,
+including Docker execution and actual Harbor 0.25.0 integration. The full fixture
+demo and legacy Harbor 0.27.0 package checks also passed in that workflow:
+https://github.com/mk-tdev/coding-task-factory/actions/runs/46252765619
 
-## Problem and approach
+The fresh five-task Click campaign and final demo recording are in progress.
+The [submission runbook](submission-runbook.md) gives exact reproduction commands.
+Final per-task and Harbor results will replace this paragraph after collection.
 
-Generating an instruction, reference patch and tests is insufficient to establish
-that a task is useful. A reference may break existing behavior; tests may pass an
-incomplete implementation, miss a required edge case, or reject a different valid
-solution. Model confidence does not resolve those problems.
+Earlier appdirs/addict pilots and authored fixture runs are development evidence,
+not the five-task submission dataset. Research reports 12–16 preserve their exact
+results, failures and repairs. The Responses API provider has not had a live pilot.
 
-The factory turns those questions into executable controls. It hashes the base
-repository, freezes a contract, constructs reference and tests through separate
-requests, and runs clean container observations on the baseline, reference,
-removed feature, behavioral variants and a valid alternative. It retains rejected
-attempts and blocks export when evidence is stale. Portable Harbor packages then
-undergo nop/oracle trials through the public interface.
+## Tools, accounting and limits
 
-## Implemented prototype
+Python, Pydantic, Typer, pytest, uv, Docker and Harbor form the runtime. The live
+workflow uses Codex CLI 0.144.6 with gpt-5.6-sol. Model proposals and all generation
+stages have recorded dispatches, token receipts and artifact hashes. Subscription
+USD cost is unknown, rather than reported as zero. The campaign limits logical
+calls, elapsed time and repair cycles; a configured USD cap cannot establish an
+actual charge when the provider supplies no price data.
 
-- CLI, strict JSON contracts, immutable run storage and stale-evidence propagation.
-- Bounded ingestion/profiling for local Python/unittest repositories.
-- Four-stage authored replay and optional Responses API construction, with explicit
-  call/cost/time accounting and separate reference/test contexts.
-- Fresh Docker observations, structured per-test reports, and executable fixture
-  and local-repository acceptance policies.
-- Pinned Harbor export with explicit candidate-artifact transfer into a separate
-  verifier, package hash checks, lint and per-trial reward inspection.
-- Reproducible demo, test suite, build artifacts and a prepared CI workflow.
-- Local multi-repository campaigns with shared durable call/time/cost accounting,
-  bounded stage repairs and checkpoints that avoid repeating unknown model calls.
+The controls establish the observed behavior of this dataset. They do not prove
+complete grading soundness or calibrated agent difficulty. Upstream source
+inspection establishes absence of the proposed APIs at the inspected commits;
+it does not establish absence from every issue, PR or unpublished idea.
 
-## Measured local evidence
+## Submission handoff
 
-The original authored-replay release record is in `research/12-local-mvp.md`; its
-raw outputs remain locally in
-`artifacts/final-demo`, `artifacts/final-harbor`, and `.factory`.
-
-- 115 passing tests with Docker enabled.
-- Two authored development tasks on different repository layouts, each passing
-  nine acceptance gates with 18 fresh-container observations.
-- Three incorrect variants rejected per task, feature-removal controls detected,
-  and different valid implementations accepted.
-- Harbor lint with no findings; two nop rewards of 0 and two oracle rewards of 1,
-  without trial exceptions and with separate verifier environments.
-
-These figures describe the original authored development evidence. Later live
-Codex pilots and the automated campaign are recorded separately in research
-reports 13–15. Subscription USD cost remains unknown; the Responses API provider
-has not had a live pilot. No organizer-supplied target repository has been validated
-in this workspace.
-
-## Technology
-
-Python 3.12+, Pydantic, Typer, pytest, uv, Docker, standard-library HTTP transport,
-optional OpenAI Responses API, Harbor 0.27.0 / task schema 1.4. Factory dependencies
-are in `uv.lock`; the locally tested Harbor tool environment is pinned separately
-in `tools/harbor-requirements.txt`.
-
-## Engineering contribution
-
-The distinguishing implementation is the evidence lifecycle: requirement-level
-controls, a passing alternative, infrastructure-aware normalization, immutable
-provenance and export refusal after input changes. Existing task-generation work
-informs the design; the project does not claim invention of synthetic coding tasks.
-
-## Presentation material to fit into the supplied template
-
-1. Problem: convincing task artifacts can still contain invalid grading logic.
-2. Workflow: base snapshot → contract → separate writers → controls → acceptance.
-3. Working demo: two repository layouts and one consistent CLI.
-4. Evidence: baseline/reference/removal/variants/alternative matrix and Harbor rewards.
-5. Engineering: source hashes, immutable logs, fresh containers and stale-stage refusal.
-6. Impact and scope: auditable task construction, explicit adapter limits and next
-   organizer-repository validation.
-
-## Before submitting
-
-- Implement native setup/test support for a designated repository (Click is the
-  proposed Python target), and verify the supplied Harbor 0.25.x interface.
-- Pin a pristine stable Git commit, prove its original tests pass, generate five
-  distinct permitted tasks and verify all five nop/oracle pairs. Include required
-  commit/license metadata, test inventory files and fractional reward semantics.
-- Inspect contract quality, upstream novelty and substantive variation, retaining
-  every failure and repair. Existing pilots do not establish submission conformity
-  or calibrated model difficulty.
-- Fill the supplied deck template and record the demonstration using the runbook.
-- Publish the source to the selected public GitHub repository when authorized,
-  check hosted CI, and add the public repo and video URLs to the submission form.
-- Confirm the exact deadline/cutoff in the submission portal. The supplied session
-  announced 6 December 2026; its precise cutoff/timezone was not supplied here.
-
-No deck/video/public URL or organizer acceptance is claimed as completed.
+Public source, the official-template slide deck, five verified task packages,
+logs/metrics/failure history, a technical explanation and a recorded end-to-end
+demonstration are the deliverables being assembled. Portal upload and organizer
+acceptance have not been performed. The earlier session announced 6 December
+2026; the supplied documents do not specify a precise cutoff/timezone or form
+fields. Confirm those in the actual submission portal before uploading.

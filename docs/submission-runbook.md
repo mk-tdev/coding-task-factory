@@ -49,7 +49,7 @@ Generate a different proposal batch with one bounded, recorded call:
 
 ```bash
 uv run task-factory campaign propose \
-  --repository artifacts/click-pilot/verified-base \
+  --repository artifacts/click-pilot/retained-base \
   --codex-settings configs/codex.json --destination artifacts/new-proposals
 ```
 

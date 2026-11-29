@@ -20,9 +20,9 @@ records new generation, failures found during review, and corrective work.
 Replay evidence alone does not establish task-generation quality.
 
 The supplied [submission guide and slide template](research/17-submission-requirements-and-slides.md)
-require five tasks on Click, Zod or JsonCpp with Harbor 0.25.x. The current
-appdirs/addict pilots and Harbor 0.27.0 adapter are development work; designated
-repository support and submission-interface adaptation remain to be implemented.
+require five tasks on Click, Zod or JsonCpp with Harbor 0.25.x. Version 0.6.0 adds
+pristine Click ingestion, native pytest and Harbor 0.25.0. Earlier appdirs/addict
+pilots and the Harbor 0.27.0 adapter remain separate development evidence.
 
 ## Run the complete local demo
 
@@ -219,7 +219,7 @@ The first test command explicitly skips Docker integration tests. The second
 requires Docker and exercises real isolation, cleanup, timeouts, reports, accepted
 and rejected tasks, plus an ingested repository through construction and export.
 The GitHub Actions workflow also runs the complete demo and Harbor verification.
-That workflow has been prepared locally; hosted execution awaits publishing.
+The workflow runs on the public GitHub repository after each push.
 
 See [the demo script](docs/demo.md), [submission brief](docs/submission.md),
 [architecture](docs/architecture.md), [campaign automation](research/15-automated-campaigns.md),
@@ -227,6 +227,6 @@ and [fresh campaign results](research/16-fresh-cross-repository-campaign.md).
 The original [implementation plan](research/09-implementation-plan.md) describes a
 larger roadmap. Multi-language/dependency adapters, archive ingestion, contract
 repairs, automatic candidate selection and calibrated model difficulty
-are future work. Validation on a designated repository, five compliant feature
-tasks, Harbor 0.25.x support, a completed template deck, demo recording and public
-publishing remain required before claiming submission readiness.
+are future work. The current submission campaign targets five feature tasks on
+the same pristine Click 8.5.1 commit. Final task, slide and recording results are
+tracked in the [submission runbook](docs/submission-runbook.md).

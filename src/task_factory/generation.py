@@ -243,6 +243,8 @@ class OpenAIProvider:
 INSTRUCTIONS = {
     "contract": "Propose one meaningful repository-grounded coding task from the user brief. Return a TaskContract. "
         "Use exact base_sha256 and public source evidence. At least three independently testable R/C requirements. "
+        "Every requirement identifier must be globally unique: use R1, R2, ... for requirements and C1, C2, ... "
+        "for compatibility requirements; never reuse an R identifier for compatibility. "
         "Only change existing Python implementation files, never regression checks or data. Specify complete behavior, "
         "defaults, errors and compatibility; no hidden requirements. Examples must agree with the requirements and "
         "the original repository semantics being preserved. For identity examples, obtain expected objects from "
@@ -349,6 +351,9 @@ def construct(store: RunStore, repository: Path, destination: Path, provider, *,
             request["instructions"] += (" This repository uses native pytest, with an offline editable install. "
                 "Write pytest-compatible tests. Feature mapping IDs must be exact native node IDs such as "
                 "feature_checks.py::test_behavior or feature_checks.py::TestBehavior::test_method, not dotted unittest IDs. "
+                "Never invent native regression node IDs. If an exact original test identity is uncertain, write "
+                "a new explicit compatibility assertion and map that feature_checks.py node instead. "
+                "Native pytest assertion failures include Failed from pytest.raises or pytest.fail. "
                 "Avoid parametrization in new feature checks to keep mapped IDs explicit. Reuse existing fixtures only "
                 "when available to an external feature module; define any required local fixtures yourself. "
                 "For missing new APIs, assert callable/presence before access so the baseline fails assertions. "
