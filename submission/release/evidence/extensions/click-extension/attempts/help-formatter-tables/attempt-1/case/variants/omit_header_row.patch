@@ -1,0 +1,11 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -253,7 +253,7 @@
+ 
+             rendered_rows.append([str(cell) for cell in cells])
+ 
+-        table_rows = [rendered_headers, *rendered_rows]
++        table_rows = rendered_rows
+         fixed_widths = [
+             max(term_len(row[column]) for row in table_rows)
+             for column in range(column_count - 1)

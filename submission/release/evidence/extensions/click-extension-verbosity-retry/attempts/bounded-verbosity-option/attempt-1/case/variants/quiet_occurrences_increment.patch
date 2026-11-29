@@ -1,0 +1,11 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -463,7 +463,7 @@
+                     opts=self.secondary_opts,
+                     dest=self.name,
+                     action="append_const",
+-                    const=-1,
++                    const=1,
+                 )
+ 
+         def consume_value(

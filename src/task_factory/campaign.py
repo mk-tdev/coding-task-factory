@@ -92,8 +92,10 @@ def resolve_manifest(path: Path):
         if config.repository_id != item.repository_id or snapshot.tree_sha256 != item.tree_sha256:
             raise StoreError("campaign repository identity or pinned source hash mismatch")
         hashes["repository-" + item.repository_id] = digest(canonical_bytes(directory_manifest(repositories[item.repository_id])))
-    if submission_repositories and (len(spec.repositories) != 1 or len(spec.tasks) != 5):
-        raise StoreError("submission campaigns require five tasks from exactly one designated repository")
+    # A batch may extend an accepted collection; the published release audit
+    # separately requires at least five tasks from the same designated commit.
+    if submission_repositories and (len(spec.repositories) != 1 or not 1 <= len(spec.tasks) <= 5):
+        raise StoreError("submission campaigns require one to five tasks from exactly one designated repository")
     for name, seed in seeds.items():
         hashes["seed-" + name] = digest(seed.read_bytes())
     # Fail closed on resume after implementation changes, before any new calls.

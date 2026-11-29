@@ -1,0 +1,153 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -1,6 +1,5 @@
+ from __future__ import annotations
+ 
+-import builtins
+ import inspect
+ import typing as t
+ from functools import update_wrapper
+@@ -12,8 +11,6 @@
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
+-from .core import ParameterSource
+-from . import types
+ from .globals import get_current_context
+ from .utils import echo
+ 
+@@ -375,124 +372,6 @@
+ 
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+-        return f
+-
+-    return decorator
+-
+-
+-def verbosity_option(
+-    *param_decls: str,
+-    default: t.Any = 0,
+-    min: int = -1,
+-    max: int = 1,
+-    **kwargs: t.Any,
+-) -> t.Callable[[FC], FC]:
+-    """Add coordinated repeatable verbose and quiet options.
+-
+-    Each verbose occurrence increases the ``verbosity`` value, while each
+-    quiet occurrence decreases it. The value is clamped to ``min`` and
+-    ``max`` after each occurrence.
+-
+-    :param param_decls: Positive option names. Defaults to ``-v`` and
+-        ``--verbose``.
+-    :param default: The baseline verbosity value.
+-    :param min: The minimum verbosity value.
+-    :param max: The maximum verbosity value.
+-    :param kwargs: Extra arguments for the positive option. ``quiet_decls``
+-        configures the negative option names and defaults to ``-q`` and
+-        ``--quiet``. Pass ``None`` or an empty sequence to disable it.
+-    """
+-    if min > max:
+-        raise ValueError("min must be less than or equal to max")
+-
+-    try:
+-        converted_default = int(default)
+-    except (TypeError, ValueError):
+-        raise ValueError("default must be between min and max") from None
+-
+-    if not min <= converted_default <= max:
+-        raise ValueError("default must be between min and max")
+-
+-    quiet_decls = kwargs.pop("quiet_decls", ("-q", "--quiet"))
+-    if isinstance(quiet_decls, str):
+-        quiet_decls = (quiet_decls,)
+-    elif quiet_decls is None:
+-        quiet_decls = ()
+-    else:
+-        quiet_decls = tuple(quiet_decls)
+-
+-    if not param_decls:
+-        param_decls = ("-v", "--verbose")
+-
+-    positive_help = kwargs.pop("help", None) or _("Increase verbosity.")
+-    negative_help = _("Decrease verbosity.")
+-
+-    class VerbosityOption(Option):
+-        def __init__(self) -> None:
+-            super().__init__(
+-                (*param_decls, "verbosity"),
+-                default=converted_default,
+-                type=types.IntRange(min=min, max=max),
+-                is_flag=True,
+-                flag_value=1,
+-                multiple=True,
+-                help=(
+-                    f"{positive_help} {negative_help}"
+-                    if quiet_decls
+-                    else positive_help
+-                ),
+-                **kwargs,
+-            )
+-            if quiet_decls:
+-                _, quiet_opts, quiet_secondary_opts = self._parse_decls(
+-                    quiet_decls, False
+-                )
+-                self.secondary_opts = [*quiet_opts, *quiet_secondary_opts]
+-
+-        def add_to_parser(self, parser: t.Any, ctx: Context) -> None:
+-            parser.add_option(
+-                obj=self,
+-                opts=self.opts,
+-                dest=self.name,
+-                action="append_const",
+-                const=1,
+-            )
+-            if self.secondary_opts:
+-                parser.add_option(
+-                    obj=self,
+-                    opts=self.secondary_opts,
+-                    dest=self.name,
+-                    action="append_const",
+-                    const=-1,
+-                )
+-
+-        def consume_value(
+-            self, ctx: Context, opts: t.Mapping[str, t.Any]
+-        ) -> tuple[t.Any, t.Any]:
+-            deltas = opts.get(self.name)
+-
+-            envvar_value = self.resolve_envvar_value(ctx)
+-            if envvar_value is not None:
+-                baseline = envvar_value
+-                source = ParameterSource.ENVIRONMENT
+-            else:
+-                baseline = ctx.lookup_default(self.name)
+-                if baseline is not None or ctx._default_map_has(self.name):
+-                    source = ParameterSource.DEFAULT_MAP
+-                else:
+-                    baseline = self.get_default(ctx)
+-                    source = ParameterSource.DEFAULT
+-
+-            if deltas is None:
+-                return baseline, source
+-
+-            value = self.type_cast_value(ctx, baseline)
+-            for delta in deltas:
+-                value = builtins.max(min, builtins.min(max, value + delta))
+-            return value, ParameterSource.COMMANDLINE
+-
+-    def decorator(f: FC) -> FC:
+-        _param_memo(f, VerbosityOption())
+         return f
+ 
+     return decorator
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -26,7 +26,6 @@
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+-from .decorators import verbosity_option as verbosity_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage

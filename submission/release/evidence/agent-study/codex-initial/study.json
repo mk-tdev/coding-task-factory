@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "agent": "codex",
+    "command": [
+      ".harbor025-venv/bin/harbor",
+      "run",
+      "-p",
+      "artifacts/agent-study/codex/tasks",
+      "-a",
+      "codex",
+      "-m",
+      "gpt-5.6-sol",
+      "-k",
+      "3",
+      "-n",
+      "2",
+      "-o",
+      "jobs",
+      "--no-delete",
+      "-y"
+    ],
+    "harbor_exit": 0,
+    "harbor_version": "0.25.0",
+    "model": "gpt-5.6-sol",
+    "trials": 3
+  },
+  "summary": {
+    "task-factory/click-context-iter-contexts": {
+      "exceptions": 0,
+      "mean_reward": 1.0,
+      "regression_vetoes": 0,
+      "scored": 3,
+      "solved": 3,
+      "trials": 3
+    },
+    "task-factory/click-duration-param-type": {
+      "exceptions": 0,
+      "mean_reward": 1.0,
+      "regression_vetoes": 0,
+      "scored": 3,
+      "solved": 3,
+      "trials": 3
+    },
+    "task-factory/click-helpformatter-write-table": {
+      "exceptions": 0,
+      "mean_reward": 0.967,
+      "regression_vetoes": 0,
+      "scored": 3,
+      "solved": 2,
+      "trials": 3
+    },
+    "task-factory/click-key-value-param-type": {
+      "exceptions": 0,
+      "mean_reward": 1.0,
+      "regression_vetoes": 0,
+      "scored": 3,
+      "solved": 3,
+      "trials": 3
+    },
+    "task-factory/click-result-to-dict": {
+      "exceptions": 0,
+      "mean_reward": 1.0,
+      "regression_vetoes": 0,
+      "scored": 3,
+      "solved": 3,
+      "trials": 3
+    }
+  },
+  "trials": [
+    {
+      "cost_usd": 0.2003848,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 184934,
+      "output_tokens": 1579,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-context-iter-contexts",
+      "trial": "click-context-iter-contexts__2nrrdVD"
+    },
+    {
+      "cost_usd": 0.1518984,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 169084,
+      "output_tokens": 1933,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-context-iter-contexts",
+      "trial": "click-context-iter-contexts__SvGzxYf"
+    },
+    {
+      "cost_usd": 0.1195088,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 103131,
+      "output_tokens": 1339,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-context-iter-contexts",
+      "trial": "click-context-iter-contexts__s3mc7Kh"
+    },
+    {
+      "cost_usd": 0.2436616,
+      "exception": null,
+      "feature_passed": 17,
+      "feature_total": 17,
+      "input_tokens": 261130,
+      "output_tokens": 4839,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-duration-param-type",
+      "trial": "click-duration-param-type__4KBii5s"
+    },
+    {
+      "cost_usd": 0.2822824,
+      "exception": null,
+      "feature_passed": 17,
+      "feature_total": 17,
+      "input_tokens": 342121,
+      "output_tokens": 4488,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-duration-param-type",
+      "trial": "click-duration-param-type__CsJiQRU"
+    },
+    {
+      "cost_usd": 0.3522064000000001,
+      "exception": null,
+      "feature_passed": 17,
+      "feature_total": 17,
+      "input_tokens": 397549,
+      "output_tokens": 5769,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-duration-param-type",
+      "trial": "click-duration-param-type__x5HuPRf"
+    },
+    {
+      "cost_usd": 0.14833920000000003,
+      "exception": null,
+      "feature_passed": 12,
+      "feature_total": 13,
+      "input_tokens": 152399,
+      "output_tokens": 2765,
+      "regressions_ok": true,
+      "reward": 0.9,
+      "task": "task-factory/click-helpformatter-write-table",
+      "trial": "click-helpformatter-write-table__9UNupCb"
+    },
+    {
+      "cost_usd": 0.16356320000000002,
+      "exception": null,
+      "feature_passed": 13,
+      "feature_total": 13,
+      "input_tokens": 131969,
+      "output_tokens": 2313,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-helpformatter-write-table",
+      "trial": "click-helpformatter-write-table__JwkJKKD"
+    },
+    {
+      "cost_usd": 0.20811759999999999,
+      "exception": null,
+      "feature_passed": 13,
+      "feature_total": 13,
+      "input_tokens": 185751,
+      "output_tokens": 2816,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-helpformatter-write-table",
+      "trial": "click-helpformatter-write-table__iCQuURu"
+    },
+    {
+      "cost_usd": 0.24439759999999996,
+      "exception": null,
+      "feature_passed": 15,
+      "feature_total": 15,
+      "input_tokens": 278095,
+      "output_tokens": 3902,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-key-value-param-type",
+      "trial": "click-key-value-param-type__MF6DybE"
+    },
+    {
+      "cost_usd": 0.23553520000000003,
+      "exception": null,
+      "feature_passed": 15,
+      "feature_total": 15,
+      "input_tokens": 266920,
+      "output_tokens": 4035,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-key-value-param-type",
+      "trial": "click-key-value-param-type__Vid6XFx"
+    },
+    {
+      "cost_usd": 0.37315760000000003,
+      "exception": null,
+      "feature_passed": 15,
+      "feature_total": 15,
+      "input_tokens": 369013,
+      "output_tokens": 5750,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-key-value-param-type",
+      "trial": "click-key-value-param-type__iSaE5ix"
+    },
+    {
+      "cost_usd": 0.07809759999999999,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 87918,
+      "output_tokens": 1136,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-result-to-dict",
+      "trial": "click-result-to-dict__SE2nSjL"
+    },
+    {
+      "cost_usd": 0.09145439999999999,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 109865,
+      "output_tokens": 1193,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-result-to-dict",
+      "trial": "click-result-to-dict__Uz9dQqz"
+    },
+    {
+      "cost_usd": 0.12781760000000003,
+      "exception": null,
+      "feature_passed": 9,
+      "feature_total": 9,
+      "input_tokens": 126765,
+      "output_tokens": 1267,
+      "regressions_ok": true,
+      "reward": 1.0,
+      "task": "task-factory/click-result-to-dict",
+      "trial": "click-result-to-dict__teayZpM"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -256,6 +256,9 @@
+ 
+             body_rows.append(materialized_row)
+ 
++        if not body_rows:
++            return
++
+         table_rows = [header_row, *body_rows]
+         widths = tuple(
+             max(term_len(row[column]) for row in table_rows)

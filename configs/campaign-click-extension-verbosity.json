@@ -1,0 +1,44 @@
+{
+  "export_image": "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "image": "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "limits": {
+    "command_seconds": 120.0,
+    "max_cost_usd": 25.0,
+    "max_elapsed_seconds": 10800.0,
+    "max_model_calls": 50,
+    "max_repair_cycles_per_task": 2,
+    "max_validation_attempts": 2,
+    "schema_version": "1"
+  },
+  "name": "click-extension-verbosity-retry",
+  "provider": "codex",
+  "provider_settings": "codex.json",
+  "repositories": [
+    {
+      "path": "../artifacts/click-pilot/retained-base",
+      "repository_id": "click",
+      "schema_version": "1",
+      "tree_sha256": "d1b0e07d55f21f08fa4549f5c67d00f5d297604a0870adce7c6adc21b1834b83"
+    }
+  ],
+  "schema_version": "1",
+  "tasks": [
+    {
+      "brief": "Add `click.verbosity_option(*param_decls, default=0, min=-1, max=1, **kwargs)`, a decorator that installs a coordinated verbosity control on a command. With no declarations it must provide repeatable `-v` / `--verbose` increments and `-q` / `--quiet` decrements that target one callback argument named `verbosity`; occurrences must combine in command-line order and clamp to the inclusive `min` and `max` bounds. Callers may override the positive declarations through `param_decls`, while `quiet_decls=(\"-q\", \"--quiet\")` in `kwargs` configures or disables the negative spellings; help must present both controls, and shell completion of an option-name prefix must offer every configured positive and negative spelling; completion after one control has already been used follows Click's existing per-parameter suppression and is not otherwise constrained. Defaults and values supplied by environment variables or `default_map` must establish the baseline before command-line deltas, and `Context.get_parameter_source(\"verbosity\")` must report `COMMANDLINE` when either control occurs. Reject an inverted range and a default outside it at decoration time. Export the decorator from the top-level `click` package. Compatibility requirements: preserve ordinary `option`, count flags, feature-switch arbitration, callback ordering, parameter-source precedence, decorator stacking, and existing command callback signatures; support Python 3.10 and do not modify parser or core semantics globally. The solver may edit only `src/click/decorators.py` and `src/click/__init__.py`; do not edit tests, documentation, factory artifacts, or graders.",
+      "context_paths": [
+        "src/click/decorators.py",
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "tests/test_command_decorators.py",
+        "tests/test_options.py",
+        "tests/test_defaults.py",
+        "tests/test_shell_completion.py"
+      ],
+      "name": "bounded-verbosity-option",
+      "repository_id": "click",
+      "schema_version": "1",
+      "seed_parent": null
+    }
+  ],
+  "verify_harbor": true
+}

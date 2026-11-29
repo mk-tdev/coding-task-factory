@@ -1,4 +1,13 @@
 {
+  "accepted_tasks_total": 6,
+  "agent_study": {
+    "agent": "codex",
+    "model": "gpt-5.6-sol",
+    "note": "cleaned instructions; same model family generated the tasks",
+    "solved": 18,
+    "tasks": 6,
+    "trials": 18
+  },
   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
   "contract_family_labels": [
     "click-parameter-types",
@@ -7,10 +16,67 @@
     "parameter-types"
   ],
   "estimated_usd": null,
-  "fault_variants": 18,
+  "extension_campaigns": [
+    {
+      "accepted": [],
+      "fault_variants": 0,
+      "model_calls": 13,
+      "name": "click-extension",
+      "not_accepted": {
+        "bounded-verbosity-option": "needs_review",
+        "help-formatter-tables": "needs_review"
+      },
+      "observations": 0
+    },
+    {
+      "accepted": [
+        "help-formatter-tables"
+      ],
+      "fault_variants": 3,
+      "model_calls": 10,
+      "name": "click-extension-revised",
+      "not_accepted": {
+        "bounded-verbosity-option": "rejected"
+      },
+      "observations": 18
+    },
+    {
+      "accepted": [],
+      "fault_variants": 0,
+      "model_calls": 9,
+      "name": "click-extension-verbosity-retry",
+      "not_accepted": {
+        "bounded-verbosity-option": "rejected"
+      },
+      "observations": 0
+    },
+    {
+      "accepted": [],
+      "fault_variants": 0,
+      "model_calls": 5,
+      "name": "click-extension-hints",
+      "not_accepted": {
+        "chainable-exception-hints": "needs_review"
+      },
+      "observations": 0
+    },
+    {
+      "accepted": [],
+      "fault_variants": 0,
+      "model_calls": 5,
+      "name": "click-extension-hints-revised",
+      "not_accepted": {
+        "chainable-exception-hints": "needs_review"
+      },
+      "observations": 0
+    }
+  ],
+  "extension_model_calls": 44,
+  "extension_proposal_calls": 2,
+  "fault_variants": 21,
   "final_campaign_model_calls": 2,
-  "final_observations": 96,
-  "harbor_trials": 10,
+  "final_observations": 114,
+  "harbor_trials": 12,
   "harbor_version": "0.25.0",
   "leader": "Muthukumar Arunachalam",
   "nop_reward": 0,
@@ -23,6 +89,7 @@
     "structured-testing-results"
   ],
   "repository": "https://github.com/pallets/click",
+  "retired_tasks": [],
   "status": "passed",
   "tasks": [
     {
@@ -39,6 +106,11 @@
       "fail_to_pass": 17,
       "pass_to_pass": 2434,
       "task_id": "click-duration-param-type"
+    },
+    {
+      "fail_to_pass": 10,
+      "pass_to_pass": 2437,
+      "task_id": "click-helpformatter-write-table"
     },
     {
       "fail_to_pass": 14,

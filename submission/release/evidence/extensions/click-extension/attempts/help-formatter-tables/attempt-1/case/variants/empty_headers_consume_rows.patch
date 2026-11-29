@@ -1,0 +1,10 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -237,6 +237,7 @@
+         header_cells = list(headers)
+ 
+         if not header_cells:
++            list(rows)
+             return
+ 
+         column_count = len(header_cells)

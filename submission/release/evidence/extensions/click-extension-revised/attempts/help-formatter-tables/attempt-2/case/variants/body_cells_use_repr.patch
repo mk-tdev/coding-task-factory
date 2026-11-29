@@ -1,0 +1,11 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -245,7 +245,7 @@
+ 
+         body_rows = []
+         for row_index, row in enumerate(rows):
+-            materialized_row = tuple(str(cell) for cell in row)
++            materialized_row = tuple(repr(cell) for cell in row)
+             actual_count = len(materialized_row)
+ 
+             if actual_count != column_count:

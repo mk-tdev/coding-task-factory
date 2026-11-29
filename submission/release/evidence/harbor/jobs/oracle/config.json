@@ -1,10 +1,10 @@
 {
     "job_name": "oracle",
-    "jobs_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/harbor/jobs",
+    "jobs_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/combined-harbor/jobs",
     "n_concurrent_trials": 1,
     "datasets": [
         {
-            "path": "/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/packages"
+            "path": "/Users/mk/workspace/hackathon/innodata/artifacts/staging-tasks"
         }
     ]
 }

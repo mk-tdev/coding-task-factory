@@ -1,0 +1,10 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -436,7 +436,6 @@
+                         value = min
+                     elif value > max:
+                         value = max
+-                source = ParameterSource.COMMANDLINE
+ 
+             return value, source
+ 

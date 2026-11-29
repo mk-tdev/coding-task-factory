@@ -1,0 +1,20 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -438,12 +438,11 @@
+             value = self.type_cast_value(ctx, value)
+ 
+             if deltas is not None:
+-                for delta in deltas:
+-                    value += delta
+-                    if value < min:
+-                        value = min
+-                    elif value > max:
+-                        value = max
++                value += sum(deltas)
++                if value < min:
++                    value = min
++                elif value > max:
++                    value = max
+                 source = ParameterSource.COMMANDLINE
+ 
+             return value, source

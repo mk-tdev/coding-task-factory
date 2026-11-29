@@ -1,0 +1,13 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -51,7 +51,9 @@
+         self.hints = []
+ 
+     def add_hint(self, message: object) -> ClickException:
+-        self.hints.append(str(message))
++        hint = str(message)
++        if hint not in self.hints:
++            self.hints.append(hint)
+         return self
+ 
+     def _show_hints(self, file: t.IO[t.Any], color: bool | None) -> None:

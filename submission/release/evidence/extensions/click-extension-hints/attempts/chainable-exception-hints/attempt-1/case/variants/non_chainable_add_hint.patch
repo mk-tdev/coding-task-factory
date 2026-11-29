@@ -1,0 +1,11 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -52,7 +52,7 @@
+ 
+     def add_hint(self, message: object) -> ClickException:
+         self.hints.append(str(message))
+-        return self
++        return None  # type: ignore[return-value]
+ 
+     def format_message(self) -> str:
+         return self.message

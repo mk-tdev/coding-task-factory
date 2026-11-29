@@ -36,10 +36,10 @@ invented synthetic coding tasks.
 
 ## Dataset and variation
 
-Five independent feature tasks use Click 8.5.1 at pristine release commit
+Six independent feature tasks use Click 8.5.1 at pristine release commit
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, licensed BSD-3-Clause. Families cover
 context ancestry, structured captured results, delimited typed collections,
-compound durations and typed key/value pairs. All start from the same base.
+compound durations, typed key/value pairs and ANSI-aware help tables. All start from the same base.
 Original source and license notices remain in every task environment.
 
 ## Models and tools
@@ -68,6 +68,6 @@ The definitive downloadable assets and exact final metrics are listed in
 
 ## Final measured result
 
-Five feature tasks; 96 isolated factory observations; 18 detected fault variants; ten passing Harbor 0.25.0 nop/oracle trials. 38 logical model calls including proposal and rejected attempts.
+Six feature tasks across four Click subsystems; 114 isolated factory observations; 21 detected fault variants; twelve passing Harbor 0.25.0 nop/oracle trials. 82 logical model calls (38 original, 44 extension) including proposal and rejected attempts. Codex gpt-5.6-sol solved 18/18 agent trials.
 
-191 factory tests pass in hosted CI. All five nop rewards are 0 and oracle rewards are 1. Downloadable assets are in the submission index and release v0.6.0.
+191 factory tests pass in hosted CI. All six nop rewards are 0 and oracle rewards are 1. Downloadable assets are in the submission index and release v0.6.0.

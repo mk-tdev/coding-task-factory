@@ -1,0 +1,11 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -510,7 +510,7 @@
+ 
+         if quiet_decls:
+             negative_kwargs = kwargs.copy()
+-            negative_kwargs.setdefault("help", _("Decrease verbosity."))
++            negative_kwargs.setdefault("help", _("Reduce output."))
+             negative = verbosity_cls(
+                 (*quiet_decls, "verbosity"),
+                 default=default_value,

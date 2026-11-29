@@ -1,0 +1,16 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -121,12 +121,12 @@
+         if self.ctx is not None:
+             color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
++        self._show_hints(file, color)
+         echo(
+             _("Error: {message}").format(message=self.format_message()),
+             file=file,
+             color=color,
+         )
+-        self._show_hints(file, color)
+ 
+ 
+ class BadParameter(UsageError):

@@ -50,3 +50,11 @@ def test_025_derives_unserialized_reward_valid_from_strict_completed_evidence(tm
     result = inspect_job(tmp_path, {"task-factory/example"}, 1.0, harbor_version="0.25.0")
     assert result["status"] == ("passed" if failure is None else "infrastructure_error")
     assert inspect_job(tmp_path, {"task-factory/example"}, 1.0)["status"] == "infrastructure_error"
+
+
+def test_solver_text_removes_repeated_ids_and_hidden_test_names():
+    from task_factory.exporter import solver_text
+    assert solver_text("R1", "R1: Add write_table. Map to feature_checks.py::test_api.") == "Add write_table."
+    assert solver_text("C2", "Keep usage. Map to tests/test_formatting.py::test_a, tests/test_formatting.py::test_b.") == "Keep usage."
+    assert solver_text("R3", "Return `x`") == "Return `x`"
+    assert solver_text("R4", "Mapping to RFC values is defined.") == "Mapping to RFC values is defined."

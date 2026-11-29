@@ -10,7 +10,9 @@ build/
 .env
 .env.*
 !.env.example
+!.env.cloud.example
 artifacts/
 .harbor-venv/
 .harbor025-venv/
 
+jobs/

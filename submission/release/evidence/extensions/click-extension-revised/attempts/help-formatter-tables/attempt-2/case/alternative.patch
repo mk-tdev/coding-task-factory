@@ -1,0 +1,67 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -226,6 +226,64 @@
+         )
+         self.write("\n")
+ 
++    def write_table(
++        self,
++        headers: cabc.Iterable[object],
++        rows: cabc.Iterable[cabc.Iterable[object]],
++        *,
++        col_spacing: int = 2,
++    ) -> None:
++        """Write a table, wrapping its final column to the available width."""
++        if col_spacing < 0:
++            raise ValueError("col_spacing must be non-negative")
++
++        headings = [str(value) for value in headers]
++        expected_columns = len(headings)
++
++        if not expected_columns:
++            return
++
++        materialized_rows: list[list[str]] = []
++
++        for row_number, values in enumerate(rows):
++            cells = [str(value) for value in values]
++
++            if len(cells) != expected_columns:
++                raise ValueError(
++                    f"Row {row_number} has {len(cells)} columns, expected "
++                    f"{expected_columns}."
++                )
++
++            materialized_rows.append(cells)
++
++        all_rows = [headings]
++        all_rows.extend(materialized_rows)
++        fixed_widths = [
++            max(term_len(row[index]) for row in all_rows)
++            for index in range(expected_columns - 1)
++        ]
++        fixed_length = sum(fixed_widths) + col_spacing * (expected_columns - 1)
++        available_width = max(1, self.width - self.current_indent - fixed_length)
++        line_indent = " " * self.current_indent
++        wrapped_indent = " " * (self.current_indent + fixed_length)
++
++        for cells in all_rows:
++            fixed_cells = []
++
++            for value, width in zip(cells[:-1], fixed_widths):
++                fixed_cells.append(value)
++                fixed_cells.append(" " * (width - term_len(value) + col_spacing))
++
++            wrapped = wrap_text(cells[-1], available_width).splitlines()
++
++            if not wrapped:
++                wrapped = [""]
++
++            self.write(f"{line_indent}{''.join(fixed_cells)}{wrapped[0]}\n")
++
++            for continuation in wrapped[1:]:
++                self.write(f"{wrapped_indent}{continuation}\n")
++
+     def write_dl(
+         self,
+         rows: cabc.Iterable[tuple[str, str]],

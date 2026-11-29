@@ -1,29 +1,105 @@
 # Coding Task Factory
 
-A CLI that turns a versioned repository and a behavioral contract into a coding
-task, executes its quality controls, and exports a portable Harbor package.
-The factory supports Python/unittest development cases and a native pytest
-submission adapter for the designated Click repository.
+**Innodata AI Hackathon, Track 1 (Coding Task Factory). Team PixelTrendAnalytics.**
 
-The [submission bundle](submission/README.md) contains five verified Click tasks,
-the official-template slides, an actual CLI demo recording and complete public
-validation evidence. 96 factory observations detect 18 fault variants;
-all ten Harbor 0.25.0 nop/oracle trials pass. The runtime passes 191 tests in hosted CI.
+An automated pipeline that reads a pristine checkout of **pallets/click 8.5.1**
+(commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), proposes feature-development
+tasks, writes a contract, reference patch and independent tests, attacks those
+tests with fault variants, and exports only accepted tasks as **Harbor 0.25.0**
+packages.
 
-The default demo is an **authored replay**, with zero model calls. Live construction
-supports the OpenAI Responses API or an authenticated Codex CLI. A recorded live
-pilot on the real appdirs repository is described in [the pilot report](research/13-live-open-source-pilot.md).
-Three more task families on addict are covered in [the second-repository campaign](research/14-second-repository-campaign.md).
-The [fresh cross-repository run](research/16-fresh-cross-repository-campaign.md)
-records new generation, failures found during review, and corrective work.
-Replay evidence alone does not establish task-generation quality.
+| Result | Value |
+| --- | --- |
+| Task packages | 6 Click feature tasks (4 subsystems) in [`submission/release/tasks`](submission/release/tasks) |
+| Harbor 0.25.0 `nop` / `oracle` | reward 0.0 / 1.0 on all 6 (12 trials, no exceptions) |
+| Mutation testing | 21 deliberately broken implementations, all detected |
+| Isolated factory observations | 114 fresh-container runs |
+| Real agent study | Codex `gpt-5.6-sol` solved 18/18 Harbor trials ([study](submission/release/evidence/agent-study)) |
+| Regression suite per task | 2,434 native Click pytest tests (`pass_to_pass.json`) |
+| Factory self-tests | Unit, Docker and Harbor integration tests in [hosted CI](.github/workflows/ci.yml) |
 
-The supplied [submission guide and slide template](research/17-submission-requirements-and-slides.md)
-require five tasks on Click, Zod or JsonCpp with Harbor 0.25.x. Version 0.6.0 adds
-pristine Click ingestion, native pytest and Harbor 0.25.0. Earlier appdirs/addict
-pilots and the Harbor 0.27.0 adapter remain separate development evidence.
+Start here: [submission index](submission/README.md) ·
+[task catalogue](docs/tasks.md) · [evidence dashboard](docs/dashboard.html) · [technical explanation](docs/submission-runbook.md) ·
+[architecture](docs/architecture.md).
 
-## Run the complete local demo
+## Judge quickstart: verify the six tasks with Harbor 0.25
+
+Requirements: Docker running, Python 3.12, [uv](https://docs.astral.sh/uv/).
+No model credentials are needed to verify packages.
+
+```bash
+git clone https://github.com/mk-tdev/coding-task-factory && cd coding-task-factory
+uv venv .harbor025-venv --python 3.12
+uv pip install --python .harbor025-venv/bin/python -r tools/harbor025-requirements.txt
+export PATH="$PWD/.harbor025-venv/bin:$PATH"
+
+# The organizer's validation matrix, run directly on each task:
+for t in submission/release/tasks/*/; do
+  harbor run -p "$t" -a nop    -k 1 -o "jobs/nop/$(basename "$t")"    --no-delete -y   # expect reward 0.0
+  harbor run -p "$t" -a oracle -k 1 -o "jobs/oracle/$(basename "$t")" --no-delete -y   # expect reward 1.0
+done
+find jobs -name reward.txt -exec sh -c 'printf "%s  %s\n" "$(cat "$1")" "$1"' _ {} \;
+```
+
+The first build downloads pinned dependencies; the task containers themselves run
+with no network. For a stricter check (package hashes, Harbor lint, separate
+verifier environments and per-trial inspection), use the bundled wrapper:
+
+```bash
+uv sync --locked
+uv run python scripts/audit_release.py submission/release
+uv run task-factory verify-package --tasks submission/release/tasks \
+  --destination artifacts/reviewer-harbor --harbor .harbor025-venv/bin/harbor
+```
+
+## Run heavy work on a cloud VM
+
+Campaigns, Harbor runs and agent studies can run on a Google Compute Engine VM
+with a live mission-control dashboard: see [docs/cloud-runner.md](docs/cloud-runner.md)
+and `scripts/cloud.sh`.
+
+## Regenerate tasks with the pipeline
+
+Fresh generation uses an authenticated Codex CLI (`codex login`) and Docker:
+
+```bash
+uv sync --locked
+uv run python scripts/prepare_click.py            # clone, verify commit, build base image
+uv run task-factory campaign propose \            # one bounded model call: new briefs
+  --repository artifacts/click-pilot/retained-base \
+  --codex-settings configs/codex.json --destination artifacts/new-proposals
+uv run task-factory campaign run configs/campaign-click.json \
+  --destination artifacts/click-run --harbor .harbor025-venv/bin/harbor
+```
+
+See the [runbook](docs/submission-runbook.md) for budgets, resume and recording.
+
+## Why the environment copies a snapshot instead of cloning
+
+Each `environment/Dockerfile` copies `environment/repo/`, a byte-exact snapshot of
+the tracked Git blobs at `base_commit`, and `verify_base.py` checks every file
+against `base-manifest.json` before installing Click. This keeps builds offline,
+reproducible and immune to upstream changes. The image also carries
+`org.opencontainers.image.revision=<base_commit>`. To confirm the snapshot matches
+upstream:
+
+```bash
+git clone https://github.com/pallets/click /tmp/click && cd /tmp/click
+git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+diff -r . <path-to-task>/environment/repo --exclude=.git && echo identical
+```
+
+## Development history (earlier pilots)
+
+Before the Click submission, the same factory was developed on authored fixtures and
+on the appdirs and addict repositories with a Python/unittest adapter and Harbor
+0.27.0. That material is development evidence, not part of the submission:
+[live pilot](research/13-live-open-source-pilot.md),
+[second repository](research/14-second-repository-campaign.md),
+[fresh cross-repository run](research/16-fresh-cross-repository-campaign.md).
+The default `demo` command below is an **authored replay** with zero model calls.
+
+### Run the fixture demo
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), and a running Docker
 Engine or Docker Desktop. Run from this source checkout; private demo cases live
@@ -49,7 +125,7 @@ regressions and requirements, alternative/removal suites, and compilation plus
 requirements for three variants. JSON and Markdown summaries appear under the
 destination. Full logs and normalized reports are retained in `.factory`.
 
-## Verify the exports with Harbor
+### Verify the fixture exports with Harbor (0.27.0)
 
 The fixture-demo adapter pins **Harbor 0.27.0 / task schema 1.4**; the designated
 Click submission uses **Harbor 0.25.0**. This section verifies development fixtures;
@@ -227,6 +303,6 @@ and [fresh campaign results](research/16-fresh-cross-repository-campaign.md).
 The original [implementation plan](research/09-implementation-plan.md) describes a
 larger roadmap. Multi-language/dependency adapters, archive ingestion, contract
 repairs, automatic candidate selection and calibrated model difficulty
-are future work. The current submission campaign targets five feature tasks on
+are future work. The submission collection holds six feature tasks on
 the same pristine Click 8.5.1 commit. Final task, slide and recording results are
 tracked in the [submission runbook](docs/submission-runbook.md).

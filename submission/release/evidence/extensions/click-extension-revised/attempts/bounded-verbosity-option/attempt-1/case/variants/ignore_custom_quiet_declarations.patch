@@ -1,0 +1,11 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -483,7 +483,7 @@
+             f"[{minimum}, {maximum}]."
+         )
+ 
+-    quiet_decls = tuple(kwargs.pop("quiet_decls", ("-q", "--quiet")))
++    quiet_decls = tuple(("-q", "--quiet"))
+     positive_decls = param_decls or ("-v", "--verbose")
+     option_cls = kwargs.pop("cls", Option)
+     verbosity_cls = type(

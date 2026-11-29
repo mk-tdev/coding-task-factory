@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Click Task Evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; summary strip, task matrix, then one expandable record per task. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b1f2a; --muted:#5b6475; --line:#dde1e8;
+  --accent:#2f4bb3; --good:#1d7a4f; --good-bg:#e3f3ea; --bad:#b4372f; --bad-bg:#fbe7e5;
+  --warn:#8a5a00; --warn-bg:#fbf0d9;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --surface:#1a1e27; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
+  --accent:#8ea2ff; --good:#5fd39a; --good-bg:#173528; --bad:#ff8a80; --bad-bg:#3d1f1d;
+  --warn:#f0c060; --warn-bg:#3a2e14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --surface:#1a1e27; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
+  --accent:#8ea2ff; --good:#5fd39a; --good-bg:#173528; --bad:#ff8a80; --bad-bg:#3d1f1d;
+  --warn:#f0c060; --warn-bg:#3a2e14; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans)}
+main>*{min-width:0}
+main{max-width:1080px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:32px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.9rem;font-weight:600}
+h2{font-size:1.2rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:10px}
+.mono,code{font-family:var(--mono);font-size:.86em}
+p code,summary code{overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px}
+.stat b{font:600 1.5rem/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .74rem/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font:500 .78rem/1.6 var(--mono);white-space:nowrap}
+.good{background:var(--good-bg);color:var(--good)} .bad{background:var(--bad-bg);color:var(--bad)}
+.warn{background:var(--warn-bg);color:var(--warn)} .neutral{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+summary h3{flex:1 1 280px}
+.body{padding:0 16px 18px;display:grid;gap:18px;min-width:0}
+.gates{display:flex;flex-wrap:wrap;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid2>*{min-width:0}
+ul.req{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+ul.req li{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:baseline}
+ul.req li p{font-size:.9rem;color:var(--fg)}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+footer{color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+</style></head><body><main>
+<header><span class="eyebrow">Coding Task Factory · PixelTrendAnalytics</span>
+<h1>Click task evidence</h1>
+<p>Every task starts from pristine <code>pallets/click</code> 8.5.1 at <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code> and runs under Harbor 0.25.0. Each record below shows what the factory checked before exporting it: the baseline must miss the feature, the reference and an independently written alternative must pass, and removing the feature or injecting plausible faults must be caught by the tests.</p></header>
+<section class="stats">
+<div class="stat"><b>6</b><span>Published tasks</span></div>
+<div class="stat"><b>4</b><span>Distinct Click areas</span></div>
+<div class="stat"><b>76</b><span>Feature tests (fail→pass)</span></div>
+<div class="stat"><b>21/21</b><span>Fault variants caught</span></div>
+<div class="stat"><b>12/12</b><span>Harbor nop/oracle trials as expected</span></div>
+</section>
+<section style="display:grid;gap:12px"><h2>Collection</h2><div class="scroll"><table><thead><tr>
+<th>Task</th>
+<th>Area</th>
+<th>Files</th>
+<th>Feature tests</th>
+<th>Reference</th>
+<th>Gates</th>
+<th>nop</th>
+<th>oracle</th>
+<th>codex solved</th>
+</tr></thead><tbody>
+<tr><td><a href="#click-context-iter-contexts">Add snapshot iteration over Context ancestry</a></td><td>Command runtime</td><td><code>src/click/core.py</code></td><td><span class="mono">9</span></td><td><span class="mono">22 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+<tr><td><a href="#click-delimited-list-param-type">Add a typed delimiter-separated list parameter type</a></td><td>Argument conversion</td><td><code>src/click/types.py</code><br><code>src/click/__init__.py</code></td><td><span class="mono">17</span></td><td><span class="mono">64 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+<tr><td><a href="#click-duration-param-type">Add a human-readable Duration parameter type</a></td><td>Argument conversion</td><td><code>src/click/types.py</code><br><code>src/click/__init__.py</code></td><td><span class="mono">17</span></td><td><span class="mono">143 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+<tr><td><a href="#click-helpformatter-write-table">Add general multi-column table rendering to HelpFormatter</a></td><td>Help formatting</td><td><code>src/click/formatting.py</code></td><td><span class="mono">10</span></td><td><span class="mono">51 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+<tr><td><a href="#click-key-value-param-type">Add a single-token KeyValue parameter type</a></td><td>Argument conversion</td><td><code>src/click/types.py</code><br><code>src/click/__init__.py</code></td><td><span class="mono">14</span></td><td><span class="mono">98 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+<tr><td><a href="#click-result-to-dict">Add structured Result.to_dict export</a></td><td>Testing harness</td><td><code>src/click/testing.py</code></td><td><span class="mono">9</span></td><td><span class="mono">20 lines</span></td><td><span class="pill good">9/9</span></td><td><span class="pill good">0.0</span></td><td><span class="pill good">1.0</span></td><td><span class="pill good">3/3 · 1.00</span></td></tr>
+</tbody></table></div>
+<p class="muted">Agent columns show fully solved trials and mean reward (codex with <code>gpt-5.6-sol</code>, 3 trials per task). Partial credit is the passing share of feature tests; any regression scores 0.</p>
+</section>
+<section style="display:grid;gap:12px"><h2>Task records</h2>
+<details id="click-context-iter-contexts"><summary><h3>Add snapshot iteration over Context ancestry</h3><span class="pill neutral">Command runtime</span> <code class="muted">click-context-iter-contexts</code></summary><div class="body">
+<p>Click extension authors need a public, side-effect-free way to inspect the current Context and all of its ancestors in either direction without manually traversing parent links.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>Add a callable public method Context.iter_contexts with the keyword-only signature iter_contexts(*, root_first=False), returning an iterator over Context objects.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R2</b><p>With root_first omitted or False, the iterator must yield self first, then each successive parent, ending at the root; self and every parent must appear exactly once.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R3</b><p>With root_first=True, the iterator must yield the same captured objects exactly once in reverse order, from the root through descendants to self.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R4</b><p>The complete parent chain must be captured when iter_contexts is called, so mutations to parent attributes after the call do not affect the returned iterator.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R5</b><p>iter_contexts must return the actual stored Context objects, including subclass instances, without copying, wrapping, entering, closing, or mutating any context.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">C1</b><p>Context construction and parent-link semantics must remain unchanged, including inheritance of parent settings and preservation of the exact parent Context or subclass instance supplied to the constructor.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">C2</b><p>Existing Context.find_root(), Context.command_path, context-stack entry and exit, scope handling, and cleanup behavior must remain unchanged.</p><span class="mono muted">7 tests</span></li>
+<li><b class="mono">C3</b><p>Context.to_info_dict() and all other existing information-dictionary schemas must remain unchanged; iter_contexts must not add fields to them.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C4</b><p>The implementation must support Python 3.10 and follow the repository&#x27;s current typing style, including postponed annotations and collections.abc iterator annotations.</p><span class="mono muted">1 test</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>root first defaults true</td><td class="num">4</td><td class="num">5</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>root first keeps leaf order</td><td class="num">7</td><td class="num">2</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>leaf first uses live parent links</td><td class="num">8</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 1.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-context-iter-contexts/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-context-iter-contexts/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-context-iter-contexts/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+<details id="click-delimited-list-param-type"><summary><h3>Add a typed delimiter-separated list parameter type</h3><span class="pill neutral">Argument conversion</span> <code class="muted">click-delimited-list-param-type</code></summary><div class="body">
+<p>Click users need a reusable parameter type that parses one command-line token into a tuple of typed, delimiter-separated items while continuing to compose with Click&#x27;s established option, grouping, and environment-value machinery.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>Add a public click.types.DelimitedList class with constructor DelimitedList(item_type=str, delimiter=&quot;,&quot;, strip=True, allow_empty=False). Resolve item_type through click.types.convert_type and store the resolved ParamType plus the configured delimiter, strip, and allow_empty values. delimiter must be a non-empty string; delimiter=&quot;&quot; raises ValueError during construction.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R2</b><p>DelimitedList.convert(value, param, ctx) returns a tuple. For string value, split on the configured delimiter. For a non-string sequence, consume its existing elements without splitting. If value is neither a string nor a non-string sequence, fail with click.BadParameter. When strip=True, strip each string field before validation and conversion; when False, preserve field text. Convert every resulting element through the resolved item ParamType while forwarding the same param and ctx objects.</p><span class="mono muted">5 tests</span></li>
+<li><b class="mono">R3</b><p>After optional stripping and before item conversion, reject every empty string field when allow_empty=False by raising click.BadParameter with a message that clearly identifies an empty item as invalid. When allow_empty=True, pass empty strings to the item ParamType unchanged and propagate that type&#x27;s normal result or BadParameter.</p><span class="mono muted">3 tests</span></li>
+<li><b class="mono">R4</b><p>DelimitedList.get_metavar(param, ctx) returns a metavar that visibly describes repeated item values separated by the configured delimiter and derives the item label from the resolved item type&#x27;s get_metavar result, falling back to its uppercase name. DelimitedList.to_info_dict() includes normal ParamType metadata plus the resolved item type&#x27;s to_info_dict result, delimiter, strip, and allow_empty.</p><span class="mono muted">3 tests</span></li>
+<li><b class="mono">R5</b><p>DelimitedList must not override split_envvar_value to split on its inner delimiter. Environment text such as &quot;a,b&quot; supplied for one ordinary option remains one outer value and is converted to (&quot;a&quot;, &quot;b&quot;); existing Parameter behavior remains responsible for outer splitting when multiple=True or nargs differs from 1.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R6</b><p>Export the class from src/click/__init__.py so click.DelimitedList is present, callable, and is the same class object as click.types.DelimitedList.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C1</b><p>Existing ParamType, Tuple, multiple, nargs, defaults, prompts, shell completion, and environment-variable behavior must remain unchanged. DelimitedList must compose with the existing outer multiple/nargs machinery rather than replacing its grouping or repetition rules.</p><span class="mono muted">7 tests</span></li>
+<li><b class="mono">C2</b><p>The implementation must support Python 3.10 and later; do not rely on runtime-only typing features introduced after Python 3.10.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C3</b><p>Existing public imports remain compatible, and the new class is additionally available as click.DelimitedList without changing existing exports.</p><span class="mono muted">1 test</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>strip configuration is ignored</td><td class="num">14</td><td class="num">3</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>fields are always stripped</td><td class="num">16</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>empty fields are never rejected</td><td class="num">16</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>metavar omits delimiter and repetition</td><td class="num">15</td><td class="num">2</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 1.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-delimited-list-param-type/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-delimited-list-param-type/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-delimited-list-param-type/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+<details id="click-duration-param-type"><summary><h3>Add a human-readable Duration parameter type</h3><span class="pill neutral">Argument conversion</span> <code class="muted">click-duration-param-type</code></summary><div class="body">
+<p>Click users need a built-in parameter type that parses compact compound durations into either datetime.timedelta objects or floating-point seconds while integrating with Click metadata, prompts, and error reporting.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>Add a public class Duration derived from ParamType. Its constructor is keyword-only with signature Duration(*, output=&quot;timedelta&quot;, allow_negative=False). output accepts only &quot;timedelta&quot; or &quot;seconds&quot;; every other value, including values of other types, raises ValueError during construction. allow_negative controls whether negative values are accepted and defaults to False.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R2</b><p>For string input, parse one or more adjacent components, each consisting of an ASCII decimal number immediately followed by one of the case-insensitive units d, h, m, s, or ms. A decimal is digits with an optional fractional part, or a leading decimal point followed by digits. Parse ms as a distinct unit before m, permit components and repeated units in any order, and sum them using d=86400, h=3600, m=60, s=1, and ms=0.001 seconds. The entire string must match this grammar; whitespace, signs within components, missing units, unknown units, malformed numbers, and unconsumed text raise click.BadParameter.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R3</b><p>Permit exactly one leading &#x27;-&#x27; only when allow_negative=True, applying it to the complete summed duration. A leading &#x27;+&#x27;, repeated signs, or embedded signs are always invalid. When allow_negative=False, reject negative strings, negative datetime.timedelta inputs, and negative float inputs with click.BadParameter; zero remains valid.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R4</b><p>When output=&quot;timedelta&quot;, return datetime.timedelta representing the summed components. An existing datetime.timedelta input is already converted: if its sign is allowed, return that exact stored object unchanged. Other non-string inputs, including floats, are invalid in this mode.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R5</b><p>When output=&quot;seconds&quot;, return total seconds as float. Parsed strings and datetime.timedelta inputs are converted to float seconds. An existing float input is accepted only when finite and sign-allowed, and must be returned unchanged to make repeated prompt conversion idempotent. Non-finite floats and all other non-string input types are invalid. String inputs never gain a unitless shortcut, even if they look like floats.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R6</b><p>Reject every conversion whose component arithmetic or final result is non-finite or cannot be represented by the requested output. Such failures must raise click.BadParameter rather than leaking OverflowError, ValueError, or another arithmetic exception.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R7</b><p>Duration metadata must describe its public configuration. name is &quot;duration&quot;. to_info_dict() returns the normal ParamType fields plus units=(&quot;d&quot;, &quot;h&quot;, &quot;m&quot;, &quot;s&quot;, &quot;ms&quot;), output equal to the configured mode, and allow_negative equal to the configured boolean. get_metavar(param, ctx) returns &quot;[d|h|m|s|ms; output=&lt;mode&gt;; negative=&lt;yes|no&gt;]&quot;, substituting the configured output and using yes only when allow_negative=True.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R8</b><p>Duration must have a stable representation: repr(Duration()) is &quot;Duration(output=&#x27;timedelta&#x27;, allow_negative=False)&quot;, with the configured values substituted for non-default instances.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">C1</b><p>Duration must support Python 3.10 and must be publicly importable as both click.Duration and click.types.Duration. Importing click must preserve Click&#x27;s light-import behavior: it must not import math as a side effect.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">C2</b><p>Existing DateTime, numeric parameter types, IntRange, FloatRange, convert_type inference, default processing, prompts, and environment-variable handling must retain their existing behavior. Duration must not be inferred automatically from defaults; it is used only when explicitly selected.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C3</b><p>Duration must follow the existing ParamType protocol: calling it with None returns None, conversion failures raise click.BadParameter through ParamType.fail with the supplied parameter and context, and successful conversion must remain safe when Click&#x27;s prompt pipeline converts an already-converted value again.</p><span class="mono muted">2 tests</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">17</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">0</td><td class="num">17</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>duration always allows negative</td><td class="num">13</td><td class="num">4</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>duration seconds unit doubled</td><td class="num">13</td><td class="num">4</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>duration leading minus ignored</td><td class="num">16</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>duration metadata units reversed</td><td class="num">16</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 1.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-duration-param-type/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-duration-param-type/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-duration-param-type/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+<details id="click-helpformatter-write-table"><summary><h3>Add general multi-column table rendering to HelpFormatter</h3><span class="pill neutral">Help formatting</span> <code class="muted">click-helpformatter-write-table</code></summary><div class="body">
+<p>Click extension authors need a reusable HelpFormatter API for aligned, ANSI-aware multi-column help tables whose final column wraps cleanly without changing existing help output.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>R1: Add a callable public method HelpFormatter.write_table(headers, rows, *, col_spacing=2). It accepts headers and rows as arbitrary iterables, converts every header and body cell with str, and writes through self.write so output is returned by getvalue and composes with section and indentation. Map to feature_checks.py::test_write_table_api_and_string_conversion.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R2</b><p>R2: Materialize the outer rows iterable exactly once and each row iterable exactly once. Every row must have exactly the same number of cells as the materialized headers. Validate the complete table before writing anything. On mismatch, raise ValueError with a message containing the offending zero-based row index plus the expected and actual column counts. Map to feature_checks.py::test_write_table_one_shot_iterables and feature_checks.py::test_write_table_rejects_mismatched_row.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R3</b><p>R3: An empty header iterable produces no output and returns without consuming rows. With non-empty headers and no body rows, render the headers as the sole table row and terminate it with a newline. Map to feature_checks.py::test_write_table_empty_headers and feature_checks.py::test_write_table_headers_without_rows.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R4</b><p>R4: Determine each non-final column width from the maximum visible width of its header and body cells using Click&#x27;s ANSI-aware term_len semantics. Separate adjacent columns by exactly col_spacing spaces, honor current_indent at the start of every physical line, preserve ANSI sequences in output, and align values independently of styling bytes. Reject negative col_spacing with ValueError before writing output; zero is valid. Map to feature_checks.py::test_write_table_ansi_alignment and feature_checks.py::test_write_table_column_spacing.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R5</b><p>R5: Keep every non-final cell on one physical line. Wrap the final column with existing wrap_text behavior to max(1, formatter.width - current_indent - sum(non-final visible widths) - col_spacing * (column_count - 1)). Render the header through the same layout. Continuation lines must begin with current_indent plus blank padding for all preceding columns and separators, placing continued text directly beneath the first character of the final column. Preserve leading whitespace and interior content; only trailing whitespace removed by existing wrap_text behavior is permitted to differ. For a one-column table, the column uses max(1, formatter.width - current_indent). Map to feature_checks.py::test_write_table_wraps_last_column and feature_checks.py::test_write_table_single_column.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C1</b><p>C1: Existing HelpFormatter.write_dl behavior and output remain byte-for-byte unchanged when write_table is not called. Map to tests/test_formatting.py::test_basic_functionality and feature_checks.py::test_write_dl_compatibility.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C2</b><p>C2: Existing usage rendering and wrapping remain unchanged, including empty arguments, custom or ANSI-styled prefixes, long program names, and current indentation. Map to tests/test_formatting.py::test_write_usage_styled_prefix_keeps_options_on_one_line, tests/test_formatting.py::test_help_formatter_write_usage_without_args_styled_prefix, and feature_checks.py::test_usage_rendering_compatibility.</p><span class="mono muted">3 tests</span></li>
+<li><b class="mono">C3</b><p>C3: Existing paragraph preservation and ANSI-aware visible-width wrapping remain unchanged. Map to tests/test_formatting.py::test_help_formatter_write_text and feature_checks.py::test_wrap_text_compatibility.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C4</b><p>C4: HelpFormatter subclasses continue to inherit and use write_table through the existing write buffer API; write_table must call self.write rather than replacing the buffer or bypassing formatter overrides. Existing public constructor defaults and Python 3.10 compatibility are preserved. Map to feature_checks.py::test_write_table_subclass_write_override.</p><span class="mono muted">1 test</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">3</td><td class="num">10</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">13</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">3</td><td class="num">10</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">13</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">13</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">3</td><td class="num">10</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>body cells use repr</td><td class="num">6</td><td class="num">7</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>omit header only table</td><td class="num">12</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>last column one character too wide</td><td class="num">12</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 2.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-helpformatter-write-table/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-helpformatter-write-table/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-helpformatter-write-table/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+<details id="click-key-value-param-type"><summary><h3>Add a single-token KeyValue parameter type</h3><span class="pill neutral">Argument conversion</span> <code class="muted">click-key-value-param-type</code></summary><div class="body">
+<p>Click users need a reusable public parameter type for parsing one command-line token into a typed key-value pair without losing additional separators in the value or adopting Tuple&#x27;s two-token parsing semantics.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>Add a callable public class click.types.KeyValue and export the same class object as click.KeyValue. Its constructor signature is KeyValue(key_type=str, value_type=str, separator=&quot;=&quot;, *, allow_empty_value=True). key_type and value_type accept the same Python types and ParamType instances accepted by click.types.convert_type, and the converted nested types are stored for reuse.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R2</b><p>KeyValue is a composite ParamType whose arity is exactly 1. Converting a string splits it on the first occurrence only of separator, preserves all characters and whitespace on both sides, then converts the key and value through their configured Click types while passing through the original param and ctx.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R3</b><p>KeyValue.convert also accepts an already supplied list or tuple containing exactly two items and converts those items directly without applying separator splitting. Any other non-string input or sequence length fails with click.BadParameter through the normal ParamType failure mechanism.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">R4</b><p>A missing separator or an empty key fails with click.BadParameter and a clear message identifying the malformed key-value input. An empty value is converted normally when allow_empty_value=True, including by custom value types; when allow_empty_value=False, it fails with click.BadParameter before nested value conversion. An empty separator is invalid and raises ValueError from the constructor.</p><span class="mono muted">4 tests</span></li>
+<li><b class="mono">R5</b><p>KeyValue.get_metavar(param, ctx) returns a single-token KEY{separator}VALUE display, using the configured separator literally; the default is KEY=VALUE.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R6</b><p>KeyValue.to_info_dict() returns the normal ParamType metadata plus key_type and value_type containing the respective nested types&#x27; to_info_dict() results, separator containing the configured string, and allow_empty_value containing the configured boolean.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">C1</b><p>Existing click.Tuple construction, arity, conversion, metadata, and two-token command-line parsing behavior must remain unchanged.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C2</b><p>KeyValue must behave as one value per occurrence: its arity and resulting option nargs are 1, including with defaults, prompts, environment variables, and multiple=True. Existing handling of those value sources must remain unchanged; multiple=True must produce a tuple of converted (key, value) pairs.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C3</b><p>The implementation and top-level export must remain compatible with every Python version supported by this repository, including Python 3.10.</p><span class="mono muted">1 test</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">1</td><td class="num">14</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">15</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">1</td><td class="num">14</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">15</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">15</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">1</td><td class="num">14</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>split on last separator</td><td class="num">12</td><td class="num">3</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>lowercase metavar</td><td class="num">14</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>inverted metadata policy</td><td class="num">14</td><td class="num">1</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 2.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-key-value-param-type/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-key-value-param-type/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-key-value-param-type/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+<details id="click-result-to-dict"><summary><h3>Add structured Result.to_dict export</h3><span class="pill neutral">Testing harness</span> <code class="muted">click-result-to-dict</code></summary><div class="body">
+<p>Click users need a convenient structured representation of CliRunner results for test reporting and downstream serialization workflows, while retaining exact captured bytes on demand and preserving arbitrary return and exception objects.</p>
+<div class="gates"><span title="Fixture identity, base hash, and frozen source provenance agree"><span class="pill good">L0 Source identity</span></span><span title="Requirements map to observed tests and every candidate preserves both test inventories"><span class="pill good">L1 Requirement→test map</span></span><span title="Original regression checks pass in clean baseline runs"><span class="pill good">L2 Healthy baseline</span></span><span title="Baseline misses required behavior; unrelated runtime errors do not count"><span class="pill good">L3 Genuine feature gap</span></span><span title="Reference passes requirements and trusted regressions"><span class="pill good">L4 Reference passes</span></span><span title="Undo restores the baseline and requirement checks reject it"><span class="pill good">L5 Removal detected</span></span><span title="Every compiled, distinct variant fails its intended behavioral assertion"><span class="pill good">L6 Fault variants detected</span></span><span title="A different valid implementation passes the same checks"><span class="pill good">L7 Alternative passes</span></span><span title="Repeated outcomes agree and every observation used a fresh container"><span class="pill good">L8 Repeatable</span></span></div>
+<div class="grid2"><div style="display:grid;gap:8px"><span class="eyebrow">Requirements → tests</span><ul class="req">
+<li><b class="mono">R1</b><p>Add a callable Result.to_dict method with signature semantics to_dict(*, include_bytes=False). With the default, return a new plain dict containing exactly these keys: output, stdout, stderr, exit_code, return_value, and exception. The three text values must equal the corresponding existing Result properties; the remaining values must equal the values currently stored on that Result.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R2</b><p>When include_bytes=True, return all default entries and additionally output_bytes, stdout_bytes, and stderr_bytes, each containing the exact bytes currently stored on the Result. No byte entry may be decoded, copied into text, reordered, or newline-normalized.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R3</b><p>Every call must allocate an independent top-level dictionary. Mutating a returned dictionary must not mutate the Result or affect dictionaries returned by earlier or later calls.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R4</b><p>Text entries must inherit the existing Result property behavior: decode with result.runner.charset using replacement for decoding errors, then normalize every CRLF sequence to LF. This must hold for empty streams and for both sys and fd capture results.</p><span class="mono muted">3 tests</span></li>
+<li><b class="mono">R5</b><p>return_value and exception must be placed in the dictionary unchanged from the objects stored on the constructed Result, including None and non-JSON-serializable objects. The helper performs no serialization, validation, conversion, or exception formatting.</p><span class="mono muted">1 test</span></li>
+<li><b class="mono">R6</b><p>include_bytes is keyword-only and defaults to False. Values are interpreted by normal Python truth testing: truthy values include the byte keys and falsy values omit them; no new custom validation error is required.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C1</b><p>Preserve all existing Result constructor parameters, stored attributes, output/stdout/stderr properties, __repr__ behavior, exception and exc_info capture, return-value handling, CRLF normalization, stream ordering, and CliRunner.invoke behavior for both supported capture modes.</p><span class="mono muted">5 tests</span></li>
+<li><b class="mono">C2</b><p>Result.to_dict must support Python 3.10 and must not require return_value or exception values to be JSON-serializable; those values are returned unchanged as the objects stored on the Result.</p><span class="mono muted">2 tests</span></li>
+<li><b class="mono">C3</b><p>The new method must not mutate the Result or any of its stored values, and each invocation must allocate a distinct top-level dictionary.</p><span class="mono muted">2 tests</span></li>
+</ul></div><div style="display:grid;gap:8px;align-content:start"><span class="eyebrow">Feature-test outcomes by candidate</span><div class="scroll"><table><thead><tr><th>Candidate</th><th>Pass</th><th>Fail</th><th>Expected</th></tr></thead><tbody>
+<tr><td>baseline-0</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-0</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>baseline-1</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reference-1</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>alternative</td><td class="num">9</td><td class="num">0</td><td><span class="pill good">tests pass</span></td></tr>
+<tr><td>removal</td><td class="num">0</td><td class="num">9</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>exception key renamed</td><td class="num">6</td><td class="num">3</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>mixed bytes exported as text</td><td class="num">6</td><td class="num">3</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>reuses cached dictionary</td><td class="num">6</td><td class="num">3</td><td><span class="pill good">tests fail</span></td></tr>
+<tr><td>serializes return value</td><td class="num">7</td><td class="num">2</td><td><span class="pill good">tests fail</span></td></tr>
+</tbody></table></div>
+<p class="muted">Every candidate also ran the native regression suite: 2,434 passed, 25 skipped. Accepted on attempt 1.</p></div></div>
+<p class="muted">Package: <a href="../submission/release/tasks/click-result-to-dict/instruction.md">instruction</a> · <a href="../submission/release/tasks/click-result-to-dict/solution/reference.patch">reference patch</a> · <a href="../submission/release/tasks/click-result-to-dict/tests/feature_checks.py">feature tests</a></p>
+</div></details>
+</section>
+<footer><p>Generated by <code>scripts/build_dashboard.py</code> from <code>submission/release</code>. Counts come from the accepted attempt reports and the Harbor 0.25.0 job summaries in the release evidence.</p></footer>
+</main></body></html>

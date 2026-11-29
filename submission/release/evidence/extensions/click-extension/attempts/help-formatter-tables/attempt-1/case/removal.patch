@@ -1,0 +1,64 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -226,61 +226,6 @@
+         )
+         self.write("\n")
+ 
+-    def write_table(
+-        self,
+-        headers: cabc.Iterable[t.Any],
+-        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+-        *,
+-        col_spacing: int = 2,
+-    ) -> None:
+-        """Write a table, wrapping the final column to the available width."""
+-        header_cells = list(headers)
+-
+-        if not header_cells:
+-            return
+-
+-        column_count = len(header_cells)
+-        rendered_headers = [str(cell) for cell in header_cells]
+-        rendered_rows = []
+-
+-        for row_index, row in enumerate(rows):
+-            cells = list(row)
+-
+-            if len(cells) != column_count:
+-                raise ValueError(
+-                    f"Row {row_index} has {len(cells)} cells, expected {column_count}."
+-                )
+-
+-            rendered_rows.append([str(cell) for cell in cells])
+-
+-        table_rows = [rendered_headers, *rendered_rows]
+-        fixed_widths = [
+-            max(term_len(row[column]) for row in table_rows)
+-            for column in range(column_count - 1)
+-        ]
+-        separator = " " * col_spacing
+-        fixed_width = sum(fixed_widths) + col_spacing * len(fixed_widths)
+-        last_width = max(self.width - self.current_indent - fixed_width, 1)
+-        indent = " " * self.current_indent
+-
+-        for row in table_rows:
+-            prefix = "".join(
+-                cell + " " * (width - term_len(cell)) + separator
+-                for cell, width in zip(row[:-1], fixed_widths)
+-            )
+-            wrapped = wrap_text(
+-                row[-1], last_width, preserve_paragraphs=True
+-            ).splitlines()
+-
+-            if not wrapped:
+-                wrapped = [""]
+-
+-            self.write(f"{indent}{prefix}{wrapped[0]}\n")
+-            continuation = " " * term_len(prefix)
+-
+-            for line in wrapped[1:]:
+-                self.write(f"{indent}{continuation}{line}\n")
+-
+     def write_dl(
+         self,
+         rows: cabc.Iterable[tuple[str, str]],

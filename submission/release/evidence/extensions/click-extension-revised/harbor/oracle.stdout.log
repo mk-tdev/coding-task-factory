@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:19 0:00:00
+packages • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 19s
+Results written to 
+/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/
+jobs/oracle/result.json
+Inspect results by running `harbor view 
+/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/
+jobs`
+Share results by running `harbor upload 
+/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/
+jobs/oracle`
+

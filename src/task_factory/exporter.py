@@ -21,12 +21,25 @@ SUBMISSION_HARBOR_VERSION = "0.25.0"
 DEFAULT_IMAGE = "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
 
 
+# Requirement-to-test mapping is grader metadata. A writer may still echo it in
+# requirement prose ("Map to feature_checks.py::test_x"), and some echo the ID.
+_TEST_REF = r"(?:feature_checks\.py|tests/[\w/.-]+\.py)::[\w\[\]-]+"
+_MAPPING_NOTE = re.compile(r"\s*Maps? to " + _TEST_REF + r"(?:\s*(?:,|and|, and)\s*" + _TEST_REF + r")*\s*\.?")
+
+
+def solver_text(identifier: str, text: str) -> str:
+    """Return requirement prose without a repeated ID prefix or hidden test names."""
+    prefix = re.compile(r"^\s*" + re.escape(identifier) + r"\s*[:.\-]\s*")
+    text = _MAPPING_NOTE.sub("", prefix.sub("", text, count=1)).strip()
+    return text if text.endswith((".", "!", "?", ")", "`", '"')) or not text else text + "."
+
+
 def instruction(contract: TaskContract) -> str:
     rows = [f"# {contract.title}", "", contract.user_need, "", "The repository is in `/app`.", "",
             "## Required behavior", ""]
-    rows += [f"- **{item.id}**: {item.behavior}" for item in contract.requirements]
+    rows += [f"- **{item.id}**: {solver_text(item.id, item.behavior)}" for item in contract.requirements]
     rows += ["", "## Compatibility", ""]
-    rows += [f"- **{item.id}**: {item.behavior}" for item in contract.compatibility_requirements]
+    rows += [f"- **{item.id}**: {solver_text(item.id, item.behavior)}" for item in contract.compatibility_requirements]
     rows += ["", "## Examples", ""]
     rows += [f"- Input: {item.input}. Expected: {item.expected}." for item in contract.examples]
     rows += ["", "## Edge cases", ""] + [f"- {item}" for item in contract.edge_cases]

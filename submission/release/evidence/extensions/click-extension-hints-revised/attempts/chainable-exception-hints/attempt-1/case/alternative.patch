@@ -1,0 +1,49 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -40,6 +40,7 @@
+ 
+     show_color: t.Final[bool | None]
+     message: t.Final[str]
++    _hints: list[str]
+ 
+     def __init__(self, message: str) -> None:
+         super().__init__(message)
+@@ -47,6 +48,22 @@
+         # the color settings here to be used later on (in `show`)
+         self.show_color = resolve_color_default()
+         self.message = message
++        self._hints = []
++
++    def add_hint(self, message: object) -> ClickException:
++        hint = str(message)
++        self._hints.append(hint)
++        return self
++
++    def _show_hints(self, file: t.IO[t.Any], color: bool | None) -> None:
++        for hint in self._hints:
++            first, *continuation = hint.split("\n")
++            rendered = "Hint:" if not first else f"Hint: {first}"
++            if continuation:
++                rendered = "\n".join(
++                    (rendered, *(f"      {line}" for line in continuation))
++                )
++            echo(rendered, file=file, color=color)
+ 
+     def format_message(self) -> str:
+         return self.message
+@@ -63,6 +80,7 @@
+             file=file,
+             color=self.show_color,
+         )
++        self._show_hints(file, self.show_color)
+ 
+ 
+ class UsageError(ClickException):
+@@ -109,6 +127,7 @@
+             file=file,
+             color=color,
+         )
++        self._show_hints(file, color)
+ 
+ 
+ class BadParameter(UsageError):

@@ -1,0 +1,11 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -425,7 +425,7 @@
+         param_decls = ("-v", "--verbose")
+ 
+     positive_help = kwargs.pop("help", None) or _("Increase verbosity.")
+-    negative_help = _("Decrease verbosity.")
++    negative_help = _("Reduce output detail.")
+ 
+     class VerbosityOption(Option):
+         def __init__(self) -> None:

@@ -1,0 +1,11 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -59,7 +59,7 @@
+             lines = hint.split("\n")
+             first = f"Hint: {lines[0]}" if lines[0] else "Hint:"
+             echo(
+-                "\n".join([first, *(f"      {line}" for line in lines[1:])]),
++                "\n".join([first, *(f"    {line}" for line in lines[1:])]),
+                 file=file,
+                 color=color,
+             )

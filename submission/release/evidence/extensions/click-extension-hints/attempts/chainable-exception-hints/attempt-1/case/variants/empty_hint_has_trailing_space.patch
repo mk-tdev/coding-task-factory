@@ -1,0 +1,11 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -65,7 +65,7 @@
+             if hint:
+                 hint = f"Hint: {hint.replace(chr(10), chr(10) + '      ')}"
+             else:
+-                hint = "Hint:"
++                hint = "Hint: "
+             echo(hint, file=file, color=color)
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:

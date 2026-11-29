@@ -1,0 +1,13 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -386,9 +386,7 @@
+     **kwargs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Add coordinated verbose and quiet options that produce a bounded level."""
+-    if min > max:
+-        raise ValueError("min must be less than or equal to max.")
+-    if default < min or default > max:
++    if min <= max and (default < min or default > max):
+         raise ValueError("default must be between min and max.")
+ 
+     quiet_decls = kwargs.pop("quiet_decls", ("-q", "--quiet"))

@@ -72,10 +72,43 @@ repository and contract without reference output. Codex subscription USD usage i
 unknown; call/token/time receipts are retained.
 
 The runner rejects bug-fix contracts for submission snapshots. Submission
-campaigns require exactly five tasks from one designated repository. Every
+campaigns build one to five tasks from one designated repository; the published collection must hold at least five. Every
 candidate must pass the original execution-based gates; a diagnosis that reports
 a contract contradiction stops for review. Unknown paid operations are not
 automatically repeated.
+
+## Extending the collection
+
+A second proposal call can extend an accepted collection without repeating it.
+The model receives the existing tasks, is steered toward other subsystems, and
+invalid proposals are recorded and dropped:
+
+```bash
+uv run task-factory campaign propose \
+  --repository artifacts/click-pilot/retained-base --codex-settings configs/codex.json \
+  --avoid submission/task-proposals.json --take 2 --destination artifacts/new-proposals
+uv run task-factory campaign run artifacts/new-proposals/campaign.json \
+  --destination artifacts/click-extension --harbor .harbor025-venv/bin/harbor
+```
+
+Accepted tasks are merged with `scripts/extend_release.py`, which publishes every
+attempt (accepted or not), re-verifies the combined collection with Harbor and
+rewrites checksums. The 29 November extension, including three rejected
+proposals and the reviewer decisions, is described in
+[research/19](../research/19-extension-and-agent-study.md).
+
+## Real-agent study
+
+```bash
+CODEX_FORCE_AUTH_JSON=1 uv run python scripts/agent_study.py submission/release/tasks \
+  --agent codex --model gpt-5.6-sol --trials 3 --destination artifacts/agent-study/codex
+# Claude Code: CLAUDE_CODE_OAUTH_TOKEN=... CLAUDE_FORCE_OAUTH=1 ... --agent claude-code --model claude-sonnet-5-5
+uv run python scripts/build_dashboard.py submission/release \
+  --study artifacts/agent-study/codex --output docs/dashboard.html
+```
+
+Study copies give the agent network access to its model while the verifier stays
+offline; published packages are not modified.
 
 ## Native execution and export
 
@@ -120,10 +153,26 @@ with original event timestamps and no environment/keystroke capture. Its idle
 limit allows shortening waits during playback. A terminal recording and any
 edited walkthrough must identify accelerated/shortened idle periods honestly.
 
-Five feature tasks; 96 isolated factory observations; 18 detected fault variants; ten passing Harbor 0.25.0 nop/oracle trials. 38 logical model calls including proposal and rejected attempts.
+Six feature tasks across four Click subsystems; 114 isolated factory observations; 21 detected fault variants; twelve passing Harbor 0.25.0 nop/oracle trials. 82 logical model calls (38 original, 44 extension) including proposal and rejected attempts. Codex gpt-5.6-sol solved 18/18 agent trials.
 See [the final submission index](../submission/README.md) and its public evidence.
 
 ## Verify the published collection
+
+The organizer's validation matrix runs directly on any task folder with the
+Harbor 0.25 CLI (expected rewards: `nop` 0.0, `oracle` 1.0):
+
+```bash
+harbor run -p submission/release/tasks/click-duration-param-type -a nop    -k 1 -o jobs/nop    --no-delete -y
+harbor run -p submission/release/tasks/click-duration-param-type -a oracle -k 1 -o jobs/oracle --no-delete -y
+```
+
+`environment/Dockerfile` copies `environment/repo/`, a byte-exact snapshot of the
+tracked files at `base_commit` that `verify_base.py` hash-checks before install.
+It does not clone at build time, so builds stay offline and reproducible. The
+snapshot is identical to `git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
+of `pallets/click` (`diff -r` with `.git` excluded shows no differences).
+
+The wrapper below adds package-hash, lint and per-trial checks:
 
 ```bash
 uv run python scripts/audit_release.py submission/release

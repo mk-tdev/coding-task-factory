@@ -46,11 +46,11 @@ including Docker execution and actual Harbor 0.25.0 integration. The full fixtur
 demo and legacy Harbor 0.27.0 package checks also passed in that workflow:
 https://github.com/mk-tdev/coding-task-factory/actions/runs/46257017292
 
-Five feature tasks; 96 isolated factory observations; 18 detected fault variants; ten passing Harbor 0.25.0 nop/oracle trials. 38 logical model calls including proposal and rejected attempts.
+Six feature tasks across four Click subsystems; 114 isolated factory observations; 21 detected fault variants; twelve passing Harbor 0.25.0 nop/oracle trials. 82 logical model calls (38 original, 44 extension) including proposal and rejected attempts. Codex gpt-5.6-sol solved 18/18 agent trials.
 The [submission index](../submission/README.md) links the runnable packages, evidence, slides and recording. The [runbook](submission-runbook.md) gives exact reproduction commands.
 
 Earlier appdirs/addict pilots and authored fixture runs are development evidence,
-not the five-task submission dataset. Research reports 12–16 preserve their exact
+not the submission dataset. Research reports 12–16 preserve their exact
 results, failures and repairs. The Responses API provider has not had a live pilot.
 
 ## Tools, accounting and limits
@@ -69,7 +69,7 @@ it does not establish absence from every issue, PR or unpublished idea.
 
 ## Submission handoff
 
-Public source, the official-template slide deck, five verified task packages,
+Public source, the official-template slide deck, six verified task packages,
 logs/metrics/failure history, a technical explanation and a recorded end-to-end
 demonstration are prepared in the submission folder. The user handles portal
 upload. Organizer acceptance has not occurred. The earlier session announced 6 December

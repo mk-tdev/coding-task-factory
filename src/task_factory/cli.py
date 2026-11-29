@@ -432,9 +432,11 @@ def campaign_run(ctx: typer.Context, manifest: Path, destination: Annotated[Path
 @campaigns.command("propose")
 @guarded
 def campaign_propose(ctx: typer.Context, repository: Annotated[Path, typer.Option()],
-                     codex_settings: Annotated[Path, typer.Option()], destination: Annotated[Path, typer.Option()]):
+                     codex_settings: Annotated[Path, typer.Option()], destination: Annotated[Path, typer.Option()],
+                     avoid: Annotated[Path | None, typer.Option(help="Existing proposals JSON to extend without repeating")] = None,
+                     take: Annotated[int, typer.Option(help="Keep the first N of five proposals in campaign.json")] = 5):
     """Propose five distinct feature briefs in one recorded, bounded live call."""
-    emit(propose_campaign(ctx.obj, repository, codex_settings, destination))
+    emit(propose_campaign(ctx.obj, repository, codex_settings, destination, avoid=avoid, take=take))
 
 
 @campaigns.command("resume")

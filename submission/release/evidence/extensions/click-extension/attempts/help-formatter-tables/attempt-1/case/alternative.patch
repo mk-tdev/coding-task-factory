@@ -1,0 +1,66 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -226,6 +226,63 @@
+         )
+         self.write("\n")
+ 
++    def write_table(
++        self,
++        headers: cabc.Iterable[object],
++        rows: cabc.Iterable[cabc.Iterable[object]],
++        *,
++        col_spacing: int = 2,
++    ) -> None:
++        """Write a table, wrapping the final column to the available width."""
++        header = tuple(headers)
++
++        if len(header) == 0:
++            return
++
++        column_count = len(header)
++        converted = [tuple(str(cell) for cell in header)]
++
++        for row_number, row in enumerate(rows):
++            materialized = tuple(row)
++
++            if len(materialized) != column_count:
++                raise ValueError(
++                    f"Table row {row_number} has {len(materialized)} cells; "
++                    f"expected {column_count}."
++                )
++
++            converted.append(tuple(str(cell) for cell in materialized))
++
++        widths = tuple(
++            max(term_len(row[column]) for row in converted)
++            for column in range(column_count - 1)
++        )
++        gap = " " * col_spacing
++        prefix_width = sum(widths) + col_spacing * len(widths)
++        available = max(self.width - self.current_indent - prefix_width, 1)
++        indentation = " " * self.current_indent
++        output = []
++
++        for row in converted:
++            fixed = gap.join(
++                cell + " " * (width - term_len(cell))
++                for cell, width in zip(row[:-1], widths)
++            )
++
++            if fixed:
++                fixed += gap
++
++            lines = wrap_text(
++                row[-1], available, preserve_paragraphs=True
++            ).splitlines() or [""]
++            output.append(f"{indentation}{fixed}{lines[0]}\n")
++            hanging = " " * term_len(fixed)
++            output.extend(
++                f"{indentation}{hanging}{line}\n" for line in lines[1:]
++            )
++
++        self.write("".join(output))
++
+     def write_dl(
+         self,
+         rows: cabc.Iterable[tuple[str, str]],

@@ -1,0 +1,11 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -255,7 +255,7 @@
+ 
+         table_rows = [rendered_headers, *rendered_rows]
+         fixed_widths = [
+-            max(term_len(row[column]) for row in table_rows)
++            max(len(row[column]) for row in table_rows)
+             for column in range(column_count - 1)
+         ]
+         separator = " " * col_spacing

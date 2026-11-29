@@ -1,24 +1,24 @@
-  5/5 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:42 0:00:00
-packages • oracle
+  6/6 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:05 0:00:00
+staging-tasks • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
 ┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
-│      5 │          0 │ 1.000 │
+│      6 │          0 │ 1.000 │
 └────────┴────────────┴───────┘
 
 ┏━━━━━━━━┳━━━━━━━┓
 ┃ Reward ┃ Count ┃
 ┡━━━━━━━━╇━━━━━━━┩
-│ 1.0    │     5 │
+│ 1.0    │     6 │
 └────────┴───────┘
 
 Job Info
-Total runtime: 1m 42s
+Total runtime: 2m 5s
 Results written to 
-/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/harbor/jobs/oracle/
-result.json
+/Users/mk/workspace/hackathon/innodata/artifacts/combined-harbor/jobs/oracle/res
+ult.json
 Inspect results by running `harbor view 
-/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/harbor/jobs`
+/Users/mk/workspace/hackathon/innodata/artifacts/combined-harbor/jobs`
 Share results by running `harbor upload 
-/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/harbor/jobs/oracle`
+/Users/mk/workspace/hackathon/innodata/artifacts/combined-harbor/jobs/oracle`
 

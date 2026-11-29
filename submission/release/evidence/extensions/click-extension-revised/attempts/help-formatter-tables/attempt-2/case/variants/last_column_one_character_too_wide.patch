@@ -1,0 +1,11 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -262,7 +262,7 @@
+             for column in range(column_count - 1)
+         )
+         preceding_width = sum(widths) + col_spacing * (column_count - 1)
+-        final_width = max(1, self.width - self.current_indent - preceding_width)
++        final_width = max(1, self.width - self.current_indent - preceding_width + 1)
+         indent = " " * self.current_indent
+         continuation_indent = " " * (self.current_indent + preceding_width)
+ 

@@ -1,0 +1,123 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -11,6 +11,7 @@
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .core import ParameterSource
+ from .globals import get_current_context
+ from .utils import echo
+ 
+@@ -372,6 +373,102 @@
+ 
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
++        return f
++
++    return decorator
++
++
++def verbosity_option(
++    *param_decls: str,
++    default: int = 0,
++    min: int = -1,
++    max: int = 1,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add coordinated verbose and quiet options that produce a bounded level."""
++    if min > max:
++        raise ValueError("min must be less than or equal to max.")
++    if default < min or default > max:
++        raise ValueError("default must be between min and max.")
++
++    quiet_decls = kwargs.pop("quiet_decls", ("-q", "--quiet"))
++    if isinstance(quiet_decls, str):
++        quiet_decls = (quiet_decls,)
++    elif quiet_decls is None:
++        quiet_decls = ()
++    else:
++        quiet_decls = tuple(quiet_decls)
++
++    if not param_decls:
++        param_decls = ("-v", "--verbose")
++
++    option_cls = kwargs.pop("cls", Option)
++
++    class VerbosityOption(option_cls):  # type: ignore[valid-type, misc]
++        def get_default(self, ctx: Context, call: bool = True) -> t.Any:
++            return Parameter.get_default(self, ctx, call=call)
++
++        def value_from_envvar(self, ctx: Context) -> t.Any:
++            return Parameter.value_from_envvar(self, ctx)
++
++        def add_to_parser(self, parser: t.Any, ctx: Context) -> None:
++            parser.add_option(
++                obj=self,
++                opts=self.opts,
++                dest=self.name,
++                action="append_const",
++                const=1,
++            )
++            if self.secondary_opts:
++                parser.add_option(
++                    obj=self,
++                    opts=self.secondary_opts,
++                    dest=self.name,
++                    action="append_const",
++                    const=-1,
++                )
++
++        def consume_value(
++            self, ctx: Context, opts: t.Mapping[str, t.Any]
++        ) -> tuple[t.Any, ParameterSource]:
++            deltas = opts.get(self.name)
++            baseline_opts = dict(opts)
++            baseline_opts.pop(self.name, None)
++            value, source = Parameter.consume_value(self, ctx, baseline_opts)
++            value = self.type_cast_value(ctx, value)
++
++            if deltas is not None:
++                for delta in deltas:
++                    value += delta
++                    if value < min:
++                        value = min
++                    elif value > max:
++                        value = max
++                source = ParameterSource.COMMANDLINE
++
++            return value, source
++
++    kwargs.pop("type", None)
++    kwargs.pop("default", None)
++    kwargs.pop("count", None)
++    kwargs.pop("multiple", None)
++    kwargs.pop("is_flag", None)
++    kwargs.pop("flag_value", None)
++    kwargs.pop("expose_value", None)
++
++    def decorator(f: FC) -> FC:
++        from .types import IntRange
++
++        param = VerbosityOption(
++            (*param_decls, "verbosity"),
++            type=IntRange(min=min, max=max),
++            default=default,
++            is_flag=True,
++            expose_value=True,
++            **kwargs,
++        )
++        param.secondary_opts = list(quiet_decls)
++        _param_memo(f, param)
+         return f
+ 
+     return decorator
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -27,6 +27,7 @@
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+ from .decorators import version_option as version_option
++from .decorators import verbosity_option as verbosity_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+ from .exceptions import BadOptionUsage as BadOptionUsage

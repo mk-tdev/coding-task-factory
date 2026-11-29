@@ -1,0 +1,11 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -402,7 +402,7 @@
+         ``--quiet``. Pass ``None`` or an empty sequence to disable it.
+     """
+     if min > max:
+-        raise ValueError("min must be less than or equal to max")
++        raise ValueError("invalid verbosity range")
+ 
+     try:
+         converted_default = int(default)

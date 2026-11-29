@@ -1,0 +1,11 @@
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -231,7 +231,7 @@
+         headers: cabc.Iterable[t.Any],
+         rows: cabc.Iterable[cabc.Iterable[t.Any]],
+         *,
+-        col_spacing: int = 2,
++        col_spacing: int = 1,
+     ) -> None:
+         """Write a table, wrapping the final column to the available width."""
+         header_cells = list(headers)

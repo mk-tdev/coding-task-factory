@@ -1,0 +1,173 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -26,6 +26,7 @@
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import verbosity_option as verbosity_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -372,6 +372,160 @@
+ 
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
++        return f
++
++    return decorator
++
++
++class _VerbosityOptionMixin:
++    _verbosity_delta: int
++    _verbosity_min: int
++    _verbosity_max: int
++    _verbosity_default: int
++
++    def _verbosity_baseline(self, ctx: Context) -> tuple[t.Any, t.Any]:
++        from .core import ParameterSource
++
++        value = self.resolve_envvar_value(ctx)
++
++        if value is not None:
++            return value, ParameterSource.ENVIRONMENT
++
++        value = ctx.lookup_default(self.name)
++        if value is not None or ctx._default_map_has(self.name):
++            return value, ParameterSource.DEFAULT_MAP
++
++        value = self._verbosity_default
++        if callable(value):
++            value = value()
++        return value, ParameterSource.DEFAULT
++
++    def _convert_verbosity_baseline(self, ctx: Context, value: t.Any) -> int:
++        value = self.type(value, param=self, ctx=ctx)
++        if not self._verbosity_min <= value <= self._verbosity_max:
++            self.fail(
++                _(
++                    "{value!r} is not in the inclusive range [{minimum}, {maximum}]."
++                ).format(
++                    value=value,
++                    minimum=self._verbosity_min,
++                    maximum=self._verbosity_max,
++                ),
++                self,
++                ctx,
++            )
++        return t.cast(int, value)
++
++    def consume_value(
++        self, ctx: Context, opts: t.Mapping[str, t.Any]
++    ) -> tuple[t.Any, t.Any]:
++        from .core import ParameterSource
++
++        if self.name in opts:
++            return opts[self.name], ParameterSource.COMMANDLINE
++        return self._verbosity_baseline(ctx)
++
++    def process_value(self, ctx: Context, value: t.Any) -> t.Any:
++        from .core import ParameterSource
++
++        source = ctx.get_parameter_source(self.name)
++
++        if source is ParameterSource.COMMANDLINE:
++            baseline, _ = self._verbosity_baseline(ctx)
++            result = self._convert_verbosity_baseline(ctx, baseline)
++            for delta in value:
++                result = max(
++                    self._verbosity_min,
++                    min(self._verbosity_max, result + delta),
++                )
++        else:
++            result = self._convert_verbosity_baseline(ctx, value)
++
++        if self.callback is not None:
++            result = self.callback(ctx, self, result)
++
++        return result
++
++    def add_to_parser(self, parser: t.Any, ctx: Context) -> None:
++        parser.add_option(
++            obj=self,
++            opts=self.opts,
++            dest=self.name,
++            action="append_const",
++            const=self._verbosity_delta,
++        )
++
++
++def verbosity_option(
++    *param_decls: str,
++    default: int = 0,
++    min: int = -1,
++    max: int = 1,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add coordinated repeatable verbose and quiet controls.
++
++    Each verbose occurrence increases ``verbosity`` and each quiet occurrence
++    decreases it. The value is clamped to the inclusive configured range.
++    """
++    minimum = int(min)
++    maximum = int(max)
++    default_value = int(default)
++
++    if minimum > maximum:
++        raise ValueError(
++            f"min={minimum} is greater than max={maximum}; the inclusive range "
++            f"[{minimum}, {maximum}] is invalid."
++        )
++    if not minimum <= default_value <= maximum:
++        raise ValueError(
++            f"default={default_value} is outside the inclusive range "
++            f"[{minimum}, {maximum}]."
++        )
++
++    quiet_decls = tuple(kwargs.pop("quiet_decls", ("-q", "--quiet")))
++    positive_decls = param_decls or ("-v", "--verbose")
++    option_cls = kwargs.pop("cls", Option)
++    verbosity_cls = type(
++        "VerbosityOption", (_VerbosityOptionMixin, option_cls), {}
++    )
++
++    def decorator(f: FC) -> FC:
++        positive_kwargs = kwargs.copy()
++        positive_kwargs.setdefault("help", _("Increase verbosity."))
++        positive = verbosity_cls(
++            (*positive_decls, "verbosity"),
++            default=default_value,
++            multiple=True,
++            is_flag=True,
++            flag_value=1,
++            type=int,
++            **positive_kwargs,
++        )
++        positive._verbosity_delta = 1
++        positive._verbosity_min = minimum
++        positive._verbosity_max = maximum
++        positive._verbosity_default = default_value
++        _param_memo(f, positive)
++
++        if quiet_decls:
++            negative_kwargs = kwargs.copy()
++            negative_kwargs.setdefault("help", _("Decrease verbosity."))
++            negative = verbosity_cls(
++                (*quiet_decls, "verbosity"),
++                default=default_value,
++                multiple=True,
++                is_flag=True,
++                flag_value=-1,
++                type=int,
++                **negative_kwargs,
++            )
++            negative._verbosity_delta = -1
++            negative._verbosity_min = minimum
++            negative._verbosity_max = maximum
++            negative._verbosity_default = default_value
++            _param_memo(f, negative)
++
+         return f
+ 
+     return decorator

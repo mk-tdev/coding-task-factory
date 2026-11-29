@@ -1,0 +1,770 @@
+{
+  "active_task": null,
+  "calls": [
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "b45eb50a33ea02fe44d0bc9dd13be6e3d9ff10323cbb4f447d43297ec5090074",
+          "size_bytes": 11999
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "b45eb50a33ea02fe44d0bc9dd13be6e3d9ff10323cbb4f447d43297ec5090074",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "bd91743da4eeae5cd3c32c6da0d12fa9d87a04eb82971e603b01d5cf80dac87e",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6400,
+          "input_tokens": 116936,
+          "output_tokens": 2760,
+          "reasoning_output_tokens": 429
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "76b84f62ec1d2b3d4011e1569140ebbcb07bf49914b31688d8f60577eafef403",
+        "size_bytes": 406801
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "bd91743da4eeae5cd3c32c6da0d12fa9d87a04eb82971e603b01d5cf80dac87e",
+        "size_bytes": 11278
+      },
+      "stage": "contract",
+      "status": "validated",
+      "task": "bounded-verbosity-option"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "e08b12779e547c7c8ee95f7cc681b1a68f13827367dc1558309d78693306d869",
+          "size_bytes": 6726
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "70692d16d3b1d45f34816a621ec5a11a123dafe2f1629942a2664e95d9d7e7b1",
+          "size_bytes": 147
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "e08b12779e547c7c8ee95f7cc681b1a68f13827367dc1558309d78693306d869",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "ec14f218b43c7ffeef8117320b31f3560565486d78ce12fb484d2ba23693cd7d",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6144,
+          "input_tokens": 118756,
+          "output_tokens": 3049,
+          "reasoning_output_tokens": 1601
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "7028bce03c57315620febd2846cb8329f6fe7091d853740603c43ae22592aa79",
+        "size_bytes": 413914
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "ec14f218b43c7ffeef8117320b31f3560565486d78ce12fb484d2ba23693cd7d",
+        "size_bytes": 6111
+      },
+      "stage": "reference",
+      "status": "validated",
+      "task": "bounded-verbosity-option"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "0c10270c210574442283ebdb56effd1605e45e58015d53546f4a56c9638adc29",
+          "size_bytes": 13521
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "0c10270c210574442283ebdb56effd1605e45e58015d53546f4a56c9638adc29",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "489a868f0af43dab54f294e68e6d016f0f04e3c43b2d96e0389a1ed0b8de05f9",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6144,
+          "input_tokens": 118850,
+          "output_tokens": 3624,
+          "reasoning_output_tokens": 406
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "c2aed1e50a8464760756d7fb28e5428397ca7fd8fa2159c674567d3c85c9e0df",
+        "size_bytes": 414657
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "489a868f0af43dab54f294e68e6d016f0f04e3c43b2d96e0389a1ed0b8de05f9",
+        "size_bytes": 12160
+      },
+      "stage": "tests",
+      "status": "validated",
+      "task": "bounded-verbosity-option"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "6f6fe3165fef3db5a850ad11fbcbcc5cabfe64df915c57ec189484916618335f",
+          "size_bytes": 7347
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "23f52fa04afcd68d9f13c3c4f9245167390d4135ac136de8d326f12a9b7427a8",
+          "size_bytes": 147
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "6f6fe3165fef3db5a850ad11fbcbcc5cabfe64df915c57ec189484916618335f",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "139b78ed90663ab918a2f75dd227c44dd662f357fd2eabc62e489a03200aa215",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6400,
+          "input_tokens": 123804,
+          "output_tokens": 2353,
+          "reasoning_output_tokens": 718
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "38e2c8c46767eebf2d59b4e356c510c0e95197bfedb6694b098af421f3ecbea9",
+        "size_bytes": 434058
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "139b78ed90663ab918a2f75dd227c44dd662f357fd2eabc62e489a03200aa215",
+        "size_bytes": 6612
+      },
+      "stage": "controls",
+      "status": "validated",
+      "task": "bounded-verbosity-option"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "8a93768f04e4e749a62590e7f47715e83ff185126865d216499eda17d9b53cbc",
+          "size_bytes": 8793
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "65da6dd0bc4245c34086ed992a2472fcc92a00767d95d4f4b8e83a8f01558029",
+          "size_bytes": 147
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "8a93768f04e4e749a62590e7f47715e83ff185126865d216499eda17d9b53cbc",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "54eef60729fbb700e5010b607d38ff3683bf3cf6d7fd039208cfc085b2583d6f",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6400,
+          "input_tokens": 70285,
+          "output_tokens": 2182,
+          "reasoning_output_tokens": 516
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "d9928da9c6978eb333ea647074229abbad686bfe1e5d11817b01cc2ee375a5f6",
+        "size_bytes": 244391
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "2b118e73259f68d342f66adc9913a4b0e1d5113d8ad0832a47ab194e4a8f4ddd",
+        "size_bytes": 8096
+      },
+      "stage": "contract",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "0aa0391a1a9fc11bfde98aa19f58424ad7ec8019d1ee89092b8fab5c5d9d24e1",
+          "size_bytes": 2544
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "07b18521e28d415ff95cbf8f403e67fbe53bc7cb06b6dd77f3677db53a8462e1",
+          "size_bytes": 147
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "0aa0391a1a9fc11bfde98aa19f58424ad7ec8019d1ee89092b8fab5c5d9d24e1",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "21f26a3262f47f834f657861ffaa14d74d7e1f69f9ff5345c990728ee12bdc0f",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 71469,
+          "output_tokens": 917,
+          "reasoning_output_tokens": 373
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "cd1c8b8ede8155a048447389f379483b1ccf23dae460833d3ac52922318e581f",
+        "size_bytes": 248545
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "21f26a3262f47f834f657861ffaa14d74d7e1f69f9ff5345c990728ee12bdc0f",
+        "size_bytes": 2097
+      },
+      "stage": "reference",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "796517d4eefb55ce810bd4bd6c7a45f572491ec5e5d91897813ebadff8c57cc9",
+          "size_bytes": 9658
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "796517d4eefb55ce810bd4bd6c7a45f572491ec5e5d91897813ebadff8c57cc9",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "06627ca4084c701bb49f7b6ed97777e35c1b92452f9f46b69701f9d00865f90e",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 71561,
+          "output_tokens": 3182,
+          "reasoning_output_tokens": 804
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "5fce0a74e6969b553a8f1da30b08c91d05156a7436424ef4af84b4fb478ac4c2",
+        "size_bytes": 249288
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "06627ca4084c701bb49f7b6ed97777e35c1b92452f9f46b69701f9d00865f90e",
+        "size_bytes": 8499
+      },
+      "stage": "tests",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "5684e9d290bfef499a8d3b39d0d12fd60d50de2e59415bc78e3c2b12dd74160d",
+          "size_bytes": 4021
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "5684e9d290bfef499a8d3b39d0d12fd60d50de2e59415bc78e3c2b12dd74160d",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "fcd4e2560279d1b1e6a4207d002e7c33d6286a3b359e5411c31ccc19eee48f93",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6400,
+          "input_tokens": 74757,
+          "output_tokens": 1387,
+          "reasoning_output_tokens": 516
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "642471dab50da03a64618cfa87c65e41b80195cb2080b0449de248e902318587",
+        "size_bytes": 261014
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "fcd4e2560279d1b1e6a4207d002e7c33d6286a3b359e5411c31ccc19eee48f93",
+        "size_bytes": 3446
+      },
+      "stage": "controls",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "ba17bc92917156a72061529d8cd72ceddfcdc55f09adf937fd17937703a399dc",
+          "size_bytes": 1195
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "cede28f16a8d041a764c5f54114d1d965d78476a5a86d2c0ac3e21c34b655e07",
+          "size_bytes": 147
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "ba17bc92917156a72061529d8cd72ceddfcdc55f09adf937fd17937703a399dc",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "0e8549dc8a8e0259cac549f3f0b39e6c4f41e841473e69446d8f28945397cbdf",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6016,
+          "input_tokens": 89763,
+          "output_tokens": 255,
+          "reasoning_output_tokens": 64
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "586047b441b66e369b9aeda5d601258c9e8c84ffbcdd1a14caba4247cf4b3fe4",
+        "size_bytes": 311908
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "0e8549dc8a8e0259cac549f3f0b39e6c4f41e841473e69446d8f28945397cbdf",
+        "size_bytes": 861
+      },
+      "stage": "diagnose",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    },
+    {
+      "diagnostics": {
+        "events": {
+          "schema_version": "1",
+          "sha256": "096382005b4e8961fede61859f572fba1cebb91e29e40289710db657261bd2ea",
+          "size_bytes": 9651
+        },
+        "stderr": {
+          "schema_version": "1",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        }
+      },
+      "estimated_usd": null,
+      "receipt": {
+        "cli_version": "codex-cli 0.144.6",
+        "cost_accounting": "subscription-unpriced",
+        "estimated_usd": null,
+        "events_sha256": "096382005b4e8961fede61859f572fba1cebb91e29e40289710db657261bd2ea",
+        "model": "gpt-5.6-sol",
+        "model_calls": 1,
+        "provider": "codex-cli",
+        "raw_response_sha256": "fa3c316c7c7056bb5b558ceb18489334d450fb42f4881a2cba1fcad3c7a387cb",
+        "recovered_error_events": 0,
+        "usage": {
+          "cached_input_tokens": 6144,
+          "input_tokens": 88458,
+          "output_tokens": 2544,
+          "reasoning_output_tokens": 165
+        }
+      },
+      "request": {
+        "schema_version": "1",
+        "sha256": "6e3a8a0d375b9671bc7476a1c194fce1967b22e46d3a86511f5e49e865417824",
+        "size_bytes": 316825
+      },
+      "response": {
+        "schema_version": "1",
+        "sha256": "fa3c316c7c7056bb5b558ceb18489334d450fb42f4881a2cba1fcad3c7a387cb",
+        "size_bytes": 8499
+      },
+      "stage": "tests",
+      "status": "validated",
+      "task": "help-formatter-tables"
+    }
+  ],
+  "deadline_at": "2026-11-29T15:39:52.231959+00:00",
+  "estimated_usd": null,
+  "harbor": {
+    "checks": {
+      "lint": {
+        "status": "passed"
+      },
+      "nop": {
+        "job": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/jobs/nop",
+        "rewards": {
+          "task-factory/click-helpformatter-write-table": 0.0
+        },
+        "status": "passed"
+      },
+      "oracle": {
+        "job": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/jobs/oracle",
+        "rewards": {
+          "task-factory/click-helpformatter-write-table": 1.0
+        },
+        "status": "passed"
+      }
+    },
+    "evidence": [
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/artifacts/app/src/click/formatting.py",
+        "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/artifacts/manifest.json",
+        "sha256": "9f66ca6962e2592e30a5b1b47c6932ce4475b78c00696f8c96cab1a29949dce8"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/config.json",
+        "sha256": "b6889a0c06321be3790ddcf6daf6ee4abe35610ae25501280f8fa3c81d56fc39"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/lock.json",
+        "sha256": "d028c8c8ca9c6af1d40b24041e036702ca58aa4e91f9cad7ad633172cd473670"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/result.json",
+        "sha256": "08f6d5b43800fcf9217ae98fc56aeb58c8c7c7563b56a45c92048673f0186bc7"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/trial.log",
+        "sha256": "63979a5a99eb5ed885773aa12e2f2df5b752ab1bd1b33546ffd3109408afff26"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/verifier/regression.json",
+        "sha256": "1594f5200b839cd9a160157088d1ae1b77b2530c819dec98bb9ff8bfbafe68df"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/verifier/requirements.json",
+        "sha256": "032f692ed459968ab0636fa2235583de322db5d3b3e891a434ba2fc5b5349b3e"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/verifier/reward.txt",
+        "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/click-helpformatter-write-table__iC3ENxL/verifier/test-stdout.txt",
+        "sha256": "78a9f9ba6ce35b0339b4eb207add66c641761c3296898c0713974ceabc184869"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/config.json",
+        "sha256": "2072d04bb44fcac55d3472efd5b0f78ed7ab758231ed1f277dbb159147a13cea"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/job.log",
+        "sha256": "13cf2c67e4c58623a9d149564602207bf1a84ed33972a090a76af3a3420813e3"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/lock.json",
+        "sha256": "39a5952cdade17a168b8de15483b2f8310b767654aeb23c88f413cc2ea351a49"
+      },
+      {
+        "executable": false,
+        "path": "jobs/nop/result.json",
+        "sha256": "e0bdfb0619bd4200cb1ff5d2825d0caa422f27c0fad9b23c323a7f53ca6fbd47"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/agent/oracle.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/artifacts/app/src/click/formatting.py",
+        "sha256": "2212c831707f684fcf12cd958e67ebaa07e50e3b8332da8f7198d1fc54d21afb"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/artifacts/manifest.json",
+        "sha256": "9f66ca6962e2592e30a5b1b47c6932ce4475b78c00696f8c96cab1a29949dce8"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/config.json",
+        "sha256": "480383301112925513d56bf3de57d7d4c32fe2b51b99792def1a341c2538c875"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/lock.json",
+        "sha256": "03b98a320bf7e9cceb710c0deb4afb1fbed9b5ed26e922e85c69dec0cfb8d0cd"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/result.json",
+        "sha256": "54887832e0cfb0076d67180c6ea56e04d438bd2400deec073fb8b4c0de2f22d0"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/trial.log",
+        "sha256": "4f0596b008bf04115d22108086698692bd41a90b1fbb5fe551d122729698b15c"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/verifier/regression.json",
+        "sha256": "1594f5200b839cd9a160157088d1ae1b77b2530c819dec98bb9ff8bfbafe68df"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/verifier/requirements.json",
+        "sha256": "6b89af7bec7580b37efaf84cf11f5d3bee5d3cdad0e261faca8e8755f9a7ec60"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/verifier/reward.txt",
+        "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/click-helpformatter-write-table__HRAZpC9/verifier/test-stdout.txt",
+        "sha256": "e2d656a211e9b78e126451973e1028da7b31d5915ba42501988a4a35b5583179"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/config.json",
+        "sha256": "e25e54c9e7c04f39f0c3b18c1748bf5e30e2385bda31b5629ce8ab91b8c0348b"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/job.log",
+        "sha256": "2b1ecab528506733148149bfe96a227fec32f7b74e71d261ca1eb3106c5ece04"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/lock.json",
+        "sha256": "34480d8742b413cc879a912225b0eab949824e636cd34bd1c2bb3d65eb2831b8"
+      },
+      {
+        "executable": false,
+        "path": "jobs/oracle/result.json",
+        "sha256": "dc7eeae28a5e42cbe1a5a3d10950bc81aacf9a6d9a80f6e0c7a3a1e954f55111"
+      },
+      {
+        "executable": false,
+        "path": "lint.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "executable": false,
+        "path": "lint.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "executable": false,
+        "path": "nop.stderr.log",
+        "sha256": "2783c30b399163283ec47445cafea3fa57d8d6ec197a341ee30131a71a0db020"
+      },
+      {
+        "executable": false,
+        "path": "nop.stdout.log",
+        "sha256": "ed1ebdc0ab1a714fb088ff15c081d18532a2b39500c46ae85bacbfce532616ab"
+      },
+      {
+        "executable": false,
+        "path": "oracle.stderr.log",
+        "sha256": "819c54fc8912f3d14aec5c40b537c737524cf78829a4d7bb829fa024d963a085"
+      },
+      {
+        "executable": false,
+        "path": "oracle.stdout.log",
+        "sha256": "b38e76542401bfe7e3fb48bf177ca4d330ee3570d34fc3478445d8417fbf145e"
+      }
+    ],
+    "harbor_version": "0.25.0",
+    "packages_unchanged": true,
+    "status": "passed",
+    "tasks": [
+      "task-factory/click-helpformatter-write-table"
+    ]
+  },
+  "inputs": {
+    "implementation-acceptance.py": "05de5a9a07a277a53622941c9b02d3aff3444d13267a26c05f1b5bd3fa165b2b",
+    "implementation-campaign.py": "abfdbf83636270f9b502faf2f493f5eea6d43f5cb1c79fc43363356e1686df9a",
+    "implementation-codex_provider.py": "9aba557379ebdd9f7f001ed2956b492cd5437847e30d476be9c98cb9e822fe0c",
+    "implementation-edits.py": "f0fd07560135053efbd04638cdbd2d978e53d056cce1720e822ef84555f51f44",
+    "implementation-exporter.py": "fe9110960a52250ffd62a857092dd59bee36c3203a8a37487e1107f1eaae71a5",
+    "implementation-fixtures.py": "d697d248df3567e96132aaa49738af51c44c23bbaa43041234a1c646a42a42a7",
+    "implementation-generation.py": "78de8e60caa00b4233d84096823d619ff365f83c43f1714cb1bdd97e86519573",
+    "implementation-harbor.py": "48e5a3d4ea99af5c0d0e96e270e7b9ae07e3fb1637f0ec4a4c4af4d980727f2f",
+    "implementation-harness/pytest_driver.py": "00a9610b3932f0aea8b76d12fc95744fca2000fe4e13b2a82968dce00af8eb73",
+    "implementation-harness/pytest_score.py": "09a99b18c683a3afbd6e30f9602c73e6ea5383693b202fdc80c50b43164bfd2e",
+    "implementation-harness/unittest_driver.py": "1f9e33a4c69de89bc5f6dd346f743c40494cafe34db00ccae76107d2c81a58c2",
+    "implementation-models.py": "b91e7b4ec6bcd7cd85f8624cf8ff709c926f06ffb92302e3035ec7dd995d0935",
+    "implementation-repair.py": "53dbc2e66bfd5eca6e0db3f7229877d6d6c851b969110e00894ab136e33dee4d",
+    "implementation-reports.py": "b37fb0216eb04d03fdf3fd8a55e12895c71258c9af7ecf046f64aac7e2498251",
+    "implementation-repository.py": "fb20930173365bd4c2d690db0717d215ae40cbbbfc896c1a151de1d28a2dca20",
+    "implementation-sandbox.py": "7e7e0dc39c03a3a6c993079e944aaaf3044f351310f7656255c8e2be5511d758",
+    "implementation-serialization.py": "1f175cdb4eb9bdcce0159d39b8006281af728df06edbb0e8679423f523a12b6a",
+    "implementation-storage.py": "7dba144db11b3ed16944207132145895eb26961af853043442f5b12f72181500",
+    "manifest": "5c8f0ef3c40ed38fb05eb3e383be97a8bb5526950827f9e36db721692cb6777f",
+    "provider_settings": "2062efabd2184f102ec5a2e7eae092d856bf36cc7fc41b35180042334ba60003",
+    "repository-click": "616e62aa80f3b84bb8b5a60a8ea02f4d19527a4df39846bf49a2ae36101274e5"
+  },
+  "name": "click-extension-revised",
+  "started_at": "2026-11-29T12:39:52.231858+00:00",
+  "status": "incomplete",
+  "store": "/Users/mk/workspace/hackathon/innodata/.factory",
+  "tasks": {
+    "bounded-verbosity-option": {
+      "attempts": [
+        {
+          "decision": "rejected",
+          "directory": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/bounded-verbosity-option/attempt-1",
+          "generation": {
+            "acceptance": "pending",
+            "case": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/bounded-verbosity-option/attempt-1/construction/case",
+            "construction": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/bounded-verbosity-option/attempt-1/construction/construction.json",
+            "cost_accounting": "subscription-unpriced",
+            "estimated_usd": null,
+            "mode": "live",
+            "run_id": "run-0a9b9fce2a4e4c5da87c562823d7b643",
+            "task_id": "click-verbosity-option"
+          },
+          "kind": "generation",
+          "number": 1,
+          "phase": "done",
+          "report": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/bounded-verbosity-option/attempt-1/validation.json",
+          "validation_attempts": 1
+        }
+      ],
+      "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate",
+      "status": "rejected"
+    },
+    "help-formatter-tables": {
+      "attempts": [
+        {
+          "decision": "rejected",
+          "diagnosis": {
+            "feedback": "Strengthen the existing R5 check `feature_checks.py::test_write_table_wraps_last_column` with a boundary case where the correct final-column width and `width + 1` produce different line breaks. Keep the mapped test ID and all current assertions; choose text whose next word fits only with the extra character, and assert exact continuation indentation and output.",
+            "reason": "The `last_column_one_character_too_wide` variant changes the required width formula from `max(1, available)` to `max(1, available + 1)`, directly violating R5, yet all requirement checks pass. The reference and independent alternative both pass, regressions pass, and the other variants are rejected, so this is a specific weakness in the R5 test rather than a broken reference or contract conflict.",
+            "requires_contract_revision": false,
+            "schema_version": "1",
+            "stage": "tests"
+          },
+          "diagnosis_started": true,
+          "directory": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-1",
+          "generation": {
+            "acceptance": "pending",
+            "case": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-1/construction/case",
+            "construction": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-1/construction/construction.json",
+            "cost_accounting": "subscription-unpriced",
+            "estimated_usd": null,
+            "mode": "live",
+            "run_id": "run-49cd60628e4c4d9daa8f559be70e3353",
+            "task_id": "click-helpformatter-write-table"
+          },
+          "kind": "generation",
+          "number": 1,
+          "phase": "diagnosis",
+          "report": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-1/validation.json",
+          "validation_attempts": 1
+        },
+        {
+          "decision": "accepted",
+          "directory": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-2",
+          "generation": {
+            "acceptance": "pending",
+            "case": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-2/construction/case",
+            "construction": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-2/construction/construction.json",
+            "cost_accounting": "subscription-unpriced",
+            "estimated_usd": null,
+            "mode": "live",
+            "run_id": "run-8a4c3fdf57e6410da3e288e6442d1c02",
+            "task_id": "click-helpformatter-write-table"
+          },
+          "kind": "repair-tests",
+          "number": 2,
+          "phase": "done",
+          "report": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/attempts/help-formatter-tables/attempt-2/validation.json",
+          "validation_attempts": 1
+        }
+      ],
+      "package": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/packages/click-helpformatter-write-table",
+      "run_id": "run-8a4c3fdf57e6410da3e288e6442d1c02",
+      "status": "accepted"
+    }
+  },
+  "updated_at": "2026-11-29T12:53:21.271338+00:00",
+  "version": "campaign-v1"
+}
