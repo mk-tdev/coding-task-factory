@@ -17,6 +17,8 @@ export CLOUDSDK_CORE_ACCOUNT="$GCP_ACCOUNT"
 G=(--project "$GCP_PROJECT" --zone "$GCP_ZONE")
 REGION="${GCP_ZONE%-*}"
 STOP_POLICY="${STOP_POLICY:-nightly-stop}"
+DEMO_PORT="${DEMO_PORT:-8766}"
+demo_host() { echo "$(ip | tr . -).sslip.io"; }
 
 ip() { gcloud compute instances describe "$VM_NAME" "${G[@]}" --format='value(networkInterfaces[0].accessConfigs[0].natIP)'; }
 state() { gcloud compute instances describe "$VM_NAME" "${G[@]}" --format='value(status)'; }
@@ -98,6 +100,65 @@ Restart=on-failure
 WantedBy=multi-user.target
 UNIT
 sudo systemctl daemon-reload && sudo systemctl enable --now mission-control && systemctl is-active mission-control" ;;
+  install-demo)
+    # Password-protected live mission control at https://<ip>.sslip.io (redacted view, separate service).
+    need_running
+    addr=$(ip)
+    gcloud compute addresses describe demo-ip --project "$GCP_PROJECT" --region "$REGION" >/dev/null 2>&1 ||
+      gcloud compute addresses create demo-ip --project "$GCP_PROJECT" --region "$REGION" --addresses="$addr" >/dev/null
+    gcloud compute firewall-rules describe allow-demo-web --project "$GCP_PROJECT" >/dev/null 2>&1 ||
+      gcloud compute firewall-rules create allow-demo-web --project "$GCP_PROJECT" --allow=tcp:80,tcp:443 \
+        --target-tags=demo-web --description="Caddy for the mission control demo" >/dev/null
+    gcloud compute instances add-tags "$VM_NAME" "${G[@]}" --tags=demo-web >/dev/null
+    if [[ -z "${DEMO_PASSWORD:-}" ]]; then
+      DEMO_USER="${DEMO_USER:-judge}"; DEMO_PASSWORD="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-16)"
+      printf '\nDEMO_USER=%s\nDEMO_PASSWORD=%s\n' "$DEMO_USER" "$DEMO_PASSWORD" >> "$ENV_FILE"
+    fi
+    host="$(demo_host)"
+    printf '%s\n' "$DEMO_PASSWORD" | remote "$VM_USER@$addr" "set -e
+      read -r pw
+      command -v caddy >/dev/null || {
+        sudo apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl >/dev/null
+        curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+        curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt | sudo tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
+        sudo apt-get update -qq && sudo apt-get install -y -qq caddy >/dev/null; }
+      hash=\$(caddy hash-password --plaintext \"\$pw\")
+      sudo tee /etc/systemd/system/mission-control-public.service >/dev/null <<UNIT
+[Unit]
+Description=Task factory mission control, redacted view for the demo (localhost only)
+After=network-online.target docker.service
+
+[Service]
+User=$VM_USER
+WorkingDirectory=/home/$VM_USER/$REMOTE_DIR
+ExecStart=/usr/bin/python3 /home/$VM_USER/$REMOTE_DIR/scripts/mission_control.py --root /home/$VM_USER/$REMOTE_DIR --port $DEMO_PORT --public
+Environment=PATH=/home/$VM_USER/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+      sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
+$host {
+	basic_auth {
+		$DEMO_USER \$hash
+	}
+	header Cache-Control no-store
+	reverse_proxy 127.0.0.1:$DEMO_PORT
+}
+CADDY
+      sudo systemctl daemon-reload && sudo systemctl enable --now mission-control-public >/dev/null 2>&1
+      sudo systemctl restart mission-control-public && sudo systemctl reload-or-restart caddy"
+    echo "Live demo: https://$host  (user: $DEMO_USER, password in .env.cloud)" ;;
+  snapshot)
+    # Refresh the public, static mission control page published on GitHub Pages.
+    need_running
+    remote "$VM_USER@$(ip)" "cd ~/$REMOTE_DIR && python3 scripts/mission_control.py --root . --snapshot docs/mission-control.html"
+    rsync -az -e "ssh -i $KEY -o UserKnownHostsFile=$KNOWN" "$VM_USER@$(ip):~/$REMOTE_DIR/docs/mission-control.html" "$ROOT/docs/"
+    echo "Updated docs/mission-control.html. Commit and push to publish it on GitHub Pages." ;;
+  demo)
+    echo "Static (always on):  https://${PAGES_URL:-<user>.github.io/<repo>}/"
+    echo "Live (while the VM runs): https://$(demo_host)  user: ${DEMO_USER:-judge}  password: ${DEMO_PASSWORD:-<run install-demo>}" ;;
   *)
     cat <<'HELP'
 Usage: scripts/cloud.sh COMMAND
@@ -111,6 +172,9 @@ Usage: scripts/cloud.sh COMMAND
   job NAME CMD...    run CMD detached on the VM, logging to artifacts/NAME.log
   dash               open mission control through an SSH tunnel
   install-dashboard  install mission control as a service (once)
+  install-demo       password-protected live mission control over HTTPS (once)
+  snapshot           refresh docs/mission-control.html (static page for GitHub Pages)
+  demo               print the demo links and login
 HELP
     ;;
 esac

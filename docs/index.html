@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coding Task Factory</title>
+<meta name="description" content="A factory that turns a real repository into verified Harbor coding tasks: six Click feature tasks, all evidence published.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Demo hub: one reading column. Headline, release numbers, then the three ways in (evidence, snapshot, live). */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b1f2a; --muted:#5b6475; --line:#dde1e8;
+  --accent:#2f4bb3; --accent-soft:#e6eafb; --good:#1d7a4f; --good-bg:#e3f3ea; --warn:#8a5a00; --warn-bg:#fbf0d9;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --surface:#1a1e27; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
+  --accent:#8ea2ff; --accent-soft:#232b4a; --good:#5fd39a; --good-bg:#173528; --warn:#f0c060; --warn-bg:#3a2e14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --surface:#1a1e27; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
+  --accent:#8ea2ff; --accent-soft:#232b4a; --good:#5fd39a; --good-bg:#173528; --warn:#f0c060; --warn-bg:#3a2e14; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans)}
+main{max-width:1000px;margin:0 auto;padding-block:48px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:36px}
+main>*{min-width:0}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600}
+h2{font-size:1.15rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:12px}
+.lede{font-size:1.08rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px}
+.stat b{font:600 1.55rem/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.door{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;transition:border-color .15s}
+.door:hover,.door:focus-visible{border-color:var(--accent);outline:none}
+.door p{color:var(--muted);font-size:.92rem}
+.door .go{font:500 .85rem var(--mono);color:var(--accent)}
+.pill{justify-self:start;padding:1px 9px;border-radius:999px;font:500 .74rem/1.7 var(--mono)}
+.on{background:var(--good-bg);color:var(--good)} .lock{background:var(--warn-bg);color:var(--warn)} .static{background:var(--accent-soft);color:var(--accent)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.step{padding:14px 16px;border-right:1px solid var(--line);display:grid;gap:4px}
+.step:last-child{border-right:0}
+.step b{font:600 .78rem var(--mono);color:var(--accent)}
+.step span{font-size:.88rem;color:var(--muted)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.tasks li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:2px}
+.tasks li span{color:var(--muted);font-size:.84rem}
+section{display:grid;gap:14px}
+footer{color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:620px){.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+</style></head><body><main>
+
+<header>
+  <span class="eyebrow">Innodata AI Hackathon · Track 1 · Coding Task Factory</span>
+  <h1>Real repository in, verified Harbor coding tasks out</h1>
+  <p class="lede">The factory reads <code>pallets/click</code> 8.5.1, proposes features, writes tests and a reference patch, and keeps a task only after it passes nine acceptance gates and Harbor 0.25.0 <code>nop</code>/<code>oracle</code> checks. Every attempt, including the rejected ones, is published.</p>
+</header>
+
+<div class="stats" aria-label="Release numbers">
+  <div class="stat"><b>6</b><span>feature tasks across 4 Click subsystems</span></div>
+  <div class="stat"><b>12 / 12</b><span>Harbor 0.25.0 nop/oracle trials passing</span></div>
+  <div class="stat"><b>114</b><span>isolated factory observations</span></div>
+  <div class="stat"><b>21</b><span>fault variants detected by the tests</span></div>
+  <div class="stat"><b>18 / 18</b><span>Codex <code>gpt-5.6-sol</code> agent trials solved</span></div>
+</div>
+
+<section aria-labelledby="doors">
+  <h2 id="doors">Open the demo</h2>
+  <div class="doors">
+    <a class="door" href="dashboard.html">
+      <span class="pill static">always on</span>
+      <h3>Evidence dashboard</h3>
+      <p>Each task's gate results, fault variants, Harbor rewards and agent trials, built from the published release evidence.</p>
+      <span class="go">dashboard.html →</span>
+    </a>
+    <a class="door" href="mission-control.html">
+      <span class="pill static">always on · snapshot</span>
+      <h3>Mission control snapshot</h3>
+      <p>A frozen copy of the live operations view: every campaign with model calls against budget, why tasks stopped, Harbor checks and job logs.</p>
+      <span class="go">mission-control.html →</span>
+    </a>
+    <a class="door" href="https://35-197-130-139.sslip.io" rel="noopener">
+      <span class="pill lock">live · login required</span>
+      <h3>Live mission control</h3>
+      <p>The same view streaming from the cloud runner every 5 seconds. Available while the VM is up (it stops nightly at 23:00 SGT). Ask the team for the login.</p>
+      <span class="go">35-197-130-139.sslip.io →</span>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How a task is made</h2>
+  <div class="flow">
+    <div class="step"><b>01 propose</b><span>Model reads Click source and proposes features outside existing tasks</span></div>
+    <div class="step"><b>02 build</b><span>Brief, tests and reference patch under a shared call budget</span></div>
+    <div class="step"><b>03 gate</b><span>L0–L8: healthy baseline, real gap, mutants caught, alternative passes</span></div>
+    <div class="step"><b>04 repair</b><span>At most two bounded repairs; contract conflicts go to review, never rewritten</span></div>
+    <div class="step"><b>05 export</b><span>Harbor 0.25 package, verified with <code>nop</code> 0.0 and <code>oracle</code> 1.0</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="tasks">
+  <h2 id="tasks">The six tasks</h2>
+  <ul class="tasks">
+    <li><code>Context.iter_contexts</code><span>command runtime · core.py</span></li>
+    <li><code>Result.to_dict</code><span>testing harness · testing.py</span></li>
+    <li><code>HelpFormatter.write_table</code><span>help formatting · formatting.py</span></li>
+    <li><code>DelimitedList</code><span>argument conversion · types.py</span></li>
+    <li><code>KeyValue</code><span>argument conversion · types.py</span></li>
+    <li><code>Duration</code><span>argument conversion · types.py</span></li>
+  </ul>
+</section>
+
+<footer>
+  <a href="https://github.com/mk-tdev/coding-task-factory">Source on GitHub</a>
+  <a href="https://github.com/mk-tdev/coding-task-factory/blob/main/docs/tasks.md">Task catalogue</a>
+  <a href="https://github.com/mk-tdev/coding-task-factory/tree/main/submission/release">Release and evidence</a>
+  <a href="https://github.com/mk-tdev/coding-task-factory/blob/main/docs/cloud-runner.md">Cloud runner guide</a>
+  <span>Base commit <code>cf19179e</code></span>
+</footer>
+</main></body></html>

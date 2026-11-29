@@ -214,6 +214,48 @@ Run it locally against any checkout with
 
 ---
 
+## Sharing the demo
+
+There are two public entry points. Neither exposes SSH or the private tunnel view.
+
+| Link | Always on? | What it is |
+| --- | --- | --- |
+| `https://<user>.github.io/<repo>/` (GitHub Pages) | Yes | Demo hub, evidence dashboard and a static mission control snapshot |
+| `https://<vm-ip-with-dashes>.sslip.io` | While the VM runs | Live mission control, behind a username and password |
+
+Both public views are **redacted**: home paths, e-mail addresses and token-like
+strings are removed, and Codex shows only logged-in yes/no. The private tunnel
+view (`scripts/cloud.sh dash`) stays unredacted.
+
+### Static pages (GitHub Pages)
+
+Pages serves the repository root (`.nojekyll`, `index.html` redirects to
+`docs/`). Refresh the mission control snapshot before a demo:
+
+```bash
+scripts/cloud.sh snapshot            # writes docs/mission-control.html from the VM
+git add docs/mission-control.html && git commit -m "Refresh mission control snapshot" && git push
+```
+
+### Live view (once)
+
+```bash
+scripts/cloud.sh install-demo        # Caddy + HTTPS + basic auth + redacted service
+scripts/cloud.sh demo                # prints both links and the login
+```
+
+`install-demo` reserves the VM's current IP as static address `demo-ip` (so the
+link survives stop/start; about $0.01/hour while the VM is stopped), opens ports
+80/443 to the VM's `demo-web` tag only, installs Caddy, which gets a Let's
+Encrypt certificate for the `sslip.io` name, and runs a second, redacted
+mission control (`mission-control-public`, `127.0.0.1:8766`) behind it. The
+password is generated into `.env.cloud`; to change it, edit `DEMO_PASSWORD` and
+re-run `install-demo`.
+
+To take the live view down: `gcloud compute instances remove-tags ctf-runner --tags demo-web`.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -225,6 +267,7 @@ Run it locally against any checkout with
 | Docker tests fail with "Docker/image unavailable" | Run `uv run task-factory sandbox prepare --pull` on the VM once |
 | `docker: permission denied` in a new shell | Log out and back in (the `docker` group applies to new sessions) |
 | Codex calls fail on the VM | `scripts/cloud.sh ssh codex login status`, then log in again |
+| Live demo link times out | The VM is stopped (`scripts/cloud.sh up`); Caddy and the service start on boot |
 | VM stopped by itself at night | Expected: the 23:00 auto-stop. `scripts/cloud.sh up` |
 | Need an overnight run | `scripts/cloud.sh autostop 6` for that night, then `scripts/cloud.sh autostop` to restore 23:00 |
 

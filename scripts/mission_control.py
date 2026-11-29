@@ -7,6 +7,12 @@ reach it from a laptop through an SSH tunnel (see docs/cloud-runner.md):
 
 It never reads credentials (~/.codex, ~/.claude, environment) and never runs
 commands that change state.
+
+Demo modes:
+  --public              redact home paths, e-mail addresses and token-like strings
+                        (used by the password-protected live demo behind Caddy)
+  --snapshot FILE.html  write one self-contained, redacted page and exit
+                        (published on GitHub Pages as docs/mission-control.html)
 """
 
 import argparse
@@ -21,6 +27,7 @@ import subprocess
 import time
 
 ROOT = Path.cwd()
+PUBLIC = False
 HOURLY_USD = float(os.environ.get("MISSION_HOURLY_USD", "0.15"))
 _cache = {}
 
@@ -226,9 +233,25 @@ EMPTY = {"host": {"cpus": 0, "disk": {"total": 1, "used": 0}}, "containers": {"r
          "release": {"tasks": []}, "logs": [], "codex": {"installed": False, "logged_in": False}}
 
 
+_HOME = re.compile(r"/(?:home|Users)/[^/\s\"']+")
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b")
+_SECRET = re.compile(r"\b(?:sk-|ghp_|gho_|github_pat_|ya29\.|eyJ)[\w.-]{12,}")
+
+
+def redact(value):
+    """Public views: hide home directories, e-mail addresses and anything shaped like a token."""
+    if isinstance(value, str):
+        return _SECRET.sub("***", _EMAIL.sub("***@***", _HOME.sub("~", value)))
+    if isinstance(value, list):
+        return [redact(item) for item in value]
+    if isinstance(value, dict):
+        return {key: redact(item) for key, item in value.items()}
+    return value
+
+
 def snapshot():
     """Each panel is collected independently so one unreadable file cannot blank the page."""
-    out, errors = {"time": time.time(), "root": str(ROOT)}, {}
+    out, errors = {"time": time.time(), "root": str(ROOT), "public": PUBLIC}, {}
     for name, producer in SECTIONS.items():
         try:
             out[name] = producer()
@@ -236,6 +259,9 @@ def snapshot():
             out[name] = EMPTY[name]
             errors[name] = f"{type(exc).__name__}: {exc}"[:300]
     out["errors"] = errors
+    if PUBLIC:
+        out["codex"] = {"installed": out["codex"].get("installed"), "logged_in": out["codex"].get("logged_in")}
+        out = redact(out)
     return out
 
 
@@ -494,7 +520,7 @@ try { const t = localStorage.getItem("mc-theme"); if (t) document.documentElemen
 async function tick(force) {
   if (paused && !force) return;
   try {
-    const s = await (await fetch("/api/state", {cache: "no-store"})).json();
+    const s = window.MC_SNAPSHOT || await (await fetch("api/state", {cache: "no-store"})).json();
     lastOk = Date.now();
     $("title").textContent = "Mission control · " + s.host.hostname;
     vitals(s); campaigns(s); studies(s); release(s); harbor(s); procs(s); containers(s); logs(s);
@@ -506,19 +532,33 @@ async function tick(force) {
   $("dot").classList.toggle("stale", stale);
   $("updated").textContent = lastOk ? (stale ? "connection lost · last " : "live · ") + new Date(lastOk).toLocaleTimeString() : "connecting…";
 }
-tick(true); setInterval(tick, 5000);
+if (window.MC_SNAPSHOT) {
+  tick(true).then(() => {
+    $("dot").classList.add("stale"); $("pause").hidden = true;
+    $("updated").textContent = "snapshot · " + new Date(window.MC_SNAPSHOT.time * 1000).toLocaleString();
+  });
+} else { tick(true); setInterval(tick, 5000); }
 </script></body></html>
 """
 
 
 def main():
-    global ROOT
+    global ROOT, PUBLIC
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--public", action="store_true", help="redact paths, e-mail addresses and tokens")
+    parser.add_argument("--snapshot", type=Path, help="write a static, redacted page to this file and exit")
     args = parser.parse_args()
     ROOT = args.root.expanduser().resolve()
+    PUBLIC = args.public or bool(args.snapshot)
+    if args.snapshot:
+        data = json.dumps(snapshot()).replace("</", "<\\/")
+        page = PAGE.replace("<script>", f"<script>window.MC_SNAPSHOT = {data};</script>\n<script>", 1)
+        args.snapshot.write_text(page)
+        print(f"wrote {args.snapshot}")
+        return
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"mission control on http://{args.host}:{args.port} for {ROOT}", flush=True)
     server.serve_forever()
