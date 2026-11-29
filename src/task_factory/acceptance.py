@@ -86,8 +86,11 @@ def _acceptable_gap(result: ExecutionResult, case: FixtureCase) -> bool:
     if result.outcome != "failed":
         return False
     for test in result.tests:
-        if test.status == "error":
+        if test.status in ("failed", "error"):
             for diagnostic in test.diagnostics:
+                if (diagnostic.exception_type == "AssertionError"
+                        or test.status == "failed" and diagnostic.exception_type == "Failed"):
+                    continue
                 if not any(
                     expected.test_id == test.test_id
                     and expected.exception_type == diagnostic.exception_type

@@ -57,6 +57,21 @@ def test_complete_policy_is_explicitly_development_only(contract, matrix):
     assert set(report.gates) == {f"F{i}" for i in range(9)}
 
 
+@pytest.mark.parametrize("exception_type,expected", [
+    ("RuntimeError", "fail"), ("ValueError", "fail"),
+    ("AttributeError", "fail"), ("Failed", "pass"),
+])
+def test_pytest_failed_disposition_does_not_make_runtime_errors_useful_gaps(
+        contract, matrix, exception_type, expected):
+    results = matrix[4]
+    execution = results["baseline-0/requirements"]
+    records = [updated(test, diagnostics=[Diagnostic(exception_type=exception_type,
+                message="unrelated failure, not a declared API gap")]) if test.status == "failed" else test
+               for test in execution.tests]
+    results["baseline-0/requirements"] = updated(execution, tests=records)
+    assert evaluate(contract, matrix).gates["F3"].outcome == expected
+
+
 def test_variant_target_accepts_the_canonical_test_id(contract, matrix):
     items = list(matrix)
     items[2] = updated(items[2], variants=[updated(item, expected_failed_test="Requirements." + item.expected_failed_test)
