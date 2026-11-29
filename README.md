@@ -5,11 +5,10 @@ task, executes its quality controls, and exports a portable Harbor package.
 The factory supports Python/unittest development cases and a native pytest
 submission adapter for the designated Click repository.
 
-The [Click submission runbook](docs/submission-runbook.md) documents version 0.6.0:
-pristine Git ingestion, automated five-task proposals, offline editable setup,
-native pytest reports and Harbor 0.25.0 export with fractional grading. The live
-five-task dataset is being generated and validated; fixture success alone does
-not establish final submission readiness.
+The [submission bundle](submission/README.md) contains five verified Click tasks,
+the official-template slides, an actual CLI demo recording and complete public
+validation evidence. 96 factory observations detect 18 fault variants;
+all ten Harbor 0.25.0 nop/oracle trials pass. The runtime passes 191 tests in hosted CI.
 
 The default demo is an **authored replay**, with zero model calls. Live construction
 supports the OpenAI Responses API or an authenticated Codex CLI. A recorded live
@@ -52,8 +51,9 @@ destination. Full logs and normalized reports are retained in `.factory`.
 
 ## Verify the exports with Harbor
 
-The public adapter pins **Harbor 0.27.0 / task schema 1.4**. This is our tested
-interface, independent of the organizer's eventual installation.
+The fixture-demo adapter pins **Harbor 0.27.0 / task schema 1.4**; the designated
+Click submission uses **Harbor 0.25.0**. This section verifies development fixtures;
+the [submission runbook](docs/submission-runbook.md) verifies the official Click packages.
 
 ```bash
 uv venv .harbor-venv --python 3.12

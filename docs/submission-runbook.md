@@ -120,6 +120,20 @@ with original event timestamps and no environment/keystroke capture. Its idle
 limit allows shortening waits during playback. A terminal recording and any
 edited walkthrough must identify accelerated/shortened idle periods honestly.
 
-At this checkpoint, adapter tests and baseline verification are complete; the
-five-task live run and final submission asset collection are the next recorded
-steps. A passing development fixture does not substitute for that dataset.
+Five feature tasks; 96 isolated factory observations; 18 detected fault variants; ten passing Harbor 0.25.0 nop/oracle trials. 38 logical model calls including proposal and rejected attempts.
+See [the final submission index](../submission/README.md) and its public evidence.
+
+## Verify the published collection
+
+```bash
+uv run python scripts/audit_release.py submission/release
+uv run task-factory verify-package --tasks submission/release/tasks \
+  --destination artifacts/reviewer-harbor --harbor .harbor025-venv/bin/harbor
+```
+
+The portable `configs/campaign-click.json` generates fresh tasks after source
+preparation. Recovery manifests preserve exact historical paths and require the
+corresponding archived artifacts; they are evidence, not a replacement for the
+fresh-generation command. The native execution matrix is Python 3.12 on Linux.
+It does not certify every Click-supported Python/platform or run the deselected
+stress suite. No model credentials are required to verify the submitted packages.

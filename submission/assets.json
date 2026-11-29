@@ -1,0 +1,60 @@
+{
+  "release": "v0.6.0",
+  "assets": {
+    "PixelTrendAnalytics-Coding-Task-Factory.pdf": {
+      "sha256": "7a0a9b61665f27a761f49318409db564f3f9dc20e51139f03e487f4e9c4bbe75",
+      "bytes": 426749,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/PixelTrendAnalytics-Coding-Task-Factory.pdf"
+    },
+    "PixelTrendAnalytics-Coding-Task-Factory.pptx": {
+      "sha256": "05888e25ccf6758dc29b3545a6cdc9f149553e7d362517cf787f297935217132",
+      "bytes": 5663560,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/PixelTrendAnalytics-Coding-Task-Factory.pptx"
+    },
+    "coding-task-factory-demo.cast": {
+      "sha256": "a867f052fc01938d28e6729e624e106c5e09340eb3c4061d935eee0b36a70e48",
+      "bytes": 60461,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.cast"
+    },
+    "coding-task-factory-demo.mp4": {
+      "sha256": "f8b4358cc5b07d24104c222010707ff933e8ab44d61fa7166a803665cbc1c3d8",
+      "bytes": 60361033,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.mp4"
+    },
+    "coding-task-factory-demo.sources.json": {
+      "sha256": "7031c936b9cbb6d0f06f0123dc1f70d65c779a0af13750947d53e8cf69bf22ab",
+      "bytes": 3709,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.sources.json"
+    },
+    "coding-task-factory-demo.timeline.json": {
+      "sha256": "229d744122ed345c3fbd16a45ec132fa07e7ed98b87c83c0151ca5e6a13f60f1",
+      "bytes": 82855,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.timeline.json"
+    },
+    "coding-task-factory-evidence.zip": {
+      "sha256": "91897fbe3b39ae039da998b33c53ccdcf301b2641856cefaa65a86a8237059aa",
+      "bytes": 10947812,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-evidence.zip"
+    },
+    "coding-task-factory-tasks.zip": {
+      "sha256": "d1b1925553772597453c092e8809cc3444863103992ebac35f38cff514e55b51",
+      "bytes": 3432674,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-tasks.zip"
+    },
+    "collection-checksums.json": {
+      "sha256": "44eba4ee340cca1889079f917d50a0a82b55a4feb841fa73588bf87a9d9bf03f",
+      "bytes": 346482,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/collection-checksums.json"
+    },
+    "innodata_task_factory-0.6.0-py3-none-any.whl": {
+      "sha256": "5682faaeca9cd4c7401e27b7341d3fcb8b755e2ce048b4afa052cdaaec6b1dda",
+      "bytes": 84362,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/innodata_task_factory-0.6.0-py3-none-any.whl"
+    },
+    "innodata_task_factory-0.6.0.tar.gz": {
+      "sha256": "a841b75a7ee9d8de63ac47527ab47e0c7c02e9f17892edc0cda34885151899d1",
+      "bytes": 230999,
+      "url": "https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/innodata_task_factory-0.6.0.tar.gz"
+    }
+  }
+}

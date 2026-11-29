@@ -1,0 +1,95 @@
+{
+  "description": "Concatenated actual recordings. Gaps retained; no synthetic terminal output.",
+  "sources": [
+    {
+      "recording": "submission/demo/recordings/initial-generation.cast",
+      "sha256": "f7cc09800ac473a9c67c9ffa7235b69bdc088b905da93ac2549fd4a39dd46b7b",
+      "original_header": {
+        "version": 2,
+        "width": 120,
+        "height": 32,
+        "timestamp": 1795948550,
+        "title": "PixelTrendAnalytics: live task-factory campaign",
+        "idle_time_limit": 2.0,
+        "command": "/Users/mk/workspace/hackathon/innodata/.venv/bin/python -m task_factory campaign run configs/campaign-click.json --destination artifacts/click-final --harbor /private/tmp/innodata-harbor025-venv/bin/harbor",
+        "env": {
+          "TERM": "xterm-256color"
+        }
+      },
+      "offset_seconds": 0,
+      "events": 213
+    },
+    {
+      "recording": "submission/demo/recordings/first-recovery.cast",
+      "sha256": "5b81e2489d094e719fc698cf45eab8f2f56abadc5502aba7ecb7dcb87f7e3bd1",
+      "original_header": {
+        "version": 2,
+        "width": 120,
+        "height": 32,
+        "timestamp": 1795950253,
+        "title": "PixelTrendAnalytics: live task-factory campaign",
+        "idle_time_limit": 2.0,
+        "command": "/Users/mk/workspace/hackathon/innodata/.venv/bin/python -m task_factory campaign run configs/campaign-click-recovery.json --destination artifacts/click-release --harbor /private/tmp/innodata-harbor025-venv/bin/harbor",
+        "env": {
+          "TERM": "xterm-256color"
+        }
+      },
+      "offset_seconds": 1703,
+      "events": 99
+    },
+    {
+      "recording": "submission/demo/recordings/duration-recovery.cast",
+      "sha256": "d76a6b44a8ebaf5ba4057dbc8effb2fe0cbdd3de6dd3cc9e8075351117c66690",
+      "original_header": {
+        "version": 2,
+        "width": 120,
+        "height": 32,
+        "timestamp": 1795950671,
+        "title": "PixelTrendAnalytics: live task-factory campaign",
+        "idle_time_limit": 2.0,
+        "command": "/Users/mk/workspace/hackathon/innodata/.venv/bin/python -m task_factory campaign run configs/campaign-click-verified.json --destination artifacts/click-verified --harbor /private/tmp/innodata-harbor025-venv/bin/harbor",
+        "env": {
+          "TERM": "xterm-256color"
+        }
+      },
+      "offset_seconds": 2245.223285,
+      "events": 177
+    },
+    {
+      "recording": "submission/demo/recordings/final-verification.cast",
+      "sha256": "020fcb4bc9ce383f3d64ee496364d4b0d5e16e6241a6a304b54e5a3e25f417dc",
+      "original_header": {
+        "version": 2,
+        "width": 120,
+        "height": 32,
+        "timestamp": 1795951426,
+        "title": "PixelTrendAnalytics: live task-factory campaign",
+        "idle_time_limit": 2.0,
+        "command": "/Users/mk/workspace/hackathon/innodata/.venv/bin/python -m task_factory campaign run configs/campaign-click-ready.json --destination artifacts/click-ready --harbor /private/tmp/innodata-harbor025-venv/bin/harbor",
+        "env": {
+          "TERM": "xterm-256color"
+        }
+      },
+      "offset_seconds": 3099.03545,
+      "events": 135
+    },
+    {
+      "recording": "submission/demo/recordings/final-audit.cast",
+      "sha256": "677f06786880aa92ad8517f0d4c2bad68b67a0b20d6a6e4e2a657f2db0b8b707",
+      "original_header": {
+        "version": 2,
+        "width": 120,
+        "height": 32,
+        "timestamp": 1795952852,
+        "title": "Coding Task Factory: actual submission review",
+        "command": ".venv/bin/python artifacts/review_submission.py",
+        "idle_time_limit": 2.0,
+        "env": {
+          "TERM": "xterm-256color"
+        }
+      },
+      "offset_seconds": 4302,
+      "events": 10
+    }
+  ]
+}

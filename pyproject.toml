@@ -20,7 +20,11 @@ dev = ["pytest>=8,<10"]
 packages = ["src/task_factory"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/configs/live.local.json", "/configs/campaign-automation-recovery.json"]
+exclude = [
+    "/configs/live.local.json",
+    "/configs/campaign-automation-recovery.json",
+    "/submission",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

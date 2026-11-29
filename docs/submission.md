@@ -41,14 +41,13 @@ template has been copied and filled with the actual implementation.
 
 ## Verification status
 
-The published adapter commit passed **176 tests in hosted GitHub Actions**,
+The published adapter commit passed **191 tests in hosted GitHub Actions**,
 including Docker execution and actual Harbor 0.25.0 integration. The full fixture
 demo and legacy Harbor 0.27.0 package checks also passed in that workflow:
-https://github.com/mk-tdev/coding-task-factory/actions/runs/46252765619
+https://github.com/mk-tdev/coding-task-factory/actions/runs/46257017292
 
-The fresh five-task Click campaign and final demo recording are in progress.
-The [submission runbook](submission-runbook.md) gives exact reproduction commands.
-Final per-task and Harbor results will replace this paragraph after collection.
+Five feature tasks; 96 isolated factory observations; 18 detected fault variants; ten passing Harbor 0.25.0 nop/oracle trials. 38 logical model calls including proposal and rejected attempts.
+The [submission index](../submission/README.md) links the runnable packages, evidence, slides and recording. The [runbook](submission-runbook.md) gives exact reproduction commands.
 
 Earlier appdirs/addict pilots and authored fixture runs are development evidence,
 not the five-task submission dataset. Research reports 12–16 preserve their exact
@@ -72,7 +71,7 @@ it does not establish absence from every issue, PR or unpublished idea.
 
 Public source, the official-template slide deck, five verified task packages,
 logs/metrics/failure history, a technical explanation and a recorded end-to-end
-demonstration are the deliverables being assembled. Portal upload and organizer
-acceptance have not been performed. The earlier session announced 6 December
+demonstration are prepared in the submission folder. The user handles portal
+upload. Organizer acceptance has not occurred. The earlier session announced 6 December
 2026; the supplied documents do not specify a precise cutoff/timezone or form
 fields. Confirm those in the actual submission portal before uploading.
