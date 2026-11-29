@@ -1,0 +1,30 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=adcb71733bb20d9ad9bce995b104d4978639c23d27e266a5f631b8db5d541ed6
+  Stored in directory: /tmp/pip-ephem-wheel-cache-go6on9w1/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.F...............                                                        [100%]
+=================================== FAILURES ===================================
+___ TestDurationParsing.test_compound_components_units_order_and_repetition ____
+../checks/feature_checks.py:59: in test_compound_components_units_order_and_repetition
+    assert seconds_type.convert("250MS", None, None) == pytest.approx(0.25)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:718: in convert
+    seconds = self._parse(value, param, ctx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:670: in _parse
+    self.fail("Invalid duration.", param, ctx)
+src/click/types.py:223: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: Invalid duration.
+=========================== short test summary info ============================
+FAILED ::TestDurationParsing::test_compound_components_units_order_and_repetition
+1 failed, 16 passed in 0.09s

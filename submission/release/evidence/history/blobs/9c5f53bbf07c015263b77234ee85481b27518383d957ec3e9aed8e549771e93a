@@ -1,0 +1,38 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=41fb75b8d8dc326cb4845e4a207e1c5c89e3d3283ae62bc202f1fa0570b9bbdc
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qrkgwwmf/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+..F.......F                                                              [100%]
+=================================== FAILURES ===================================
+____________________ test_duration_compound_units_and_order ____________________
+../checks/feature_checks.py:79: in test_duration_compound_units_and_order
+    assert duration.convert("2s1d3h4m", None, None) == pytest.approx(97202.0)
+E   assert 97442.0 == 97202.0 ± 0.097202
+E     
+E     comparison failed
+E     Obtained: 97442.0
+E     Expected: 97202.0 ± 0.097202
+______________ test_duration_integrates_with_click_value_sources _______________
+../checks/feature_checks.py:280: in test_duration_integrates_with_click_value_sources
+    assert result.exit_code == 0, result.output
+E   AssertionError: Wait: 1.5s
+E     Usage: prompt-cli [OPTIONS]
+E     Try 'prompt-cli --help' for help.
+E     
+E     Error: Invalid value for '--wait': 1.5 is not a valid duration; expected components with supported units d, h, m, s, and ms.
+E     
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+=========================== short test summary info ============================
+FAILED ::test_duration_compound_units_and_order - assert 97442.0 == 97202.0 ±...
+FAILED ::test_duration_integrates_with_click_value_sources - AssertionError: ...
+2 failed, 9 passed in 0.06s

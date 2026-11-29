@@ -1,0 +1,11 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -316,7 +316,7 @@
+             "stdout": self.stdout,
+             "stderr": self.stderr,
+             "exit_code": self.exit_code,
+-            "return_value": self.return_value,
++            "return_value": repr(self.return_value),
+             "exception": self.exception,
+         }
+ 

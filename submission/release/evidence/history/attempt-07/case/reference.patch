@@ -1,0 +1,82 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DelimitedList as DelimitedList
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1251,6 +1251,69 @@
+         return [CompletionItem(incomplete, type=type)]
+ 
+ 
++class DelimitedListInfoDict(ParamTypeInfoDict):
++    item_type: ParamTypeInfoDict
++    delimiter: str
++    strip: bool
++    allow_empty: bool
++
++
++class DelimitedList(ParamType[tuple[t.Any, ...]]):
++    """Convert one value into a tuple of delimiter-separated typed items."""
++
++    name = "list"
++
++    def __init__(
++        self,
++        item_type: type[t.Any] | ParamType[t.Any] = str,
++        delimiter: str = ",",
++        strip: bool = True,
++        allow_empty: bool = False,
++    ) -> None:
++        if not delimiter:
++            raise ValueError("delimiter must be a non-empty string")
++
++        self.item_type = convert_type(item_type)
++        self.delimiter = delimiter
++        self.strip = strip
++        self.allow_empty = allow_empty
++
++    def to_info_dict(self) -> DelimitedListInfoDict:
++        return {
++            "item_type": self.item_type.to_info_dict(),
++            "delimiter": self.delimiter,
++            "strip": self.strip,
++            "allow_empty": self.allow_empty,
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        item_metavar = self.item_type.get_metavar(param, ctx)
++
++        if item_metavar is None:
++            item_metavar = self.item_type.name.upper()
++
++        return f"{item_metavar}{self.delimiter}{item_metavar}..."
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[t.Any, ...]:
++        if isinstance(value, str):
++            items: cabc.Sequence[t.Any] = value.split(self.delimiter)
++        elif isinstance(value, cabc.Sequence):
++            items = value
++        else:
++            self.fail("Value must be a string or a sequence.", param, ctx)
++
++        if self.strip:
++            items = tuple(item.strip() if isinstance(item, str) else item for item in items)
++
++        if not self.allow_empty and any(item == "" for item in items):
++            self.fail("Empty item is not allowed.", param, ctx)
++
++        return tuple(self.item_type(item, param, ctx) for item in items)
++
++
+ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 

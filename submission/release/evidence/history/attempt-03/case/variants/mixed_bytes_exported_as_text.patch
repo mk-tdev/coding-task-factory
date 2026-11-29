@@ -1,0 +1,11 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -322,7 +322,7 @@
+ 
+         if include_bytes:
+             rv.update(
+-                output_bytes=self.output_bytes,
++                output_bytes=self.output,
+                 stdout_bytes=self.stdout_bytes,
+                 stderr_bytes=self.stderr_bytes,
+             )

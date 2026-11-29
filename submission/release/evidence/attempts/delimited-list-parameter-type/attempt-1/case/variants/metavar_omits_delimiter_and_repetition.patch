@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1293,7 +1293,7 @@
+         if item_metavar is None:
+             item_metavar = self.item_type.name.upper()
+ 
+-        return f"{item_metavar}{self.delimiter}{item_metavar}..."
++        return item_metavar
+ 
+     def convert(
+         self, value: t.Any, param: Parameter | None, ctx: Context | None

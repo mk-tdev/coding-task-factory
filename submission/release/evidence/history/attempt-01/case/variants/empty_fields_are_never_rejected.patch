@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,7 +1308,7 @@
+         if self.strip:
+             items = tuple(item.strip() if isinstance(item, str) else item for item in items)
+ 
+-        if not self.allow_empty and any(item == "" for item in items):
++        if False and not self.allow_empty and any(item == "" for item in items):
+             self.fail("Empty item is not allowed.", param, ctx)
+ 
+         return tuple(self.item_type(item, param, ctx) for item in items)

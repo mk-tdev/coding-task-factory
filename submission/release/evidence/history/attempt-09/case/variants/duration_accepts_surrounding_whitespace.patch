@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -582,7 +582,7 @@
+                 self._fail(value, param, ctx)
+             text = value[1:]
+         else:
+-            text = value
++            text = value.strip()
+ 
+         if not text:
+             self._fail(value, param, ctx)

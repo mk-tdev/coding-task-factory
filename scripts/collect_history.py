@@ -53,6 +53,15 @@ def main():
     save(Path("artifacts/click-pilot/submission-baseline.json"), Path("native-baseline.json"))
     save(Path("artifacts/click-final/state.json"), Path("initial-campaign-state.json"))
     save(Path("artifacts/click-submission/state.json"), Path("missing-image-campaign-state.json"))
+    intermediate_calls = 0
+    for name in ("click-release", "click-verified"):
+        intermediate = load_campaign(Path("artifacts") / name)
+        save(Path("artifacts") / name / "state.json", Path(name + "-state.json"))
+        for attempt in intermediate["tasks"]["duration-parameter-type"]["attempts"]:
+            if attempt.get("report"):
+                save(Path(attempt["report"]), Path(name + "-duration") / f"attempt-{attempt['number']}.json")
+        calls.extend(intermediate["calls"])
+        intermediate_calls += len(intermediate["calls"])
     queue.append(state)
     # Preserve final retained/repaired construction ledgers without counting a
     # final campaign dispatch again: its durable call ledger is authoritative.
@@ -95,9 +104,10 @@ def main():
         for key, amount in (receipt_usage or {}).items():
             if isinstance(amount, int): usage[key] = usage.get(key, 0) + amount
     accounting = {"prior_construction_dispatches": prior_calls,
+                  "intermediate_recovery_dispatches": intermediate_calls,
                   "final_campaign_dispatches": len(state["calls"]),
                   "proposal_dispatches": discovery["model_calls"],
-                  "total_logical_dispatches": prior_calls + len(state["calls"]) + discovery["model_calls"],
+                  "total_logical_dispatches": prior_calls + intermediate_calls + len(state["calls"]) + discovery["model_calls"],
                   "usage": usage, "estimated_usd": None,
                   "usage_note": "Receipt usage; completed Codex events recover usage for guard-rejected outputs. Reserved dispatches remain counted.",
                   "preserved_blobs": len(seen)}

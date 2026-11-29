@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -610,7 +610,7 @@
+             raise ValueError("output must be 'timedelta' or 'seconds'")
+ 
+         self.output = output
+-        self.allow_negative = allow_negative
++        self.allow_negative = True
+ 
+     def to_info_dict(self) -> DurationInfoDict:
+         return {

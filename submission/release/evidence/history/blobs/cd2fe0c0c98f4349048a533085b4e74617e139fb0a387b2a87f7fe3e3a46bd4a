@@ -1,0 +1,133 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=2c1e02b1b9776c9919b23f56e448852f7bd7fa40895d08e1be809c52ca490f03
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ieqhbwi4/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+___ TestDelimitedListConstruction.test_public_constructor_and_configuration ____
+../checks/feature_checks.py:11: in test_public_constructor_and_configuration
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+________ TestDelimitedListConstruction.test_empty_delimiter_is_rejected ________
+../checks/feature_checks.py:29: in test_empty_delimiter_is_rejected
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListConversion.test_string_input_is_split_stripped_and_converted _
+../checks/feature_checks.py:39: in test_string_input_is_split_stripped_and_converted
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+______ TestDelimitedListConversion.test_non_string_sequence_is_not_split _______
+../checks/feature_checks.py:50: in test_non_string_sequence_is_not_split
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+______ TestDelimitedListConversion.test_strip_false_preserves_field_text _______
+../checks/feature_checks.py:62: in test_strip_false_preserves_field_text
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListConversion.test_child_conversion_receives_original_param_and_context _
+../checks/feature_checks.py:72: in test_child_conversion_receives_original_param_and_context
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_______ TestDelimitedListConversion.test_non_sequence_input_is_rejected ________
+../checks/feature_checks.py:98: in test_non_sequence_input_is_rejected
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+__ TestDelimitedListEmptyItems.test_empty_fields_are_rejected_after_stripping __
+../checks/feature_checks.py:112: in test_empty_fields_are_rejected_after_stripping
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+___ TestDelimitedListEmptyItems.test_empty_fields_are_forwarded_when_allowed ___
+../checks/feature_checks.py:135: in test_empty_fields_are_forwarded_when_allowed
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListEmptyItems.test_allowed_empty_field_uses_child_type_validation _
+../checks/feature_checks.py:144: in test_allowed_empty_field_uses_child_type_validation
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListIntrospection.test_metavar_describes_delimited_repeated_items _
+../checks/feature_checks.py:157: in test_metavar_describes_delimited_repeated_items
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+________ TestDelimitedListIntrospection.test_metavar_uses_child_metavar ________
+../checks/feature_checks.py:172: in test_metavar_uses_child_metavar
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListIntrospection.test_info_dict_includes_child_and_configuration _
+../checks/feature_checks.py:191: in test_info_dict_includes_child_and_configuration
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_ TestDelimitedListComposition.test_single_environment_value_is_split_only_by_delimited_list _
+../checks/feature_checks.py:208: in test_single_environment_value_is_split_only_by_delimited_list
+    assert hasattr(click, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'DelimitedList')
+_ TestDelimitedListComposition.test_multiple_environment_value_uses_existing_outer_splitter _
+../checks/feature_checks.py:223: in test_multiple_environment_value_uses_existing_outer_splitter
+    assert hasattr(click, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'DelimitedList')
+_ TestDelimitedListComposition.test_multiple_cli_values_preserve_outer_grouping _
+../checks/feature_checks.py:240: in test_multiple_cli_values_preserve_outer_grouping
+    assert hasattr(click, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'DelimitedList')
+_____________________ test_top_level_export_is_same_class ______________________
+../checks/feature_checks.py:256: in test_top_level_export_is_same_class
+    assert hasattr(click.types, "DelimitedList")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'DelimitedList')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+=========================== short test summary info ============================
+FAILED ::TestDelimitedListConstruction::test_public_constructor_and_configuration
+FAILED ::TestDelimitedListConstruction::test_empty_delimiter_is_rejected - As...
+FAILED ::TestDelimitedListConversion::test_string_input_is_split_stripped_and_converted
+FAILED ::TestDelimitedListConversion::test_non_string_sequence_is_not_split
+FAILED ::TestDelimitedListConversion::test_strip_false_preserves_field_text
+FAILED ::TestDelimitedListConversion::test_child_conversion_receives_original_param_and_context
+FAILED ::TestDelimitedListConversion::test_non_sequence_input_is_rejected - A...
+FAILED ::TestDelimitedListEmptyItems::test_empty_fields_are_rejected_after_stripping
+FAILED ::TestDelimitedListEmptyItems::test_empty_fields_are_forwarded_when_allowed
+FAILED ::TestDelimitedListEmptyItems::test_allowed_empty_field_uses_child_type_validation
+FAILED ::TestDelimitedListIntrospection::test_metavar_describes_delimited_repeated_items
+FAILED ::TestDelimitedListIntrospection::test_metavar_uses_child_metavar - As...
+FAILED ::TestDelimitedListIntrospection::test_info_dict_includes_child_and_configuration
+FAILED ::TestDelimitedListComposition::test_single_environment_value_is_split_only_by_delimited_list
+FAILED ::TestDelimitedListComposition::test_multiple_environment_value_uses_existing_outer_splitter
+FAILED ::TestDelimitedListComposition::test_multiple_cli_values_preserve_outer_grouping
+FAILED ::test_top_level_export_is_same_class - AssertionError: assert False
+17 failed in 0.10s

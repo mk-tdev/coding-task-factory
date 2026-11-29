@@ -1,0 +1,55 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "contract_family_labels": [
+    "click-parameter-types",
+    "click-testing-result-serialization",
+    "context-ancestry-introspection",
+    "parameter-types"
+  ],
+  "estimated_usd": null,
+  "fault_variants": 18,
+  "final_campaign_model_calls": 2,
+  "final_observations": 96,
+  "harbor_trials": 10,
+  "harbor_version": "0.25.0",
+  "leader": "Muthukumar Arunachalam",
+  "nop_reward": 0,
+  "oracle_reward": 1,
+  "proposal_families": [
+    "argument-conversion-delimited-collections",
+    "argument-conversion-durations",
+    "argument-conversion-typed-mappings",
+    "command-context-introspection",
+    "structured-testing-results"
+  ],
+  "repository": "https://github.com/pallets/click",
+  "status": "passed",
+  "tasks": [
+    {
+      "fail_to_pass": 9,
+      "pass_to_pass": 2434,
+      "task_id": "click-context-iter-contexts"
+    },
+    {
+      "fail_to_pass": 17,
+      "pass_to_pass": 2434,
+      "task_id": "click-delimited-list-param-type"
+    },
+    {
+      "fail_to_pass": 17,
+      "pass_to_pass": 2434,
+      "task_id": "click-duration-param-type"
+    },
+    {
+      "fail_to_pass": 14,
+      "pass_to_pass": 2435,
+      "task_id": "click-key-value-param-type"
+    },
+    {
+      "fail_to_pass": 9,
+      "pass_to_pass": 2434,
+      "task_id": "click-result-to-dict"
+    }
+  ],
+  "team": "PixelTrendAnalytics"
+}

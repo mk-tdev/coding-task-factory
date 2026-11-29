@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1317,7 +1317,7 @@
+                     param,
+                     ctx,
+                 )
+-            key, item_value = value.split(self.separator, 1)
++            key, item_value = value.rsplit(self.separator, 1)
+         elif isinstance(value, (list, tuple)) and len(value) == 2:
+             key, item_value = value
+         else:

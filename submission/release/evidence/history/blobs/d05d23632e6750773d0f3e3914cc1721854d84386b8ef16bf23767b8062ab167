@@ -1,0 +1,23 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=9b5b41323b7650b8949f15a32606f43188ae0629f9e9059633b504f9229dcdea
+  Stored in directory: /tmp/pip-ephem-wheel-cache-jutf2sey/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.......F.........                                                        [100%]
+=================================== FAILURES ===================================
+__ TestDelimitedListEmptyItems.test_empty_fields_are_rejected_after_stripping __
+../checks/feature_checks.py:118: in test_empty_fields_are_rejected_after_stripping
+    with pytest.raises(click.BadParameter, match="(?i)empty.*item|item.*empty"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+=========================== short test summary info ============================
+FAILED ::TestDelimitedListEmptyItems::test_empty_fields_are_rejected_after_stripping
+1 failed, 16 passed in 0.06s

@@ -1,0 +1,32 @@
+  3/3 Mean: 0.148 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:01 0:00:00
+diagnostic-packages • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      2 │          1 │ 0.148 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Reward             ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ 0.4444444444444444 │     1 │
+│ 0.0                │     1 │
+└────────────────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception               ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ RewardFileNotFoundError │     1 │
+└─────────────────────────┴───────┘
+
+Job Info
+Total runtime: 1m 2s
+Results written to 
+/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/r
+eward-semantics/result.json
+Inspect results by running `harbor view 
+/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs`
+Share results by running `harbor upload 
+/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/r
+eward-semantics`
+

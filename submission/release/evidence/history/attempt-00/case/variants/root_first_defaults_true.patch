@@ -1,0 +1,11 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -735,7 +735,7 @@
+         return rv.lstrip()
+ 
+     def iter_contexts(
+-        self, *, root_first: bool = False
++        self, *, root_first: bool = True
+     ) -> cabc.Iterator[Context]:
+         """Iterate over this context and its ancestors.
+ 

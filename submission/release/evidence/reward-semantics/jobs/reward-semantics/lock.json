@@ -1,0 +1,143 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-11-29T11:07:05.718180Z",
+    "harbor": {
+        "version": "0.25.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 1,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "VerifierTimeoutError",
+            "RewardFileNotFoundError",
+            "AgentAuthenticationError",
+            "AgentTimeoutError",
+            "ApiUsageLimitError",
+            "ModelNotFoundError",
+            "UnsupportedModelParametersError",
+            "RewardFileEmptyError",
+            "AgentSafetyRefusalError",
+            "VerifierOutputParseError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "diagnostic-crash",
+                "type": "local",
+                "digest": "sha256:58658b401b8f91c04b532dba00e75af78bcb12710fcf90c176b3b4f14392025a",
+                "source": "diagnostic-packages",
+                "path": "/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/diagnostic-packages/diagnostic-crash"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "diagnostic-partial",
+                "type": "local",
+                "digest": "sha256:0d1628a54ae8b6b4bd23266800cb19baf85747b4f8514cfa67d0f2fc6e0f153a",
+                "source": "diagnostic-packages",
+                "path": "/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/diagnostic-packages/diagnostic-partial"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "diagnostic-regression",
+                "type": "local",
+                "digest": "sha256:e1d1b89f705a030b738e05173f59eb8e731b2930b35175032f3c26bafc202a5f",
+                "source": "diagnostic-packages",
+                "path": "/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/diagnostic-packages/diagnostic-regression"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            }
+        }
+    ]
+}

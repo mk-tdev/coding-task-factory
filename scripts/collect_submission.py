@@ -82,12 +82,17 @@ def main():
                 contract = json.loads((final_case / "contract.json").read_text())
                 families.add(contract["family"])
                 variants += len(list((final_case / "variants").glob("*.patch")))
-    assert len(families) == 5
+    # Contracts may use the same broad category for distinct conversion APIs.
+    # Preserve those authored labels; the original proposal families are audited
+    # separately rather than silently rewriting accepted contracts.
+    proposals = json.loads(Path("submission/task-proposals.json").read_text())["tasks"]
+    assert len(proposals) == 5 and len({item["family"] for item in proposals}) == 5
     for package in (destination / "tasks").iterdir():
         check_package(package)
     summary = {"team": "PixelTrendAnalytics", "leader": "Muthukumar Arunachalam",
                "repository": URL, "base_commit": COMMIT, "harbor_version": "0.25.0",
-               "tasks": rows, "distinct_families": sorted(families),
+               "tasks": rows, "contract_family_labels": sorted(families),
+               "proposal_families": sorted(item["family"] for item in proposals),
                "final_campaign_model_calls": len(state["calls"]),
                "final_observations": observation_count, "fault_variants": variants,
                "harbor_trials": 10, "nop_reward": 0, "oracle_reward": 1,

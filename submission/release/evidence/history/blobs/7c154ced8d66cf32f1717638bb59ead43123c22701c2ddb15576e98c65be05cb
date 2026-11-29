@@ -1,0 +1,22 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=e608452f1d7acf94fe8f04866a0a2bc4271301eef5ed733d5aedfa67ad974a4e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-l4_abyv3/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+...........F...                                                          [100%]
+=================================== FAILURES ===================================
+_ TestKeyValueMetadata.test_info_dict_describes_nested_types_and_configuration _
+../checks/feature_checks.py:166: in test_info_dict_describes_nested_types_and_configuration
+    assert info["allow_empty_value"] is False
+E   assert True is False
+=========================== short test summary info ============================
+FAILED ::TestKeyValueMetadata::test_info_dict_describes_nested_types_and_configuration
+1 failed, 14 passed in 0.05s

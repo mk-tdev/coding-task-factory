@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1305,7 +1305,7 @@
+         else:
+             self.fail("Value must be a string or a sequence.", param, ctx)
+ 
+-        if self.strip:
++        if True:
+             items = tuple(item.strip() if isinstance(item, str) else item for item in items)
+ 
+         if not self.allow_empty and any(item == "" for item in items):

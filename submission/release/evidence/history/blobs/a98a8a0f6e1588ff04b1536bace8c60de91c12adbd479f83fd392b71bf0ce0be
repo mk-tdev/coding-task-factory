@@ -1,0 +1,25 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=bfa17d3c660ef332403ffa6d25cc8811527a9330ba3942f615aa8b0493cc0fa6
+  Stored in directory: /tmp/pip-ephem-wheel-cache-2dpjwkyh/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+....F............                                                        [100%]
+=================================== FAILURES ===================================
+______ TestDelimitedListConversion.test_strip_false_preserves_field_text _______
+../checks/feature_checks.py:69: in test_strip_false_preserves_field_text
+    assert result == (" a", " b ")
+E   AssertionError: assert ('a', 'b') == (' a', ' b ')
+E     
+E     At index 0 diff: 'a' != ' a'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::TestDelimitedListConversion::test_strip_false_preserves_field_text
+1 failed, 16 passed in 0.06s

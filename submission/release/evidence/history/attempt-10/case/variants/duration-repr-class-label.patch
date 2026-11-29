@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -727,7 +727,7 @@
+ 
+     def __repr__(self) -> str:
+         return (
+-            f"Duration(output={self.output!r}, "
++            f"DurationType(output={self.output!r}, "
+             f"allow_negative={self.allow_negative!r})"
+         )
+ 

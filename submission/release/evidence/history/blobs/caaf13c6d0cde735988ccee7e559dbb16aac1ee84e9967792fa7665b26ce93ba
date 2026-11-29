@@ -1,0 +1,46 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=91f79a56b4f59cf78f612d4981ee7896982a097fb1f715e4cc1348ecbd98666e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-07dc5ltv/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.F...F.F........F                                                        [100%]
+=================================== FAILURES ===================================
+___ TestDurationParsing.test_compound_components_units_order_and_repetition ____
+../checks/feature_checks.py:56: in test_compound_components_units_order_and_repetition
+    assert timedelta_type.convert("2s1d3h4m", None, None) == datetime.timedelta(seconds=97442)
+E   AssertionError: assert datetime.timedelta(days=1, seconds=11044) == datetime.timedelta(days=1, seconds=11042)
+E    +  where datetime.timedelta(days=1, seconds=11044) = convert('2s1d3h4m', None, None)
+E    +    where convert = Duration(output='timedelta', allow_negative=False).convert
+E    +  and   datetime.timedelta(days=1, seconds=11042) = <class 'datetime.timedelta'>(seconds=97442)
+E    +    where <class 'datetime.timedelta'> = datetime.timedelta
+_____________ TestDurationOutputs.test_timedelta_mode_and_identity _____________
+../checks/feature_checks.py:121: in test_timedelta_mode_and_identity
+    assert converted == datetime.timedelta(days=1, seconds=3, milliseconds=4)
+E   AssertionError: assert datetime.timedelta(days=1, seconds=6, microseconds=4000) == datetime.timedelta(days=1, seconds=3, microseconds=4000)
+E    +  where datetime.timedelta(days=1, seconds=3, microseconds=4000) = <class 'datetime.timedelta'>(days=1, seconds=3, milliseconds=4)
+E    +    where <class 'datetime.timedelta'> = datetime.timedelta
+_____ TestDurationOutputs.test_seconds_mode_inputs_identity_and_validation _____
+../checks/feature_checks.py:137: in test_seconds_mode_inputs_identity_and_validation
+    assert parsed == 1.25
+E   assert 2.5 == 1.25
+__ TestDurationCompatibility.test_prompt_pipeline_handles_repeated_conversion __
+../checks/feature_checks.py:279: in test_prompt_pipeline_handles_repeated_conversion
+    assert seconds_result.output.endswith("1.25\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method endswith of str object at 0xffff9e148730>('1.25\n')
+E    +    where <built-in method endswith of str object at 0xffff9e148730> = 'Duration: 1.25s\n2.50\n'.endswith
+E    +      where 'Duration: 1.25s\n2.50\n' = <Result okay>.output
+=========================== short test summary info ============================
+FAILED ::TestDurationParsing::test_compound_components_units_order_and_repetition
+FAILED ::TestDurationOutputs::test_timedelta_mode_and_identity - AssertionErr...
+FAILED ::TestDurationOutputs::test_seconds_mode_inputs_identity_and_validation
+FAILED ::TestDurationCompatibility::test_prompt_pipeline_handles_repeated_conversion
+4 failed, 13 passed in 0.09s

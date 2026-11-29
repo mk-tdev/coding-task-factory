@@ -1,0 +1,33 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=055789af60d944c2fe83517f5d2584788da010e84e3ffbb5127cef07d397a287
+  Stored in directory: /tmp/pip-ephem-wheel-cache-l45ejwik/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+..F.F..F.                                                                [100%]
+=================================== FAILURES ===================================
+_______________ test_to_dict_returns_independent_top_level_dicts _______________
+../checks/feature_checks.py:99: in test_to_dict_returns_independent_top_level_dicts
+    assert first is not second
+E   AssertionError: assert {'exception': None, 'exit_code': 0, 'output': 'out\nerr\n', 'return_value': {'nested': 'value'}, ...} is not {'exception': None, 'exit_code': 0, 'output': 'out\nerr\n', 'return_value': {'nested': 'value'}, ...}
+__________________________ test_to_dict_empty_streams __________________________
+../checks/feature_checks.py:138: in test_to_dict_empty_streams
+    assert with_bytes["output_bytes"] == b""
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'output_bytes'
+___________________ test_to_dict_include_bytes_truth_testing ___________________
+../checks/feature_checks.py:194: in test_to_dict_include_bytes_truth_testing
+    assert "output_bytes" not in falsy
+E   AssertionError: assert 'output_bytes' not in {'exception': None, 'exit_code': 0, 'output': 'out\nerr\n', 'output_bytes': b'out\r\nerr\r\n', ...}
+=========================== short test summary info ============================
+FAILED ::test_to_dict_returns_independent_top_level_dicts - AssertionError: a...
+FAILED ::test_to_dict_empty_streams - KeyError: 'output_bytes'
+FAILED ::test_to_dict_include_bytes_truth_testing - AssertionError: assert 'o...
+3 failed, 6 passed in 0.05s

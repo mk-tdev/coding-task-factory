@@ -1,0 +1,146 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,12 +3,15 @@
+ import abc
+ import collections.abc as cabc
+ import enum
++import math
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -513,6 +516,117 @@
+             matched = (c for c in str_choices if c.lower().startswith(incomplete))
+ 
+         return [CompletionItem(c) for c in matched]
++
++
++class DurationInfoDict(ParamTypeInfoDict):
++    units: tuple[str, ...]
++    output: str
++    allow_negative: bool
++
++
++class Duration(ParamType[timedelta | float]):
++    """Convert compact duration strings to timedeltas or total seconds."""
++
++    name = "duration"
++    units = ("d", "h", "m", "s", "ms")
++    _component_re = re.compile(
++        r"(?P<number>[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?P<unit>ms|[dhms])",
++        re.IGNORECASE,
++    )
++    _seconds_per_unit = {
++        "d": 86400.0,
++        "h": 3600.0,
++        "m": 60.0,
++        "s": 1.0,
++        "ms": 0.001,
++    }
++
++    def __init__(
++        self, *, output: str = "timedelta", allow_negative: bool = False
++    ) -> None:
++        if output not in {"timedelta", "seconds"}:
++            raise ValueError("output must be 'timedelta' or 'seconds'")
++
++        self.output = output
++        self.allow_negative = allow_negative
++
++    def to_info_dict(self) -> DurationInfoDict:
++        info = super().to_info_dict()
++        return {
++            **info,
++            "units": self.units,
++            "output": self.output,
++            "allow_negative": self.allow_negative,
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        sign = "negative allowed" if self.allow_negative else "negative not allowed"
++        return f"DURATION<d|h|m|s|ms; {self.output}; {sign}>"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta | float:
++        if isinstance(value, timedelta):
++            if self.output == "seconds":
++                return value.total_seconds()
++            return value
++
++        if not isinstance(value, str) or value == "":
++            self._conversion_error(value, param, ctx)
++
++        multiplier = 1.0
++        text = value
++
++        if text.startswith("-"):
++            if not self.allow_negative:
++                self._conversion_error(value, param, ctx)
++            multiplier = -1.0
++            text = text[1:]
++
++        if not text:
++            self._conversion_error(value, param, ctx)
++
++        total = 0.0
++        offset = 0
++
++        while offset < len(text):
++            match = self._component_re.match(text, offset)
++
++            if match is None:
++                self._conversion_error(value, param, ctx)
++
++            try:
++                number = float(match.group("number"))
++                unit = match.group("unit").lower()
++                total = total + number * self._seconds_per_unit[unit]
++            except (OverflowError, ValueError):
++                self._conversion_error(value, param, ctx)
++
++            if not math.isfinite(number) or not math.isfinite(total):
++                self._conversion_error(value, param, ctx)
++
++            offset = match.end()
++
++        total *= multiplier
++
++        if self.output == "seconds":
++            return total
++
++        try:
++            return timedelta(seconds=total)
++        except (OverflowError, ValueError):
++            self._conversion_error(value, param, ctx)
++
++    def _conversion_error(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.NoReturn:
++        self.fail(
++            _(
++                "{value!r} is not a valid duration; expected a duration with supported units d, h, m, s, and ms."
++            ).format(value=value),
++            param,
++            ctx,
++        )
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange

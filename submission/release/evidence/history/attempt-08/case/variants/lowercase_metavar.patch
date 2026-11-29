@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1303,7 +1303,7 @@
+         }
+ 
+     def get_metavar(self, param: Parameter, ctx: Context) -> str:
+-        return f"KEY{self.separator}VALUE"
++        return f"key{self.separator}value"
+ 
+     def convert(
+         self, value: t.Any, param: Parameter | None, ctx: Context | None

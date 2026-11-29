@@ -1,0 +1,463 @@
+.......................................................FFFFFFFF......... [  2%]
+..........................................FF............................ [  5%]
+................................................................FFF..... [  8%]
+..................F.............x....................................... [ 11%]
+FFFFF................................................................... [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+.................................................F...................... [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFFFFFF.FF.............FF................................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+..........FFFFFFFF...................................................... [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+______________ test_argument_metavar_marks_optional[kwargs0-FOO] _______________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...[OPTIONS] FOO' == 'Usage: cli [OPTIONS] FOO'
+E     
+E     - Usage: cli [OPTIONS] FOO
+E     + Usage: deliberate-regression [OPTIONS] FOO
+______________ test_argument_metavar_marks_optional[kwargs1-FOO] _______________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...[OPTIONS] FOO' == 'Usage: cli [OPTIONS] FOO'
+E     
+E     - Usage: cli [OPTIONS] FOO
+E     + Usage: deliberate-regression [OPTIONS] FOO
+_____________ test_argument_metavar_marks_optional[kwargs2-[FOO]] ______________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...PTIONS] [FOO]' == 'Usage: cli [OPTIONS] [FOO]'
+E     
+E     - Usage: cli [OPTIONS] [FOO]
+E     + Usage: deliberate-regression [OPTIONS] [FOO]
+_____________ test_argument_metavar_marks_optional[kwargs3-[FOO]] ______________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...PTIONS] [FOO]' == 'Usage: cli [OPTIONS] [FOO]'
+E     
+E     - Usage: cli [OPTIONS] [FOO]
+E     + Usage: deliberate-regression [OPTIONS] [FOO]
+____________ test_argument_metavar_marks_optional[kwargs4-[FOO]...] ____________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...ONS] [FOO]...' == 'Usage: cli [...ONS] [FOO]...'
+E     
+E     - Usage: cli [OPTIONS] [FOO]...
+E     + Usage: deliberate-regression [OPTIONS] [FOO]...
+_____________ test_argument_metavar_marks_optional[kwargs5-FOO...] _____________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...TIONS] FOO...' == 'Usage: cli [OPTIONS] FOO...'
+E     
+E     - Usage: cli [OPTIONS] FOO...
+E     + Usage: deliberate-regression [OPTIONS] FOO...
+_____________ test_argument_metavar_marks_optional[kwargs6-FOO...] _____________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...TIONS] FOO...' == 'Usage: cli [OPTIONS] FOO...'
+E     
+E     - Usage: cli [OPTIONS] FOO...
+E     + Usage: deliberate-regression [OPTIONS] FOO...
+____________ test_argument_metavar_marks_optional[kwargs7-[FOO]...] ____________
+tests/test_arguments.py:466: in test_argument_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {expected}"
+E   AssertionError: assert 'Usage: delib...ONS] [FOO]...' == 'Usage: cli [...ONS] [FOO]...'
+E     
+E     - Usage: cli [OPTIONS] [FOO]...
+E     + Usage: deliberate-regression [OPTIONS] [FOO]...
+_____________________________ test_subcommand_help _____________________________
+tests/test_arguments.py:733: in test_subcommand_help
+    assert "Usage: cli NAME VAL cmd [OPTIONS]" in result.output
+E   AssertionError: assert 'Usage: cli NAME VAL cmd [OPTIONS]' in 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+_________________________ test_nested_subcommand_help __________________________
+tests/test_arguments.py:755: in test_nested_subcommand_help
+    assert "Usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]" in result.output
+E   AssertionError: assert 'Usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]' in 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+__________________________ test_choice_argument_none ___________________________
+tests/test_basic.py:640: in test_choice_argument_none
+    assert result.output.startswith("Usage: cli [OPTIONS] {not-none|none}\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff81613120>('Usage: cli [OPTIONS] {not-none|none}\n')
+E    +    where <built-in method startswith of str object at 0xffff81613120> = 'Usage: deliberate-regression [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E    +      where 'Usage: deliberate-regression [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+____________________ test_choice_argument_optional_metavar _____________________
+tests/test_basic.py:662: in test_choice_argument_optional_metavar
+    assert "Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\n" in variadic
+E   AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\n' in 'Usage: deliberate-regression [OPTIONS] [foo|bar|baz]...\n\nOptions:\n  --help  Show this message and exit.\n'
+___________________ test_datetime_argument_optional_metavar ____________________
+tests/test_basic.py:679: in test_datetime_argument_optional_metavar
+    assert "Usage: cli [OPTIONS] [%Y-%m-%d]\n" in result.output
+E   AssertionError: assert 'Usage: cli [OPTIONS] [%Y-%m-%d]\n' in 'Usage: deliberate-regression [OPTIONS] [%Y-%m-%d]\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: deliberate-regression [OPTIONS] [%Y-%m-%d]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+_____ test_chaining_help[args0-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...] _____
+tests/test_chain.py:65: in test_chaining_help
+    assert expect in result.output
+E   AssertionError: assert 'COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...' in 'Usage: deliberate-regression [OPTIONS] COMMAND1 [ARGS]... [COMMAND2\n                             [ARGS]...]...\n\n  ROOT HELP\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  bdist  BDIST HELP\n  sdist  SDIST HELP\n'
+E    +  where 'Usage: deliberate-regression [OPTIONS] COMMAND1 [ARGS]... [COMMAND2\n                             [ARGS]...]...\n\n  ROOT HELP\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  bdist  BDIST HELP\n  sdist  SDIST HELP\n' = <Result okay>.output
+____ test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...] _____
+tests/test_commands.py:326: in test_subcommand_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {metavar}"
+E   AssertionError: assert 'Usage: delib...AND [ARGS]...' == 'Usage: cli [...AND [ARGS]...'
+E     
+E     - Usage: cli [OPTIONS] COMMAND [ARGS]...
+E     ?        ^
+E     + Usage: deliberate-regression [OPTIONS] COMMAND [ARGS]...
+E     ?        ^^  +++++++++++++++++
+____ test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...] ____
+tests/test_commands.py:326: in test_subcommand_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {metavar}"
+E   AssertionError: assert 'Usage: delib...ND] [ARGS]...' == 'Usage: cli [...ND] [ARGS]...'
+E     
+E     - Usage: cli [OPTIONS] [COMMAND] [ARGS]...
+E     ?        ^
+E     + Usage: deliberate-regression [OPTIONS] [COMMAND] [ARGS]...
+E     ?        ^^  +++++++++++++++++
+_ test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...] _
+tests/test_commands.py:326: in test_subcommand_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {metavar}"
+E   AssertionError: assert 'Usage: delib...... [COMMAND2' == 'Usage: cli [...[ARGS]...]...'
+E     
+E     - Usage: cli [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...
+E     + Usage: deliberate-regression [OPTIONS] COMMAND1 [ARGS]... [COMMAND2
+_ test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...] _
+tests/test_commands.py:326: in test_subcommand_metavar_marks_optional
+    assert result.output.splitlines()[0] == f"Usage: cli [OPTIONS] {metavar}"
+E   AssertionError: assert 'Usage: delib...... [COMMAND2' == 'Usage: cli [...[ARGS]...]...'
+E     
+E     - Usage: cli [OPTIONS] [COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...
+E     + Usage: deliberate-regression [OPTIONS] [COMMAND1] [ARGS]... [COMMAND2
+_____________________ test_aliased_command_canonical_name ______________________
+tests/test_commands.py:346: in test_aliased_command_canonical_name
+    assert result.output.startswith("Usage: root push [OPTIONS]")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff869237b0>('Usage: root push [OPTIONS]')
+E    +    where <built-in method startswith of str object at 0xffff869237b0> = 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E    +      where 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+_____________________________ test_no_state_leaks ______________________________
+tests/test_context.py:517: in test_no_state_leaks
+    assert result.output.startswith("Usage: messing-with-logger [OPTIONS]")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff816e3470>('Usage: messing-with-logger [OPTIONS]')
+E    +    where <built-in method startswith of str object at 0xffff816e3470> = 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n'.startswith
+E    +      where 'Usage: deliberate-regression [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n' = <Result okay>.output
+___________________________ test_basic_functionality ___________________________
+tests/test_formatting.py:32: in test_basic_functionality
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...rapped.', ...] == ['Usage: cli ...rapped.', ...]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E     Use -v to get more diff
+______________________ test_wrapping_long_options_strings ______________________
+tests/test_formatting.py:78: in test_wrapping_long_options_strings
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...ptions:', ...] == ['Usage: cli ...nd.', '', ...]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] FIRST SECOND' != 'Usage: cli a-very-long command [OPTIONS] FIRST SECOND'
+E     Right contains one more item: '  --help  Show this message and exit.'
+E     Use -v to get more diff
+_______________________ test_wrapping_long_command_name ________________________
+tests/test_formatting.py:113: in test_wrapping_long_command_name
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...ptions:', ...] == ['Usage: cli ...nd.', '', ...]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] FIRST SECOND' != 'Usage: cli a-very-very-very-long command '
+E     Right contains one more item: '  --help  Show this message and exit.'
+E     Use -v to get more diff
+_______________________ test_formatting_empty_help_lines _______________________
+tests/test_formatting.py:136: in test_formatting_empty_help_lines
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli..., '', '', ...] == ['Usage: cli ..., '', '', ...]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E     Use -v to get more diff
+_________________________ test_formatting_usage_error __________________________
+tests/test_formatting.py:156: in test_formatting_usage_error
+    assert result.output.splitlines() == [
+E   assert ['Usage: deli...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E     Use -v to get more diff
+_______________ test_formatting_usage_error_metavar_missing_arg ________________
+tests/test_formatting.py:176: in test_formatting_usage_error_metavar_missing_arg
+    assert result.output.splitlines() == [
+E   assert ['Usage: deli...t 'metavar'."] == ['Usage: cmd ...t 'metavar'."]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] metavar' != 'Usage: cmd [OPTIONS] metavar'
+E     Use -v to get more diff
+_________________ test_formatting_usage_error_metavar_bad_arg __________________
+tests/test_formatting.py:192: in test_formatting_usage_error_metavar_bad_arg
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...lid integer.'] == ['Usage: cmd ...lid integer.']
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] metavar' != 'Usage: cmd [OPTIONS] metavar'
+E     Use -v to get more diff
+______________________ test_formatting_usage_error_nested ______________________
+tests/test_formatting.py:212: in test_formatting_usage_error_nested
+    assert result.output.splitlines() == [
+E   assert ['Usage: deli...ument 'BAR'."] == ['Usage: cmd ...ument 'BAR'."]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] BAR' != 'Usage: cmd foo [OPTIONS] BAR'
+E     Use -v to get more diff
+_____________________ test_formatting_usage_error_no_help ______________________
+tests/test_formatting.py:228: in test_formatting_usage_error_no_help
+    assert result.output.splitlines() == [
+E   assert ['Usage: deli...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E     Use -v to get more diff
+______________________ test_formatting_usage_custom_help _______________________
+tests/test_formatting.py:243: in test_formatting_usage_custom_help
+    assert result.output.splitlines() == [
+E   assert ['Usage: deli...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E     Use -v to get more diff
+_ test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.] _
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+_ test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.] _
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+_ test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.] _
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+____ test_formatting_usage_error_help_hint[help_names3-extra_options3-None] ____
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+_ test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.] _
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+_ test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.] _
+tests/test_formatting.py:306: in test_formatting_usage_error_help_hint
+    assert lines[0] == "Usage: cli foo [OPTIONS] REQUIRED_ARG"
+E   AssertionError: assert 'Usage: delib... REQUIRED_ARG' == 'Usage: cli f... REQUIRED_ARG'
+E     
+E     - Usage: cli foo [OPTIONS] REQUIRED_ARG
+E     ?        ^  ^^ ^
+E     + Usage: deliberate-regression [OPTIONS] REQUIRED_ARG
+E     ?        ^^  ^^^^^^^^^^^^^^^ ^
+_____________________ test_formatting_custom_type_metavar ______________________
+tests/test_formatting.py:327: in test_formatting_custom_type_metavar
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...ge and exit.'] == ['Usage: foo ...ge and exit.']
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS] MY_TYPE' != 'Usage: foo [OPTIONS] MY_TYPE'
+E     Use -v to get more diff
+__________________________ test_truncating_docstring ___________________________
+tests/test_formatting.py:351: in test_truncating_docstring
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...rapped.', ...] == ['Usage: cli ...rapped.', ...]
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E     Use -v to get more diff
+______________________ test_truncating_docstring_no_help _______________________
+tests/test_formatting.py:376: in test_truncating_docstring_no_help
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...ge and exit.'] == ['Usage: cli ...ge and exit.']
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E     Use -v to get more diff
+___________________________ test_global_show_default ___________________________
+tests/test_formatting.py:411: in test_global_show_default
+    assert result.output.splitlines() == [
+E   AssertionError: assert ['Usage: deli...ge and exit.'] == ['Usage: cli ...ge and exit.']
+E     
+E     At index 0 diff: 'Usage: deliberate-regression [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E     Use -v to get more diff
+__________________ test_formatting_with_options_metavar_empty __________________
+tests/test_formatting.py:423: in test_formatting_with_options_metavar_empty
+    assert "Usage: cli VAR\n" in result.output
+E   AssertionError: assert 'Usage: cli VAR\n' in 'Usage: deliberate-regression VAR\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: deliberate-regression VAR\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+______ test_command_write_usage_no_args[empty-options-metavar-no-params] _______
+tests/test_formatting.py:629: in test_command_write_usage_no_args
+    assert result.output.splitlines()[0] == expected_usage_line
+E   AssertionError: assert 'Usage: deliberate-regression' == 'Usage: cli'
+E     
+E     - Usage: cli
+E     + Usage: deliberate-regression
+_______ test_command_write_usage_no_args[none-options-metavar-no-params] _______
+tests/test_formatting.py:629: in test_command_write_usage_no_args
+    assert result.output.splitlines()[0] == expected_usage_line
+E   AssertionError: assert 'Usage: deliberate-regression' == 'Usage: cli'
+E     
+E     - Usage: cli
+E     + Usage: deliberate-regression
+_ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-sentinel0] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpc7k8at3z)\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpc7k8at3z)\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpjph676z9)\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpjph676z9)\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-sentinel0] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+_ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+tests/test_options.py:2173: in test_dual_options_custom_type_sentinel_flag_value
+    assert re.match(expected, result.output)
+E   assert None
+E    +  where None = <function match at 0xffff88aa6480>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E    +    where <function match at 0xffff88aa6480> = re.match
+E    +    and   "Usage: deliberate-regression [OPTIONS]\nTry 'deliberate-regression --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+=========================== short test summary info ============================
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]
+FAILED tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]
+FAILED tests/test_arguments.py::test_subcommand_help - AssertionError: assert...
+FAILED tests/test_arguments.py::test_nested_subcommand_help - AssertionError:...
+FAILED tests/test_basic.py::test_choice_argument_none - AssertionError: asser...
+FAILED tests/test_basic.py::test_choice_argument_optional_metavar - Assertion...
+FAILED tests/test_basic.py::test_datetime_argument_optional_metavar - Asserti...
+FAILED tests/test_chain.py::test_chaining_help[args0-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]
+FAILED tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...]
+FAILED tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...]
+FAILED tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]
+FAILED tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]
+FAILED tests/test_commands.py::test_aliased_command_canonical_name - Assertio...
+FAILED tests/test_context.py::test_no_state_leaks - AssertionError: assert False
+FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
+FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
+FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
+FAILED tests/test_formatting.py::test_formatting_empty_help_lines - Assertion...
+FAILED tests/test_formatting.py::test_formatting_usage_error - assert ['Usage...
+FAILED tests/test_formatting.py::test_formatting_usage_error_metavar_missing_arg
+FAILED tests/test_formatting.py::test_formatting_usage_error_metavar_bad_arg
+FAILED tests/test_formatting.py::test_formatting_usage_error_nested - assert ...
+FAILED tests/test_formatting.py::test_formatting_usage_error_no_help - assert...
+FAILED tests/test_formatting.py::test_formatting_usage_custom_help - assert [...
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names0-extra_options0-Try 'cli foo --help' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names1-extra_options1-Try 'cli foo --help' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names2-extra_options2-Try 'cli foo -h' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names3-extra_options3-None]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names4-extra_options4-Try 'cli foo --man' for help.]
+FAILED tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names5-extra_options5-Try 'cli foo --help' for help.]
+FAILED tests/test_formatting.py::test_formatting_custom_type_metavar - Assert...
+FAILED tests/test_formatting.py::test_truncating_docstring - AssertionError: ...
+FAILED tests/test_formatting.py::test_truncating_docstring_no_help - Assertio...
+FAILED tests/test_formatting.py::test_global_show_default - AssertionError: a...
+FAILED tests/test_formatting.py::test_formatting_with_options_metavar_empty
+FAILED tests/test_formatting.py::test_command_write_usage_no_args[empty-options-metavar-no-params]
+FAILED tests/test_formatting.py::test_command_write_usage_no_args[none-options-metavar-no-params]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+51 failed, 2383 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.10s
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+______ test_context_parent_identity_and_setting_inheritance_are_unchanged ______
+/tests/feature_checks.py:166: in test_context_parent_identity_and_setting_inheritance_are_unchanged
+    assert child.command_path == "root child-name"
+E   AssertionError: assert 'deliberate-regression' == 'root child-name'
+E     
+E     - root child-name
+E     + deliberate-regression
+=========================== short test summary info ============================
+FAILED ::test_context_parent_identity_and_setting_inheritance_are_unchanged
+1 failed, 8 passed in 0.03s

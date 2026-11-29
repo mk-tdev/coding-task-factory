@@ -1,0 +1,27 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=238355a133e1e07360944d112b10d15c7f1bb5dd2bca84f1584c22b5bb2a3e1c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-jwls6ax9/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+..........F......                                                        [100%]
+=================================== FAILURES ===================================
+______________ TestDurationPresentation.test_metadata_and_metavar ______________
+../checks/feature_checks.py:182: in test_metadata_and_metavar
+    assert default.to_info_dict() == {
+E   AssertionError: assert {'allow_negat...uration', ...} == {'allow_negat...uration', ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'units': ('ms', 's', 'm', 'h', 'd')} != {'units': ('d', 'h', 'm', 's', 'ms')}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::TestDurationPresentation::test_metadata_and_metavar - AssertionError...
+1 failed, 16 passed in 0.08s

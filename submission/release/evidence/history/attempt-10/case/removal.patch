@@ -1,0 +1,168 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -9,7 +9,6 @@
+ import typing as t
+ import uuid
+ from datetime import datetime
+-from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -589,147 +588,6 @@
+ 
+     def __repr__(self) -> str:
+         return "DateTime"
+-
+-
+-class DurationInfoDict(ParamTypeInfoDict):
+-    units: tuple[str, ...]
+-    output: str
+-    allow_negative: bool
+-
+-
+-class Duration(ParamType[timedelta | float]):
+-    """Convert compact compound durations to a timedelta or seconds."""
+-
+-    name = "duration"
+-    units = ("d", "h", "m", "s", "ms")
+-
+-    def __init__(
+-        self, *, output: str = "timedelta", allow_negative: bool = False
+-    ) -> None:
+-        if not isinstance(output, str) or output not in ("timedelta", "seconds"):
+-            raise ValueError("output must be 'timedelta' or 'seconds'")
+-
+-        self.output = output
+-        self.allow_negative = allow_negative
+-
+-    def to_info_dict(self) -> DurationInfoDict:
+-        return {
+-            "units": self.units,
+-            "output": self.output,
+-            "allow_negative": self.allow_negative,
+-            **super().to_info_dict(),
+-        }
+-
+-    def get_metavar(self, param: Parameter, ctx: Context) -> str:
+-        negative = "yes" if self.allow_negative else "no"
+-        return f"[d|h|m|s|ms; output={self.output}; negative={negative}]"
+-
+-    def _parse(self, value: str, param: Parameter | None, ctx: Context | None) -> float:
+-        import math
+-
+-        negative = value.startswith("-")
+-
+-        if negative:
+-            if not self.allow_negative:
+-                self.fail("Negative durations are not allowed.", param, ctx)
+-            value = value[1:]
+-
+-        if not value:
+-            self.fail("Invalid duration.", param, ctx)
+-
+-        factors = {"d": 86400.0, "h": 3600.0, "m": 60.0, "s": 1.0, "ms": 0.001}
+-        total = 0.0
+-        pos = 0
+-
+-        while pos < len(value):
+-            start = pos
+-
+-            while pos < len(value) and value[pos] in "0123456789":
+-                pos += 1
+-
+-            if pos < len(value) and value[pos] == ".":
+-                pos += 1
+-                fraction_start = pos
+-
+-                while pos < len(value) and value[pos] in "0123456789":
+-                    pos += 1
+-
+-                if pos == fraction_start:
+-                    self.fail("Invalid duration.", param, ctx)
+-
+-            if pos == start or (value[start] == "." and pos == start + 1):
+-                self.fail("Invalid duration.", param, ctx)
+-
+-            if value.startswith("ms", pos):
+-                unit = "ms"
+-                pos += 2
+-            elif pos < len(value) and value[pos] in "dhms":
+-                unit = value[pos].lower()
+-                pos += 1
+-            else:
+-                self.fail("Invalid duration.", param, ctx)
+-
+-            try:
+-                number = float(value[start : pos - len(unit)])
+-                component = number * factors[unit]
+-                total += component
+-            except (OverflowError, ValueError):
+-                self.fail("Invalid duration.", param, ctx)
+-
+-            if not math.isfinite(component) or not math.isfinite(total):
+-                self.fail("Invalid duration.", param, ctx)
+-
+-        return -total if negative else total
+-
+-    def convert(
+-        self,
+-        value: t.Any,
+-        param: Parameter | None,
+-        ctx: Context | None,
+-    ) -> timedelta | float:
+-        import math
+-
+-        if isinstance(value, timedelta):
+-            if value < timedelta(0) and not self.allow_negative:
+-                self.fail("Negative durations are not allowed.", param, ctx)
+-
+-            if self.output == "timedelta":
+-                return value
+-
+-            seconds = value.total_seconds()
+-
+-            if not math.isfinite(seconds):
+-                self.fail("Invalid duration.", param, ctx)
+-
+-            return seconds
+-
+-        if self.output == "seconds" and isinstance(value, float):
+-            if not math.isfinite(value):
+-                self.fail("Invalid duration.", param, ctx)
+-
+-            if value < 0 and not self.allow_negative:
+-                self.fail("Negative durations are not allowed.", param, ctx)
+-
+-            return value
+-
+-        if not isinstance(value, str):
+-            self.fail("Invalid duration.", param, ctx)
+-
+-        seconds = self._parse(value, param, ctx)
+-
+-        if self.output == "seconds":
+-            return seconds
+-
+-        try:
+-            return timedelta(seconds=seconds)
+-        except (OverflowError, ValueError):
+-            self.fail("Invalid duration.", param, ctx)
+-
+-    def __repr__(self) -> str:
+-        return (
+-            f"Duration(output={self.output!r}, "
+-            f"allow_negative={self.allow_negative!r})"
+-        )
+ 
+ 
+ class _NumberParamTypeBase(
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,7 +56,6 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+-from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange

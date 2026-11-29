@@ -1,0 +1,128 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=90aeeb9db93f96fb6a6e1ae3cd31a1596e9f65092052afe3b5a264bb040f9e72
+  Stored in directory: /tmp/pip-ephem-wheel-cache-wf8vn1is/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FFFFFFFFFFFF.FF                                                          [100%]
+=================================== FAILURES ===================================
+___________ TestKeyValuePublicAPI.test_public_export_and_constructor ___________
+../checks/feature_checks.py:19: in test_public_export_and_constructor
+    assert hasattr(click.types, "KeyValue")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'KeyValue')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_______ TestKeyValuePublicAPI.test_nested_types_are_converted_and_reused _______
+../checks/feature_checks.py:35: in test_nested_types_are_converted_and_reused
+    pair_type = click.KeyValue(key_type, value_type)
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+____ TestKeyValueConversion.test_composite_arity_and_first_separator_split _____
+../checks/feature_checks.py:48: in test_composite_arity_and_first_separator_split
+    pair_type = click.KeyValue()
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_ TestKeyValueConversion.test_nested_conversion_preserves_whitespace_and_context _
+../checks/feature_checks.py:59: in test_nested_conversion_preserves_whitespace_and_context
+    pair_type = click.KeyValue(key_type, value_type, separator=":")
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+____ TestKeyValueConversion.test_two_item_sequences_are_converted_directly _____
+../checks/feature_checks.py:71: in test_two_item_sequences_are_converted_directly
+    pair_type = click.KeyValue(int, str, separator=":")
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_____ TestKeyValueConversion.test_invalid_non_string_shapes_fail_normally ______
+../checks/feature_checks.py:76: in test_invalid_non_string_shapes_fail_normally
+    pair_type = click.KeyValue()
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+___________ TestKeyValueValidation.test_empty_separator_is_rejected ____________
+../checks/feature_checks.py:91: in test_empty_separator_is_rejected
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+___ TestKeyValueValidation.test_missing_separator_and_empty_key_are_rejected ___
+../checks/feature_checks.py:94: in test_missing_separator_and_empty_key_are_rejected
+    pair_type = click.KeyValue()
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_____ TestKeyValueValidation.test_empty_value_policy_and_custom_conversion _____
+../checks/feature_checks.py:108: in test_empty_value_policy_and_custom_conversion
+    accepting = click.KeyValue(value_type=accepting_type)
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_ TestKeyValueValidation.test_nested_conversion_failure_keeps_parameter_context _
+../checks/feature_checks.py:129: in test_nested_conversion_failure_keeps_parameter_context
+    pair_type = click.KeyValue(int, float)
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+___________ TestKeyValueMetadata.test_metavar_uses_literal_separator ___________
+../checks/feature_checks.py:149: in test_metavar_uses_literal_separator
+    assert click.KeyValue().get_metavar(param, ctx) == "KEY=VALUE"
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_ TestKeyValueMetadata.test_info_dict_describes_nested_types_and_configuration _
+../checks/feature_checks.py:155: in test_info_dict_describes_nested_types_and_configuration
+    info = click.KeyValue(
+           ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+______ TestCompatibility.test_option_sources_keep_single_token_semantics _______
+../checks/feature_checks.py:191: in test_option_sources_keep_single_token_semantics
+    pair_type = click.KeyValue(str, int)
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+__________ TestCompatibility.test_multiple_occurrences_produce_pairs ___________
+../checks/feature_checks.py:252: in test_multiple_occurrences_produce_pairs
+    type=click.KeyValue(str, int),
+         ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+=========================== short test summary info ============================
+FAILED ::TestKeyValuePublicAPI::test_public_export_and_constructor - Assertio...
+FAILED ::TestKeyValuePublicAPI::test_nested_types_are_converted_and_reused - ...
+FAILED ::TestKeyValueConversion::test_composite_arity_and_first_separator_split
+FAILED ::TestKeyValueConversion::test_nested_conversion_preserves_whitespace_and_context
+FAILED ::TestKeyValueConversion::test_two_item_sequences_are_converted_directly
+FAILED ::TestKeyValueConversion::test_invalid_non_string_shapes_fail_normally
+FAILED ::TestKeyValueValidation::test_empty_separator_is_rejected - Attribute...
+FAILED ::TestKeyValueValidation::test_missing_separator_and_empty_key_are_rejected
+FAILED ::TestKeyValueValidation::test_empty_value_policy_and_custom_conversion
+FAILED ::TestKeyValueValidation::test_nested_conversion_failure_keeps_parameter_context
+FAILED ::TestKeyValueMetadata::test_metavar_uses_literal_separator - Attribut...
+FAILED ::TestKeyValueMetadata::test_info_dict_describes_nested_types_and_configuration
+FAILED ::TestCompatibility::test_option_sources_keep_single_token_semantics
+FAILED ::TestCompatibility::test_multiple_occurrences_produce_pairs - Attribu...
+14 failed, 1 passed in 0.09s

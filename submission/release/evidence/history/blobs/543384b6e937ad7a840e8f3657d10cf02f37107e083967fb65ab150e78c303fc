@@ -1,0 +1,52 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=d95676ea28701848732bdcf40a09cad2670ae1af8239a5a4fbe0989f44f82d26
+  Stored in directory: /tmp/pip-ephem-wheel-cache-zarh5u64/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FF..F.F.F                                                                [100%]
+=================================== FAILURES ===================================
+_______ test_iter_contexts_is_callable_keyword_only_and_returns_iterator _______
+../checks/feature_checks.py:26: in test_iter_contexts_is_callable_keyword_only_and_returns_iterator
+    assert parameters[1].default is False
+E   assert True is False
+E    +  where True = <Parameter "root_first: 'bool' = True">.default
+_________________ test_iter_contexts_yields_leaf_to_root_once __________________
+../checks/feature_checks.py:45: in test_iter_contexts_yields_leaf_to_root_once
+    assert contexts == [leaf, child, root]
+E   assert [<click.core....ffffb749b860>] == [<click.core....ffffb745dfa0>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffffb745dfa0> != <click.core.Context object at 0xffffb749b860>
+E     Use -v to get more diff
+___________ test_iter_contexts_captures_complete_chain_at_call_time ____________
+../checks/feature_checks.py:82: in test_iter_contexts_captures_complete_chain_at_call_time
+    assert list(pending) == [leaf, child, original_root]
+E   assert [<click.core....ffffb7498710>] == [<click.core....ffffb7498b30>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffffb7498b30> != <click.core.Context object at 0xffffb7498710>
+E     Use -v to get more diff
+__ test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects __
+../checks/feature_checks.py:126: in test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+    assert contexts[0] is leaf
+E   assert <feature_checks.test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects.<locals>.CustomContext object at 0xffffb749adb0> is <feature_checks.test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects.<locals>.CustomContext object at 0xffffb749af30>
+____________ test_iter_contexts_does_not_change_context_info_schema ____________
+../checks/feature_checks.py:175: in test_iter_contexts_does_not_change_context_info_schema
+    assert list(method(child)) == [child, root]
+E   assert [<click.core....ffffb74737d0>] == [<click.core....ffffb749b950>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffffb749b950> != <click.core.Context object at 0xffffb74737d0>
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::test_iter_contexts_is_callable_keyword_only_and_returns_iterator - a...
+FAILED ::test_iter_contexts_yields_leaf_to_root_once - assert [<click.core......
+FAILED ::test_iter_contexts_captures_complete_chain_at_call_time - assert [<c...
+FAILED ::test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+FAILED ::test_iter_contexts_does_not_change_context_info_schema - assert [<cl...
+5 failed, 4 passed in 0.04s

@@ -1,0 +1,29 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=2c1b05e67d7a49db65492ce62a44714c9efbf38c916916322871d30f61879111
+  Stored in directory: /tmp/pip-ephem-wheel-cache-doa52fa2/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+F.....F..                                                                [100%]
+=================================== FAILURES ===================================
+_________________________ test_to_dict_default_fields __________________________
+../checks/feature_checks.py:61: in test_to_dict_default_fields
+    assert exported["return_value"] is result.return_value
+E   assert "['not', 'json', 'required']" is ['not', 'json', 'required']
+E    +  where ['not', 'json', 'required'] = <Result okay>.return_value
+_____________ test_to_dict_preserves_return_and_exception_objects ______________
+../checks/feature_checks.py:180: in test_to_dict_preserves_return_and_exception_objects
+    assert exported["return_value"] is result.return_value
+E   assert "{'mutable': [<object object at 0xffffa6041690>]}" is {'mutable': [<object object at 0xffffa6041690>]}
+E    +  where {'mutable': [<object object at 0xffffa6041690>]} = <Result RuntimeError('not serialized')>.return_value
+=========================== short test summary info ============================
+FAILED ::test_to_dict_default_fields - assert "['not', 'json', 'required']" i...
+FAILED ::test_to_dict_preserves_return_and_exception_objects - assert "{'muta...
+2 failed, 7 passed in 0.04s

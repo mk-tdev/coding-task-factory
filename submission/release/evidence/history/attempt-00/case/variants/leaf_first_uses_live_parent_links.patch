@@ -1,0 +1,38 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -739,22 +739,21 @@
+     ) -> cabc.Iterator[Context]:
+         """Iterate over this context and its ancestors.
+ 
+-        The context chain is captured when this method is called. By default,
+-        iteration starts with this context and ends with the root. If
+-        ``root_first`` is true, iteration starts with the root and ends with
+-        this context.
+-        """
+-        contexts = []
+-        node: Context | None = self
+-
+-        while node is not None:
+-            contexts.append(node)
+-            node = node.parent
++        By default, iteration starts with this context and ends with the
++        root. If ``root_first`` is true, iteration starts with the root and
++        ends with this context.
++        """
++        def _iterate() -> cabc.Iterator[Context]:
++            node: Context | None = self
++
++            while node is not None:
++                yield node
++                node = node.parent
+ 
+         if root_first:
+-            contexts.reverse()
+-
+-        return iter(contexts)
++            return iter(reversed(list(_iterate())))
++
++        return _iterate()
+ 
+     def find_root(self) -> Context:
+         """Finds the outermost context."""

@@ -1,0 +1,29 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -308,26 +308,6 @@
+         return self.stderr_bytes.decode(self.runner.charset, "replace").replace(
+             "\r\n", "\n"
+         )
+-
+-    def to_dict(self, *, include_bytes: bool = False) -> dict[str, t.Any]:
+-        """Return the result's captured output and values as a dictionary."""
+-        rv = {
+-            "output": self.output,
+-            "stdout": self.stdout,
+-            "stderr": self.stderr,
+-            "exit_code": self.exit_code,
+-            "return_value": self.return_value,
+-            "exception": self.exception,
+-        }
+-
+-        if include_bytes:
+-            rv.update(
+-                output_bytes=self.output_bytes,
+-                stdout_bytes=self.stdout_bytes,
+-                stderr_bytes=self.stderr_bytes,
+-            )
+-
+-        return rv
+ 
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"

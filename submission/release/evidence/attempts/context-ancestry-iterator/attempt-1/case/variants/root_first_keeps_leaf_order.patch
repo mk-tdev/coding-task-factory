@@ -1,0 +1,11 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -752,7 +752,7 @@
+             node = node.parent
+ 
+         if root_first:
+-            contexts.reverse()
++            contexts = contexts.copy()
+ 
+         return iter(contexts)
+ 

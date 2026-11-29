@@ -1,0 +1,88 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DelimitedList as DelimitedList
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1251,6 +1251,75 @@
+         return [CompletionItem(incomplete, type=type)]
+ 
+ 
++class DelimitedListInfoDict(ParamTypeInfoDict):
++    item_type: ParamTypeInfoDict
++    delimiter: str
++    strip: bool
++    allow_empty: bool
++
++
++class DelimitedList(ParamType[tuple[t.Any, ...]]):
++    """Parse a sequence or one delimiter-separated value into typed items."""
++
++    name = "list"
++
++    def __init__(
++        self,
++        item_type: type[t.Any] | ParamType[t.Any] = str,
++        delimiter: str = ",",
++        strip: bool = True,
++        allow_empty: bool = False,
++    ) -> None:
++        if not isinstance(delimiter, str) or delimiter == "":
++            raise ValueError("delimiter must be a non-empty string")
++
++        self.item_type = convert_type(item_type)
++        self.delimiter = delimiter
++        self.strip = strip
++        self.allow_empty = allow_empty
++
++    def to_info_dict(self) -> DelimitedListInfoDict:
++        info = t.cast(DelimitedListInfoDict, super().to_info_dict())
++        info.update(
++            item_type=self.item_type.to_info_dict(),
++            delimiter=self.delimiter,
++            strip=self.strip,
++            allow_empty=self.allow_empty,
++        )
++        return info
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        label = self.item_type.get_metavar(param, ctx)
++        if label is None:
++            label = self.item_type.name.upper()
++        return f"{label}{self.delimiter}{label}..."
++
++    def _fields(self, value: t.Any) -> cabc.Sequence[t.Any]:
++        if isinstance(value, str):
++            return value.split(self.delimiter)
++        if isinstance(value, cabc.Sequence):
++            return value
++        raise TypeError
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[t.Any, ...]:
++        try:
++            fields = self._fields(value)
++        except TypeError:
++            self.fail("Value must be a string or a sequence.", param, ctx)
++
++        converted = []
++        for field in fields:
++            if self.strip and isinstance(field, str):
++                field = field.strip()
++            if field == "" and not self.allow_empty:
++                self.fail("An empty item is not allowed.", param, ctx)
++            converted.append(self.item_type(field, param, ctx))
++
++        return tuple(converted)
++
++
+ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 

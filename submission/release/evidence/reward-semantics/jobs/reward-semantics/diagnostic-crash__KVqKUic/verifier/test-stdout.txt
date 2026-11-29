@@ -1,0 +1,12 @@
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunner
+src/click/__init__.py:10: in <module>
+    from .core import Argument as Argument
+src/click/core.py:3: in <module>
+    raise RuntimeError("deliberate diagnostic environment failure")
+E   RuntimeError: deliberate diagnostic environment failure
+Traceback (most recent call last):
+  File "/tests/verify.py", line 17, in <module>
+    raise RuntimeError('test process did not complete normally')
+RuntimeError: test process did not complete normally

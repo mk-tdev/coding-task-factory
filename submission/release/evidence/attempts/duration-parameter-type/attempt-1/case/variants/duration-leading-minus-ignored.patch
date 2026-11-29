@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -679,7 +679,7 @@
+             if not math.isfinite(component) or not math.isfinite(total):
+                 self.fail("Invalid duration.", param, ctx)
+ 
+-        return -total if negative else total
++        return total
+ 
+     def convert(
+         self,

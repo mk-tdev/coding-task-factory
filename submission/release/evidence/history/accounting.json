@@ -1,0 +1,16 @@
+{
+  "prior_construction_dispatches": 29,
+  "intermediate_recovery_dispatches": 6,
+  "final_campaign_dispatches": 2,
+  "proposal_dispatches": 1,
+  "total_logical_dispatches": 38,
+  "usage": {
+    "cached_input_tokens": 180608,
+    "input_tokens": 3742956,
+    "output_tokens": 76554,
+    "reasoning_output_tokens": 12380
+  },
+  "estimated_usd": null,
+  "usage_note": "Receipt usage; completed Codex events recover usage for guard-rejected outputs. Reserved dispatches remain counted.",
+  "preserved_blobs": 908
+}

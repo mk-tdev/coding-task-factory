@@ -1,0 +1,61 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=c2058c438096167ec12c373bf366be017ffd25d6e0c7e4d5919ec8a0f5d2338e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-6k2ck_v7/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.FFFF.....F                                                              [100%]
+=================================== FAILURES ===================================
+_________________________ test_duration_string_grammar _________________________
+../checks/feature_checks.py:49: in test_duration_string_grammar
+    assert duration.convert(text, None, None) == pytest.approx(expected)
+E   assert 174125.006 == 183845.006 ± 0.183845
+E     
+E     comparison failed
+E     Obtained: 174125.006
+E     Expected: 183845.006 ± 0.183845
+____________________ test_duration_compound_units_and_order ____________________
+../checks/feature_checks.py:78: in test_duration_compound_units_and_order
+    assert duration.convert("1h30m2.5s", None, None) == pytest.approx(5402.5)
+E   assert 2162.5 == 5402.5 ± 0.0054025
+E     
+E     comparison failed
+E     Obtained: 2162.5
+E     Expected: 5402.5 ± 0.0054025
+________________________ test_duration_timedelta_output ________________________
+../checks/feature_checks.py:88: in test_duration_timedelta_output
+    assert duration.convert("1h30m2.5s", None, None) == timedelta(seconds=5402.5)
+E   AssertionError: assert datetime.timedelta(seconds=2162, microseconds=500000) == datetime.timedelta(seconds=5402, microseconds=500000)
+E    +  where datetime.timedelta(seconds=2162, microseconds=500000) = convert('1h30m2.5s', None, None)
+E    +    where convert = <click.types.Duration object at 0xffff8e3580e0>.convert
+E    +  and   datetime.timedelta(seconds=5402, microseconds=500000) = timedelta(seconds=5402.5)
+_________________________ test_duration_seconds_output _________________________
+../checks/feature_checks.py:100: in test_duration_seconds_output
+    assert converted == pytest.approx(93784.5)
+E   assert 87304.5 == 93784.5 ± 0.0937845
+E     
+E     comparison failed
+E     Obtained: 87304.5
+E     Expected: 93784.5 ± 0.0937845
+______________ test_duration_integrates_with_click_value_sources _______________
+../checks/feature_checks.py:263: in test_duration_integrates_with_click_value_sources
+    assert result.output == "14400.0\n"
+E   AssertionError: assert '1440.0\n' == '14400.0\n'
+E     
+E     - 14400.0
+E     ?     -
+E     + 1440.0
+=========================== short test summary info ============================
+FAILED ::test_duration_string_grammar - assert 174125.006 == 183845.006 ± 0.1...
+FAILED ::test_duration_compound_units_and_order - assert 2162.5 == 5402.5 ± 0...
+FAILED ::test_duration_timedelta_output - AssertionError: assert datetime.tim...
+FAILED ::test_duration_seconds_output - assert 87304.5 == 93784.5 ± 0.0937845
+FAILED ::test_duration_integrates_with_click_value_sources - AssertionError: ...
+5 failed, 6 passed in 0.07s

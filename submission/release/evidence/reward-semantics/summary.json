@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "harbor_version": "0.25.0",
+  "diagnostic_only": true,
+  "rewards": {
+    "crash": null,
+    "regression": {
+      "reward": 0.0
+    },
+    "partial": {
+      "reward": 0.4444444444444444
+    }
+  },
+  "accepted_package_unchanged": true,
+  "crash_exception": {
+    "exception_type": "RewardFileNotFoundError",
+    "exception_message": "No reward file found at /Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/reward-semantics/diagnostic-crash__KVqKUic/verifier/reward.txt or /Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/reward-semantics/diagnostic-crash__KVqKUic/verifier/reward.json",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 609, in run\n    await self._run()\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 51, in _run\n    await self._run_verifier()\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 98, in _run_verifier\n    self.result.verifier_result = await self._run_separate_verifier(\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1081, in _run_separate_verifier\n    return await self._verify_with_timeout(verifier, timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 974, in _verify_with_timeout\n    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mk/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/private/tmp/innodata-harbor025-venv/lib/python3.12/site-packages/harbor/verifier/verifier.py\", line 304, in verify\n    raise RewardFileNotFoundError(\nharbor.verifier.verifier.RewardFileNotFoundError: No reward file found at /Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/reward-semantics/diagnostic-crash__KVqKUic/verifier/reward.txt or /Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs/reward-semantics/diagnostic-crash__KVqKUic/verifier/reward.json\n",
+    "occurred_at": "2026-11-29T11:07:25.397153Z"
+  }
+}

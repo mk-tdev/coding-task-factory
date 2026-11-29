@@ -1,0 +1,12 @@
+{
+  "run_id": "run-6f77e524b93b459d8820370da84ad805",
+  "task_id": "click-duration-param-type",
+  "mode": "live",
+  "case": "/Users/mk/workspace/hackathon/innodata/artifacts/click-retry-duration/construction/case",
+  "construction": "/Users/mk/workspace/hackathon/innodata/artifacts/click-retry-duration/construction/construction.json",
+  "acceptance": "rejected",
+  "cost_accounting": "subscription-unpriced",
+  "estimated_usd": null,
+  "report": "/Users/mk/workspace/hackathon/innodata/.factory/runs/run-6f77e524b93b459d8820370da84ad805/attempts/d5b59bca309047dbae6b6fa160ec71bf/report.json",
+  "export": null
+}

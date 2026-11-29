@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -601,7 +601,7 @@
+     """Convert compact compound durations to a timedelta or seconds."""
+ 
+     name = "duration"
+-    units = ("d", "h", "m", "s", "ms")
++    units = ("ms", "s", "m", "h", "d")
+ 
+     def __init__(
+         self, *, output: str = "timedelta", allow_negative: bool = False

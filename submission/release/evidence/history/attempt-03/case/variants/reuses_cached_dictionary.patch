@@ -1,0 +1,11 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -327,7 +327,7 @@
+                 stderr_bytes=self.stderr_bytes,
+             )
+ 
+-        return rv
++        return self.__dict__.setdefault("_to_dict_cache", rv)
+ 
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"

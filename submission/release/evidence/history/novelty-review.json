@@ -1,0 +1,41 @@
+{
+  "checked_main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "rows": [
+    {
+      "name": "context-ancestry-iterator",
+      "public_api": "click.Context.iter_contexts",
+      "matches": [],
+      "source_context_bytes": 200871,
+      "current_main_matches": []
+    },
+    {
+      "name": "result-structured-dictionary",
+      "public_api": "click.testing.Result.to_dict",
+      "matches": [],
+      "source_context_bytes": 76316,
+      "current_main_matches": []
+    },
+    {
+      "name": "delimited-list-parameter-type",
+      "public_api": "click.DelimitedList",
+      "matches": [],
+      "source_context_bytes": 364037,
+      "current_main_matches": []
+    },
+    {
+      "name": "duration-parameter-type",
+      "public_api": "click.Duration",
+      "matches": [],
+      "source_context_bytes": 214936,
+      "current_main_matches": []
+    },
+    {
+      "name": "typed-key-value-parameter-type",
+      "public_api": "click.KeyValue",
+      "matches": [],
+      "source_context_bytes": 374427,
+      "current_main_matches": []
+    }
+  ],
+  "scope": "All declared new API definitions absent from the pinned release and every Python module in current official Click main; behavioral and variation review remains explicit."
+}

@@ -1,0 +1,27 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=8f679f46dc06462ac5bd19b017df3d480f4d6f25e0dfa12791142eec76cb54e3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9jbzqfj1/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+..........FF.....                                                        [100%]
+=================================== FAILURES ===================================
+_ TestDelimitedListIntrospection.test_metavar_describes_delimited_repeated_items _
+../checks/feature_checks.py:168: in test_metavar_describes_delimited_repeated_items
+    assert ";" in metavar
+E   AssertionError: assert ';' in 'INTEGER'
+________ TestDelimitedListIntrospection.test_metavar_uses_child_metavar ________
+../checks/feature_checks.py:188: in test_metavar_uses_child_metavar
+    assert "|" in metavar
+E   AssertionError: assert '|' in 'SPECIAL_ITEM'
+=========================== short test summary info ============================
+FAILED ::TestDelimitedListIntrospection::test_metavar_describes_delimited_repeated_items
+FAILED ::TestDelimitedListIntrospection::test_metavar_uses_child_metavar - As...
+2 failed, 15 passed in 0.07s

@@ -1,0 +1,187 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=c0f874c84f9b457180fbc24a8f5e31ab64c58a359e10549d08d78c4f231a535e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-2achlmwm/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+____ TestDurationConstruction.test_public_class_constructor_and_validation _____
+../checks/feature_checks.py:25: in test_public_class_constructor_and_validation
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+___ TestDurationParsing.test_compound_components_units_order_and_repetition ____
+../checks/feature_checks.py:51: in test_compound_components_units_order_and_repetition
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+________ TestDurationParsing.test_string_grammar_rejects_invalid_inputs ________
+../checks/feature_checks.py:66: in test_string_grammar_rejects_invalid_inputs
+    value_type = duration_class()(output="seconds")
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+_ TestDurationNegatives.test_negative_policy_for_strings_and_converted_values __
+../checks/feature_checks.py:79: in test_negative_policy_for_strings_and_converted_values
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+___________________ TestDurationNegatives.test_sign_grammar ____________________
+../checks/feature_checks.py:107: in test_sign_grammar
+    value_type = duration_class()(output="seconds", allow_negative=True)
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+_____________ TestDurationOutputs.test_timedelta_mode_and_identity _____________
+../checks/feature_checks.py:115: in test_timedelta_mode_and_identity
+    value_type = duration_class()()
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+___ TestDurationOutputs.test_timedelta_mode_rejects_other_non_string_values ____
+../checks/feature_checks.py:124: in test_timedelta_mode_rejects_other_non_string_values
+    value_type = duration_class()()
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+_____ TestDurationOutputs.test_seconds_mode_inputs_identity_and_validation _____
+../checks/feature_checks.py:130: in test_seconds_mode_inputs_identity_and_validation
+    value_type = duration_class()(output="seconds", allow_negative=True)
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+________ TestDurationOutputs.test_strings_never_accept_unitless_seconds ________
+../checks/feature_checks.py:144: in test_strings_never_accept_unitless_seconds
+    value_type = duration_class()(output="seconds")
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+_ TestDurationFailures.test_non_finite_and_unrepresentable_results_raise_bad_parameter _
+../checks/feature_checks.py:152: in test_non_finite_and_unrepresentable_results_raise_bad_parameter
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+______________ TestDurationPresentation.test_metadata_and_metavar ______________
+../checks/feature_checks.py:178: in test_metadata_and_metavar
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+__________________ TestDurationPresentation.test_stable_repr ___________________
+../checks/feature_checks.py:203: in test_stable_repr
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+________ TestDurationCompatibility.test_public_exports_and_light_import ________
+../checks/feature_checks.py:210: in test_public_exports_and_light_import
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+____ TestDurationCompatibility.test_duration_is_not_inferred_from_defaults _____
+../checks/feature_checks.py:230: in test_duration_is_not_inferred_from_defaults
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+_ TestDurationCompatibility.test_existing_types_and_environment_processing_remain_compatible _
+../checks/feature_checks.py:241: in test_existing_types_and_environment_processing_remain_compatible
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+____ TestDurationCompatibility.test_param_type_protocol_and_failure_context ____
+../checks/feature_checks.py:259: in test_param_type_protocol_and_failure_context
+    value_type = duration_class()()
+                 ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+__ TestDurationCompatibility.test_prompt_pipeline_handles_repeated_conversion __
+../checks/feature_checks.py:270: in test_prompt_pipeline_handles_repeated_conversion
+    cls = duration_class()
+          ^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:17: in duration_class
+    assert hasattr(click, "Duration"), "click.Duration must be publicly exported"
+E   AssertionError: click.Duration must be publicly exported
+E   assert False
+E    +  where False = hasattr(click, 'Duration')
+=========================== short test summary info ============================
+FAILED ::TestDurationConstruction::test_public_class_constructor_and_validation
+FAILED ::TestDurationParsing::test_compound_components_units_order_and_repetition
+FAILED ::TestDurationParsing::test_string_grammar_rejects_invalid_inputs - As...
+FAILED ::TestDurationNegatives::test_negative_policy_for_strings_and_converted_values
+FAILED ::TestDurationNegatives::test_sign_grammar - AssertionError: click.Dur...
+FAILED ::TestDurationOutputs::test_timedelta_mode_and_identity - AssertionErr...
+FAILED ::TestDurationOutputs::test_timedelta_mode_rejects_other_non_string_values
+FAILED ::TestDurationOutputs::test_seconds_mode_inputs_identity_and_validation
+FAILED ::TestDurationOutputs::test_strings_never_accept_unitless_seconds - As...
+FAILED ::TestDurationFailures::test_non_finite_and_unrepresentable_results_raise_bad_parameter
+FAILED ::TestDurationPresentation::test_metadata_and_metavar - AssertionError...
+FAILED ::TestDurationPresentation::test_stable_repr - AssertionError: click.D...
+FAILED ::TestDurationCompatibility::test_public_exports_and_light_import - As...
+FAILED ::TestDurationCompatibility::test_duration_is_not_inferred_from_defaults
+FAILED ::TestDurationCompatibility::test_existing_types_and_environment_processing_remain_compatible
+FAILED ::TestDurationCompatibility::test_param_type_protocol_and_failure_context
+FAILED ::TestDurationCompatibility::test_prompt_pipeline_handles_repeated_conversion
+17 failed in 0.11s

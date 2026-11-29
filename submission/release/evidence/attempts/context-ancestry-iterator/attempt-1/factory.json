@@ -1,0 +1,1 @@
+{"budget":{"max_candidates":1,"max_cost_usd":25.0,"max_elapsed_seconds":7091.402085,"max_model_calls":4,"max_repair_cycles":2,"schema_version":"1"},"schema_version":"1","timeouts":{"build_seconds":1200.0,"command_seconds":120.0,"schema_version":"1"}}

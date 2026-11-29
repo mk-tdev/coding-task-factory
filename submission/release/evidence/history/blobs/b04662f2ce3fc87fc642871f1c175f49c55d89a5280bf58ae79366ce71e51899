@@ -1,0 +1,34 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=9c0a9f8ee031ba8a4041f243dc8017c3d54b98149846b28ee9b2258dbe4174ea
+  Stored in directory: /tmp/pip-ephem-wheel-cache-sl6iy5g1/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.F..FF...                                                                [100%]
+=================================== FAILURES ===================================
+______________ test_to_dict_include_bytes_preserves_exact_streams ______________
+../checks/feature_checks.py:85: in test_to_dict_include_bytes_preserves_exact_streams
+    assert exported["output_bytes"] is result.output_bytes
+E   AssertionError: assert 'a\n�b\n' is b'a\r\n\xffb\r\n'
+E    +  where b'a\r\n\xffb\r\n' = <Result okay>.output_bytes
+__________________________ test_to_dict_empty_streams __________________________
+../checks/feature_checks.py:138: in test_to_dict_empty_streams
+    assert with_bytes["output_bytes"] == b""
+E   AssertionError: assert '' == b''
+_______________________ test_to_dict_fd_capture_streams ________________________
+../checks/feature_checks.py:164: in test_to_dict_fd_capture_streams
+    assert exported["output_bytes"] is result.output_bytes
+E   AssertionError: assert 'python-out\npython-err\nfd-out\nfd-err\n' is b'python-out\npython-err\nfd-out\r\nfd-err\r\n'
+E    +  where b'python-out\npython-err\nfd-out\r\nfd-err\r\n' = <Result okay>.output_bytes
+=========================== short test summary info ============================
+FAILED ::test_to_dict_include_bytes_preserves_exact_streams - AssertionError:...
+FAILED ::test_to_dict_empty_streams - AssertionError: assert '' == b''
+FAILED ::test_to_dict_fd_capture_streams - AssertionError: assert 'python-out...
+3 failed, 6 passed in 0.05s

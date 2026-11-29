@@ -1,0 +1,106 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=3637ed9aa51c519bd04fef16c819c04f10c0da4cdc7529058afd3c42874bf194
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ix69wbe9/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_______ test_iter_contexts_is_callable_keyword_only_and_returns_iterator _______
+../checks/feature_checks.py:20: in test_iter_contexts_is_callable_keyword_only_and_returns_iterator
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+_________________ test_iter_contexts_yields_leaf_to_root_once __________________
+../checks/feature_checks.py:38: in test_iter_contexts_yields_leaf_to_root_once
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+___________ test_iter_contexts_root_first_yields_reverse_chain_once ____________
+../checks/feature_checks.py:50: in test_iter_contexts_root_first_yields_reverse_chain_once
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+________________ test_iter_contexts_on_root_yields_only_itself _________________
+../checks/feature_checks.py:62: in test_iter_contexts_on_root_yields_only_itself
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+___________ test_iter_contexts_captures_complete_chain_at_call_time ____________
+../checks/feature_checks.py:70: in test_iter_contexts_captures_complete_chain_at_call_time
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+______ test_iter_contexts_root_first_captures_complete_chain_at_call_time ______
+../checks/feature_checks.py:86: in test_iter_contexts_root_first_captures_complete_chain_at_call_time
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+__ test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects __
+../checks/feature_checks.py:102: in test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+______ test_context_parent_identity_and_setting_inheritance_are_unchanged ______
+../checks/feature_checks.py:138: in test_context_parent_identity_and_setting_inheritance_are_unchanged
+    _iter_contexts_method()
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+____________ test_iter_contexts_does_not_change_context_info_schema ____________
+../checks/feature_checks.py:170: in test_iter_contexts_does_not_change_context_info_schema
+    method = _iter_contexts_method()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:15: in _iter_contexts_method
+    assert callable(method), "click.Context.iter_contexts must be a public callable"
+E   AssertionError: click.Context.iter_contexts must be a public callable
+E   assert False
+E    +  where False = callable(None)
+=========================== short test summary info ============================
+FAILED ::test_iter_contexts_is_callable_keyword_only_and_returns_iterator - A...
+FAILED ::test_iter_contexts_yields_leaf_to_root_once - AssertionError: click....
+FAILED ::test_iter_contexts_root_first_yields_reverse_chain_once - AssertionE...
+FAILED ::test_iter_contexts_on_root_yields_only_itself - AssertionError: clic...
+FAILED ::test_iter_contexts_captures_complete_chain_at_call_time - AssertionE...
+FAILED ::test_iter_contexts_root_first_captures_complete_chain_at_call_time
+FAILED ::test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+FAILED ::test_context_parent_identity_and_setting_inheritance_are_unchanged
+FAILED ::test_iter_contexts_does_not_change_context_info_schema - AssertionEr...
+9 failed in 0.05s

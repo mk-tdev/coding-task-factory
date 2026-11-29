@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1298,7 +1298,7 @@
+             "key_type": self.key_type.to_info_dict(),
+             "value_type": self.value_type.to_info_dict(),
+             "separator": self.separator,
+-            "allow_empty_value": self.allow_empty_value,
++            "allow_empty_value": not self.allow_empty_value,
+             **super().to_info_dict(),
+         }
+ 

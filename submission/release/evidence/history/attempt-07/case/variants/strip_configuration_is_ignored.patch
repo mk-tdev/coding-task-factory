@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1275,7 +1275,7 @@
+ 
+         self.item_type = convert_type(item_type)
+         self.delimiter = delimiter
+-        self.strip = strip
++        self.strip = True
+         self.allow_empty = allow_empty
+ 
+     def to_info_dict(self) -> DelimitedListInfoDict:

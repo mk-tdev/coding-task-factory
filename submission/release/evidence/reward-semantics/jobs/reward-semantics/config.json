@@ -1,0 +1,10 @@
+{
+    "job_name": "reward-semantics",
+    "jobs_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/jobs",
+    "n_concurrent_trials": 1,
+    "datasets": [
+        {
+            "path": "/Users/mk/workspace/hackathon/innodata/artifacts/reward-semantics-release/diagnostic-packages"
+        }
+    ]
+}

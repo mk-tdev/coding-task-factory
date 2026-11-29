@@ -1,0 +1,25 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=80b7b5f7cec00f54287fe8a926346986fce4cdb934335bc7170fdc7cc330c7d7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-e56sgi8f/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+....F....                                                                [100%]
+=================================== FAILURES ===================================
+___________ test_iter_contexts_captures_complete_chain_at_call_time ____________
+../checks/feature_checks.py:82: in test_iter_contexts_captures_complete_chain_at_call_time
+    assert list(pending) == [leaf, child, original_root]
+E   assert [<click.core....ffffb16aa630>] == [<click.core....ffffb16aa450>]
+E     
+E     At index 1 diff: <click.core.Context object at 0xffffb16aa6c0> != <click.core.Context object at 0xffffb16aa090>
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::test_iter_contexts_captures_complete_chain_at_call_time - assert [<c...
+1 failed, 8 passed in 0.04s

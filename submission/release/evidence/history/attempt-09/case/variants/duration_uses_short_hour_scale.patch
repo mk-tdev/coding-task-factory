@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -540,7 +540,7 @@
+     _component_re = re.compile(
+         r"(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:ms|d|h|m|s)", re.IGNORECASE
+     )
+-    _unit_seconds = {"d": 86400.0, "h": 3600.0, "m": 60.0, "s": 1.0, "ms": 0.001}
++    _unit_seconds = {"d": 86400.0, "h": 360.0, "m": 60.0, "s": 1.0, "ms": 0.001}
+ 
+     def __init__(
+         self, *, output: str = "timedelta", allow_negative: bool = False

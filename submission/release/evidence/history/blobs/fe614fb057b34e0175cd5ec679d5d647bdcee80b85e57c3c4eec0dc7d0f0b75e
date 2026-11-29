@@ -1,0 +1,100 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=77d5ecc2ae695cbc44c2015e2a7d99f5889ddb873167443689dbd3f7a07219ca
+  Stored in directory: /tmp/pip-ephem-wheel-cache-x175e1dg/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FFFFFFFF..F                                                              [100%]
+=================================== FAILURES ===================================
+___________________ test_duration_public_api_and_constructor ___________________
+../checks/feature_checks.py:19: in test_duration_public_api_and_constructor
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_________________________ test_duration_string_grammar _________________________
+../checks/feature_checks.py:39: in test_duration_string_grammar
+    duration = _duration(output="seconds")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+____________________ test_duration_compound_units_and_order ____________________
+../checks/feature_checks.py:77: in test_duration_compound_units_and_order
+    duration = _duration(output="seconds")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+________________________ test_duration_timedelta_output ________________________
+../checks/feature_checks.py:87: in test_duration_timedelta_output
+    duration = _duration()
+               ^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_________________________ test_duration_seconds_output _________________________
+../checks/feature_checks.py:97: in test_duration_seconds_output
+    duration = _duration(output="seconds")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_________________________ test_duration_invalid_values _________________________
+../checks/feature_checks.py:134: in test_duration_invalid_values
+    duration = _duration()
+               ^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_____________________ test_duration_metavar_and_info_dict ______________________
+../checks/feature_checks.py:151: in test_duration_metavar_and_info_dict
+    duration = _duration(output="seconds", allow_negative=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+_____________________ test_duration_python_310_compatible ______________________
+../checks/feature_checks.py:178: in test_duration_python_310_compatible
+    assert callable(duration_class)
+E   assert False
+E    +  where False = callable(None)
+______________ test_duration_integrates_with_click_value_sources _______________
+../checks/feature_checks.py:245: in test_duration_integrates_with_click_value_sources
+    duration = _duration(output="seconds")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../checks/feature_checks.py:11: in _duration
+    assert hasattr(click.types, "Duration")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from '/work/repo/src/click/types.py'>, 'Duration')
+E    +    where <module 'click.types' from '/work/repo/src/click/types.py'> = click.types
+=========================== short test summary info ============================
+FAILED ::test_duration_public_api_and_constructor - AssertionError: assert False
+FAILED ::test_duration_string_grammar - AssertionError: assert False
+FAILED ::test_duration_compound_units_and_order - AssertionError: assert False
+FAILED ::test_duration_timedelta_output - AssertionError: assert False
+FAILED ::test_duration_seconds_output - AssertionError: assert False
+FAILED ::test_duration_invalid_values - AssertionError: assert False
+FAILED ::test_duration_metavar_and_info_dict - AssertionError: assert False
+FAILED ::test_duration_python_310_compatible - assert False
+FAILED ::test_duration_integrates_with_click_value_sources - AssertionError: ...
+9 failed, 2 passed in 0.09s

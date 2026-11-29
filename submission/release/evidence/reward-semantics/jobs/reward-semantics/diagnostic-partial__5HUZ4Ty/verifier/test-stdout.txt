@@ -1,0 +1,75 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.34s
+FF..F.F.F                                                                [100%]
+=================================== FAILURES ===================================
+_______ test_iter_contexts_is_callable_keyword_only_and_returns_iterator _______
+/tests/feature_checks.py:26: in test_iter_contexts_is_callable_keyword_only_and_returns_iterator
+    assert parameters[1].default is False
+E   assert True is False
+E    +  where True = <Parameter "root_first: 'bool' = True">.default
+_________________ test_iter_contexts_yields_leaf_to_root_once __________________
+/tests/feature_checks.py:45: in test_iter_contexts_yields_leaf_to_root_once
+    assert contexts == [leaf, child, root]
+E   assert [<click.core....ffff99c22b40>] == [<click.core....ffff99c23290>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffff99c23290> != <click.core.Context object at 0xffff99c22b40>
+E     Use -v to get more diff
+___________ test_iter_contexts_captures_complete_chain_at_call_time ____________
+/tests/feature_checks.py:82: in test_iter_contexts_captures_complete_chain_at_call_time
+    assert list(pending) == [leaf, child, original_root]
+E   assert [<click.core....ffff99c239b0>] == [<click.core....ffff99c23500>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffff99c23500> != <click.core.Context object at 0xffff99c239b0>
+E     Use -v to get more diff
+__ test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects __
+/tests/feature_checks.py:126: in test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+    assert contexts[0] is leaf
+E   assert <feature_checks.test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects.<locals>.CustomContext object at 0xffff99be0140> is <feature_checks.test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects.<locals>.CustomContext object at 0xffff99be0260>
+____________ test_iter_contexts_does_not_change_context_info_schema ____________
+/tests/feature_checks.py:175: in test_iter_contexts_does_not_change_context_info_schema
+    assert list(method(child)) == [child, root]
+E   assert [<click.core....ffff99be0980>] == [<click.core....ffff99be19a0>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffff99be19a0> != <click.core.Context object at 0xffff99be0980>
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::test_iter_contexts_is_callable_keyword_only_and_returns_iterator - a...
+FAILED ::test_iter_contexts_yields_leaf_to_root_once - assert [<click.core......
+FAILED ::test_iter_contexts_captures_complete_chain_at_call_time - assert [<c...
+FAILED ::test_iter_contexts_preserves_identity_and_has_no_context_lifecycle_effects
+FAILED ::test_iter_contexts_does_not_change_context_info_schema - assert [<cl...
+5 failed, 4 passed in 0.03s

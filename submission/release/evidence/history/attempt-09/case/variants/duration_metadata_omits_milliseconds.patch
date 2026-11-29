@@ -1,0 +1,11 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -536,7 +536,7 @@
+     """
+ 
+     name = "duration"
+-    units = ("d", "h", "m", "s", "ms")
++    units = ("d", "h", "m", "s")
+     _component_re = re.compile(
+         r"(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:ms|d|h|m|s)", re.IGNORECASE
+     )

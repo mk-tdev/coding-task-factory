@@ -1,0 +1,38 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=870c1fb6fa76c72678ab7ef817f28718686f4eecdc0bfa4a621ec04ed63b2c3f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-fhp9h18v/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+.F...........F...                                                        [100%]
+=================================== FAILURES ===================================
+___ TestDurationParsing.test_compound_components_units_order_and_repetition ____
+../checks/feature_checks.py:65: in test_compound_components_units_order_and_repetition
+    assert seconds_type.convert("250MS", None, None) == 0.25
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:718: in convert
+    seconds = self._parse(value, param, ctx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:670: in _parse
+    self.fail("Invalid duration.", param, ctx)
+src/click/types.py:223: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: Invalid duration.
+____ TestDurationCompatibility.test_duration_is_not_inferred_from_defaults _____
+../checks/feature_checks.py:263: in test_duration_is_not_inferred_from_defaults
+    assert isinstance(click.types.convert_type(cls), click.types.FuncParamType)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1532: in convert_type
+    raise AssertionError(
+E   AssertionError: Attempted to use an uninstantiated parameter type (<class 'click.types.Duration'>).
+=========================== short test summary info ============================
+FAILED ::TestDurationParsing::test_compound_components_units_order_and_repetition
+FAILED ::TestDurationCompatibility::test_duration_is_not_inferred_from_defaults
+2 failed, 15 passed in 0.10s

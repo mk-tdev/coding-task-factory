@@ -1,0 +1,71 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=3727b3666c7843cfe886e9f0fea0e3adaa90de0f274e2c5523faa82255ccfc82
+  Stored in directory: /tmp/pip-ephem-wheel-cache-63bzvriu/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+FF.F......FF.F...                                                        [100%]
+=================================== FAILURES ===================================
+____ TestDurationConstruction.test_public_class_constructor_and_validation _____
+../checks/feature_checks.py:36: in test_public_class_constructor_and_validation
+    assert default.allow_negative is False
+E   AssertionError: assert True is False
+E    +  where True = Duration(output='timedelta', allow_negative=True).allow_negative
+___ TestDurationParsing.test_compound_components_units_order_and_repetition ____
+../checks/feature_checks.py:65: in test_compound_components_units_order_and_repetition
+    assert seconds_type.convert("250MS", None, None) == 0.25
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:718: in convert
+    seconds = self._parse(value, param, ctx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:670: in _parse
+    self.fail("Invalid duration.", param, ctx)
+src/click/types.py:223: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: Invalid duration.
+_ TestDurationNegatives.test_negative_policy_for_strings_and_converted_values __
+../checks/feature_checks.py:107: in test_negative_policy_for_strings_and_converted_values
+    with pytest.raises(click.BadParameter):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+______________ TestDurationPresentation.test_metadata_and_metavar ______________
+../checks/feature_checks.py:203: in test_metadata_and_metavar
+    assert default_info == {
+E   AssertionError: assert {'allow_negat...uration', ...} == {'allow_negat...uration', ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'allow_negative': True} != {'allow_negative': False}
+E     Use -v to get more diff
+__________________ TestDurationPresentation.test_stable_repr ___________________
+../checks/feature_checks.py:228: in test_stable_repr
+    assert repr(cls()) == "Duration(output='timedelta', allow_negative=False)"
+E   AssertionError: assert 'Duration(out...egative=True)' == 'Duration(out...gative=False)'
+E     
+E     Skipping 34 identical leading characters in diff, use -v to show
+E     - _negative=False)
+E     ?           ^^^^
+E     + _negative=True)
+E     ?           ^^^
+____ TestDurationCompatibility.test_duration_is_not_inferred_from_defaults _____
+../checks/feature_checks.py:263: in test_duration_is_not_inferred_from_defaults
+    assert isinstance(click.types.convert_type(cls), click.types.FuncParamType)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:1532: in convert_type
+    raise AssertionError(
+E   AssertionError: Attempted to use an uninstantiated parameter type (<class 'click.types.Duration'>).
+=========================== short test summary info ============================
+FAILED ::TestDurationConstruction::test_public_class_constructor_and_validation
+FAILED ::TestDurationParsing::test_compound_components_units_order_and_repetition
+FAILED ::TestDurationNegatives::test_negative_policy_for_strings_and_converted_values
+FAILED ::TestDurationPresentation::test_metadata_and_metavar - AssertionError...
+FAILED ::TestDurationPresentation::test_stable_repr - AssertionError: assert ...
+FAILED ::TestDurationCompatibility::test_duration_is_not_inferred_from_defaults
+6 failed, 11 passed in 0.11s

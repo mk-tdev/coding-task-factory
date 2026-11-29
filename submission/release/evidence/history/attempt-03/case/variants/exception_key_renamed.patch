@@ -1,0 +1,11 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -317,7 +317,7 @@
+             "stderr": self.stderr,
+             "exit_code": self.exit_code,
+             "return_value": self.return_value,
+-            "exception": self.exception,
++            "error": self.exception,
+         }
+ 
+         if include_bytes:

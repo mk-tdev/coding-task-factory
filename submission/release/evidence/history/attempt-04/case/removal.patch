@@ -1,0 +1,116 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1251,103 +1251,6 @@
+         return [CompletionItem(incomplete, type=type)]
+ 
+ 
+-class KeyValueInfoDict(ParamTypeInfoDict):
+-    key_type: ParamTypeInfoDict
+-    value_type: ParamTypeInfoDict
+-    separator: str
+-    allow_empty_value: bool
+-
+-
+-class KeyValue(CompositeParamType[tuple[t.Any, t.Any]]):
+-    """Convert one token containing a key and value separated by a delimiter.
+-
+-    The key and value are converted independently using their configured
+-    parameter types. String input is split on the first separator only. A
+-    two-item list or tuple can also be converted directly.
+-
+-    :param key_type: The parameter type used to convert the key.
+-    :param value_type: The parameter type used to convert the value.
+-    :param separator: The string separating the key and value.
+-    :param allow_empty_value: Whether the value may be empty.
+-    """
+-
+-    name = "key-value"
+-
+-    def __init__(
+-        self,
+-        key_type: type[t.Any] | ParamType[t.Any] = str,
+-        value_type: type[t.Any] | ParamType[t.Any] = str,
+-        separator: str = "=",
+-        *,
+-        allow_empty_value: bool = True,
+-    ) -> None:
+-        if not separator:
+-            raise ValueError("separator must not be empty")
+-
+-        self.key_type = convert_type(key_type)
+-        self.value_type = convert_type(value_type)
+-        self.separator = separator
+-        self.allow_empty_value = allow_empty_value
+-
+-    @property
+-    def arity(self) -> int:  # type: ignore[override]
+-        return 1
+-
+-    def to_info_dict(self) -> KeyValueInfoDict:
+-        return {
+-            "key_type": self.key_type.to_info_dict(),
+-            "value_type": self.value_type.to_info_dict(),
+-            "separator": self.separator,
+-            "allow_empty_value": self.allow_empty_value,
+-            **super().to_info_dict(),
+-        }
+-
+-    def get_metavar(self, param: Parameter, ctx: Context) -> str:
+-        return f"KEY{self.separator}VALUE"
+-
+-    def convert(
+-        self, value: t.Any, param: Parameter | None, ctx: Context | None
+-    ) -> tuple[t.Any, t.Any]:
+-        if isinstance(value, str):
+-            if self.separator not in value:
+-                self.fail(
+-                    _("{value!r} is not a valid key-value pair: missing separator {separator!r}.").format(
+-                        value=value, separator=self.separator
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-            key, item_value = value.split(self.separator, 1)
+-        elif isinstance(value, (list, tuple)) and len(value) == 2:
+-            key, item_value = value
+-        else:
+-            self.fail(
+-                _("{value!r} is not a valid key-value pair.").format(value=value),
+-                param,
+-                ctx,
+-            )
+-
+-        if key == "":
+-            self.fail(
+-                _("{value!r} is not a valid key-value pair: the key is empty.").format(
+-                    value=value
+-                ),
+-                param,
+-                ctx,
+-            )
+-
+-        if item_value == "" and not self.allow_empty_value:
+-            self.fail(
+-                _("{value!r} is not a valid key-value pair: the value is empty.").format(
+-                    value=value
+-                ),
+-                param,
+-                ctx,
+-            )
+-
+-        return self.key_type(key, param, ctx), self.value_type(item_value, param, ctx)
+-
+-
+ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,7 +61,6 @@
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+-from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING

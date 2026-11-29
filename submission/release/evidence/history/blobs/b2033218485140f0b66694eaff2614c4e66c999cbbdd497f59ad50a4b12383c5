@@ -1,0 +1,33 @@
+Obtaining file:///work/repo
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: click
+  Building editable for click (pyproject.toml): started
+  Building editable for click (pyproject.toml): finished with status 'done'
+  Created wheel for click: filename=click-8.5.1-py3-none-any.whl size=3071 sha256=a7ad954acde98d7dd0990286b7708e19ce828f67978b79712ad36b7ba5a0a5c6
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ne8i8teg/wheels/3a/4a/18/2e0c658c99e17426cd11b3c369a39c9159b7d6a4981ab576c1
+Successfully built click
+Installing collected packages: click
+Successfully installed click-8.5.1
+..F..F...                                                                [100%]
+=================================== FAILURES ===================================
+___________ test_iter_contexts_root_first_yields_reverse_chain_once ____________
+../checks/feature_checks.py:57: in test_iter_contexts_root_first_yields_reverse_chain_once
+    assert contexts == [root, child, leaf]
+E   assert [<click.core....ffff94bfa360>] == [<click.core....ffff94bfa480>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffff94bfa480> != <click.core.Context object at 0xffff94bfa360>
+E     Use -v to get more diff
+______ test_iter_contexts_root_first_captures_complete_chain_at_call_time ______
+../checks/feature_checks.py:98: in test_iter_contexts_root_first_captures_complete_chain_at_call_time
+    assert list(pending) == [original_root, child, leaf]
+E   assert [<click.core....ffff94bf9cd0>] == [<click.core....ffff94bf9eb0>]
+E     
+E     At index 0 diff: <click.core.Context object at 0xffff94bf9eb0> != <click.core.Context object at 0xffff94bf9cd0>
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ::test_iter_contexts_root_first_yields_reverse_chain_once - assert [<c...
+FAILED ::test_iter_contexts_root_first_captures_complete_chain_at_call_time
+2 failed, 7 passed in 0.04s
