@@ -167,9 +167,10 @@ def assess(contract: TaskContract, case: FixtureCase, mapping: dict[str, list[st
         result = executions.get(check)
         targets = set(mapping.get(variant.requirement, []))
         variants_valid = variants_valid and passed(build) and result is not None and result.outcome == "failed" and any(
-            test.status == "failed" and test.test_id in targets
+            test.test_id in targets
             and variant.expected_failed_test in (test.test_id, test.test_id.split("::")[-1].split("[")[0].split(".")[-1])
-            and any(diagnostic.exception_type == "AssertionError" or (local and diagnostic.exception_type == "Failed")
+            and any(diagnostic.exception_type == "AssertionError"
+                    or (local and test.status == "failed" and diagnostic.exception_type == "Failed")
                     for diagnostic in test.diagnostics)
             for test in result.tests
         )

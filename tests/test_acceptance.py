@@ -64,6 +64,18 @@ def test_variant_target_accepts_the_canonical_test_id(contract, matrix):
     assert evaluate(contract, items).decision == "accepted"
 
 
+def test_mixed_unittest_subtests_preserve_the_observed_assertion_evidence(contract, matrix):
+    results = matrix[4]
+    key = "variant-" + matrix[2].variants[0].name + "/requirements"
+    execution = results[key]
+    records = [updated(test, status="error", diagnostics=[
+        Diagnostic(exception_type="TypeError", message="another subtest failed"),
+        Diagnostic(exception_type="AssertionError", message="intended behavior assertion")])
+        if test.status == "failed" else test for test in execution.tests]
+    results[key] = updated(execution, tests=records, failed=0, errors=1)
+    assert evaluate(contract, matrix).gates["F6"].outcome == "pass"
+
+
 @pytest.mark.parametrize("local,exception_type,status,expected", [
     (True, "Failed", "failed", "pass"),
     (False, "Failed", "failed", "fail"),
