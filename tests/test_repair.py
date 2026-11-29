@@ -56,6 +56,40 @@ def test_repair_cannot_change_the_test_ids_used_by_retained_controls(parent):
         provider.complete("tests", request, RequirementTests, 10)
 
 
+def test_repair_can_correct_compatibility_mapping_while_preserving_control_targets(parent):
+    store, _, path = parent
+    class Provider:
+        settings = CodexSettings()
+        def complete(self, stage, request, model, timeout):
+            tests = json.loads(json.dumps(request["context"]["previous_tests"]))
+            compatibility = next(item for item in tests["mapping"] if item["requirement"] == "C1")
+            compatibility["test_ids"].remove("LegacyBehavior.test_cli_output")
+            return tests, {}
+    provider = RepairProvider(Provider(), store, path, "remove a nonexistent regression reference")
+    request = provider.prepare_request("tests", {"context": {}})
+    output, _ = provider.complete("tests", request, RequirementTests, 10)
+    assert next(item for item in output["mapping"] if item["requirement"] == "C1")["test_ids"] == [
+        "Requirements.test_default_preserves_all_records"]
+
+
+@pytest.mark.parametrize("change", ["missing-requirement", "moved-control-target"])
+def test_mapping_corrections_cannot_remove_requirements_or_reassign_controls(parent, change):
+    store, _, path = parent
+    class Provider:
+        settings = CodexSettings()
+        def complete(self, stage, request, model, timeout):
+            tests = json.loads(json.dumps(request["context"]["previous_tests"]))
+            if change == "missing-requirement":
+                tests["mapping"].pop()
+            else:
+                tests["mapping"][0]["test_ids"], tests["mapping"][1]["test_ids"] = (
+                    tests["mapping"][1]["test_ids"], tests["mapping"][0]["test_ids"])
+            return tests, {}
+    provider = RepairProvider(Provider(), store, path, "feedback")
+    with pytest.raises(StoreError, match="preserve requirement mapping"):
+        provider.complete("tests", provider.prepare_request("tests", {"context": {}}), RequirementTests, 10)
+
+
 def test_repair_rejects_an_edited_parent_ledger(parent):
     store, _, path = parent
     data = json.loads(path.read_text())

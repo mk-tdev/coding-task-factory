@@ -81,7 +81,18 @@ class StageRepairProvider:
             repaired = RequirementTests.model_validate_json(json.dumps(output))
             def mapping(tests):
                 return {item.requirement: sorted(item.test_ids) for item in tests.mapping}
-            if mapping(previous) != mapping(repaired) or len(repaired.mapping) != len(previous.mapping):
+            before, after = mapping(previous), mapping(repaired)
+            valid = (set(before) == set(after) and len(repaired.mapping) == len(previous.mapping)
+                     and len(after) == len(repaired.mapping) and all(after.values()))
+            for variant in self.outputs["controls"]["variants"]:
+                requirement, target = variant["requirement"], variant["expected_failed_test"]
+                def matches(identity):
+                    method = identity.split("::")[-1].split("[")[0].split(".")[-1]
+                    return target in (identity, method)
+                protected = {identity for identity in before.get(requirement, []) if matches(identity)}
+                retained = {identity for identity in after.get(requirement, []) if matches(identity)}
+                valid = valid and bool(protected) and protected == retained
+            if not valid:
                 raise StoreError("test repair must preserve requirement mapping and public test IDs for retained controls")
         if stage == "controls" and output.get("expected_baseline_errors", []) != self.outputs["controls"].get("expected_baseline_errors", []):
             raise StoreError("control repair cannot broaden or change expected baseline errors")
