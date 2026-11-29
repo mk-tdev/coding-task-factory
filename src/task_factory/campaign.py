@@ -227,6 +227,13 @@ DIAGNOSE = """Diagnose a rejected coding-task construction. The contract is fixe
 Choose tests only for incorrect/weak checks, reference only for a broken reference,
 controls only for broken alternative/variants, or none when uncertain or a contract
 change is necessary. Do not select a repair merely to get a pass. Preserve required
+behavior. A repair is one next step, not a promise that every failure disappears
+in that step. When multiple stages have independent, well-evidenced faults, choose
+one useful stage now; the next validation can diagnose and repair the other stage
+within the remaining cycle budget. Do not choose none solely because two stages
+need work. Prefer correcting a test expectation contradicted by pristine source
+when both reference and alternative fail it, then repair a reference-specific
+fault after the alternative passes. Preserve required
 behavior, original regressions, mapped test IDs and controls. For tests, check base
 semantics, constructor identity, environment setup, operation boundaries and scope.
 Set requires_contract_revision=true if any contract requirement or example conflicts
