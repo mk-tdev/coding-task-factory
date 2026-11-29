@@ -1,0 +1,13 @@
+Presentation Template:
+https://docs.google.com/presentation/d/1fXZJ86GvJ-UnR4C7CkeWoTnzNqC7-gznV7efty8Su50/edit?slide=id.g22b7494ca56_0_0#slide=id.g22b7494ca56_0_0
+
+Other instructions:
+For the Innodata AI Hackathon, teams must clone one of three designated repositories (pallets, zod, or jsoncpp) at a verified baseline commit to engineer an automated task-generation pipeline using Harbor v0.25.x. Every generated containerized task package must conform to Harbor’s standardized architecture.
+
+Find the detailed report: (downloaded and kept here in same folder as pdf, md file)
+https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM/edit?tab=t.0#heading=h.alwe40qrso5m
+
+The repository List to be used for submission ( Compulsory)
+https://github.com/pallets/click
+https://github.com/colinhacks/zod
+https://github.com/open-source-parsers/jsoncpp

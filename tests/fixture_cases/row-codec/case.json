@@ -1,0 +1,49 @@
+{
+  "fixture": "row-codec",
+  "development_only": true,
+  "variant_base": "reference",
+  "removal_base": "reference",
+  "alternative_base": "original",
+  "variants": [
+    {
+      "name": "decode-ignores-delimiter",
+      "patch": "variants/decode-ignores-delimiter.patch",
+      "requirement": "R1",
+      "expected_failed_test": "test_decode_tab_rows"
+    },
+    {
+      "name": "encode-ignores-delimiter",
+      "patch": "variants/encode-ignores-delimiter.patch",
+      "requirement": "R2",
+      "expected_failed_test": "test_encode_tab_rows"
+    },
+    {
+      "name": "missing-validation",
+      "patch": "variants/missing-validation.patch",
+      "requirement": "R3",
+      "expected_failed_test": "test_reject_invalid_delimiters"
+    }
+  ],
+  "expected_baseline_errors": [
+    {
+      "test_id": "Requirements.test_decode_tab_rows",
+      "exception_type": "TypeError",
+      "message_contains": "unexpected keyword argument 'delimiter'"
+    },
+    {
+      "test_id": "Requirements.test_encode_tab_rows",
+      "exception_type": "TypeError",
+      "message_contains": "unexpected keyword argument 'delimiter'"
+    },
+    {
+      "test_id": "Requirements.test_empty_and_blank_cells",
+      "exception_type": "TypeError",
+      "message_contains": "unexpected keyword argument 'delimiter'"
+    },
+    {
+      "test_id": "Requirements.test_reject_invalid_delimiters",
+      "exception_type": "TypeError",
+      "message_contains": "unexpected keyword argument 'delimiter'"
+    }
+  ]
+}

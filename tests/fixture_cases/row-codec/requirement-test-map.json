@@ -1,0 +1,18 @@
+{
+  "R1": [
+    "Requirements.test_decode_tab_rows"
+  ],
+  "R2": [
+    "Requirements.test_encode_tab_rows"
+  ],
+  "R3": [
+    "Requirements.test_reject_invalid_delimiters"
+  ],
+  "R4": [
+    "Requirements.test_empty_and_blank_cells"
+  ],
+  "C1": [
+    "Requirements.test_default_csv_unchanged",
+    "LegacyBehavior.test_csv_output"
+  ]
+}

@@ -1,0 +1,28 @@
+name: Verify task factory
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run task-factory sandbox prepare --pull
+      - run: uv run pytest -q
+        env:
+          TASK_FACTORY_DOCKER_TESTS: '1'
+      - run: uv run task-factory demo --destination artifacts/demo
+      - run: uv venv .harbor-venv && uv pip install --python .harbor-venv/bin/python -r tools/harbor-requirements.txt
+      - run: uv run task-factory verify-package --tasks artifacts/demo/tasks --destination artifacts/harbor-check --harbor .harbor-venv/bin/harbor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: execution-evidence
+          path: artifacts/
+          retention-days: 7

@@ -1,0 +1,7 @@
+{
+  "model": "REPLACE_WITH_A_STRUCTURED_OUTPUT_MODEL",
+  "input_usd_per_million": 0.0,
+  "output_usd_per_million": 0.0,
+  "max_output_tokens": 12000,
+  "timeout_seconds": 180.0
+}

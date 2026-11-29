@@ -1,0 +1,6 @@
+[
+  {"id": 1, "category": "tools", "status": "active"},
+  {"id": 2, "category": "books", "status": "archived"},
+  {"id": 3, "category": "tools", "status": "archived"},
+  {"id": 4, "category": "books", "status": "active"}
+]

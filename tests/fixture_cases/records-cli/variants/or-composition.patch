@@ -1,0 +1,11 @@
+--- a/records.py
++++ b/records.py
+@@ -8,7 +8,7 @@
+ def select_records(records, category=None, status=None):
+     return [record for record in records
+             if (category is None or record["category"] == category)
+-            and (status is None or record["status"] == status)]
++            or (status is None or record["status"] == status)]
+ 
+ 
+ def main(argv=None):

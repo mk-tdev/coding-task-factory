@@ -1,0 +1,44 @@
+{
+  "name": "automation-live-smoke",
+  "provider": "codex",
+  "provider_settings": "codex.json",
+  "verify_harbor": true,
+  "limits": {
+    "max_model_calls": 18,
+    "max_repair_cycles_per_task": 1,
+    "max_elapsed_seconds": 5400.0,
+    "max_cost_usd": 25.0,
+    "max_validation_attempts": 2,
+    "command_seconds": 30.0
+  },
+  "repositories": [
+    {
+      "repository_id": "appdirs",
+      "path": "../artifacts/live-pilot/appdirs-base",
+      "tree_sha256": "e6b76c1b3bdbc75fab432dc8ad780cb698f6751fa9fbe58d295e5ae49e16f155"
+    },
+    {
+      "repository_id": "addict",
+      "path": "../artifacts/second-pilot/addict-base",
+      "tree_sha256": "697ad7cde5e06fd959a18fc15168eb69162e0d5a63d45a443252de8b4dab7057"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "appdirs-xdg",
+      "repository_id": "appdirs",
+      "brief": "Fix UNIX XDG user base-directory handling in appdirs.py with minimal implementation changes. For user_data_dir, user_config_dir, user_cache_dir and user_state_dir, honor the matching XDG_*_HOME variable only if its value is an absolute path. Unset, empty, and relative values must fall back to the corresponding existing default (~/.local/share, ~/.config, ~/.cache, ~/.local/state). Preserve accepted absolute strings, appname/version suffix semantics, and macOS/Windows behavior. Do not change site directory functions or unrelated helper code. Preserve existing comments, documentation and formatting. Change only appdirs.py. Tests can mock platform state and environment variables, without creating directories. This is a solver-facing bug-fix task; the solver only edits the existing implementation."
+    },
+    {
+      "name": "addict-conversion",
+      "repository_id": "addict",
+      "brief": "Fix Dict.to_dict in addict/addict.py to recursively convert every nested Dict instance, including any Dict subclass, into a builtin dict at arbitrary depth through finite acyclic dict/list/tuple structures. Recursively walk ordinary dictionaries too. Preserve dictionary keys, list order, tuple type and nesting; do not coerce tuples to lists. Create fresh dictionaries and lists so mutating converted containers does not mutate the source; scalar/other leaf objects remain the same objects. Do not mutate source containers. Existing top-level conversion and legacy behavior must remain compatible. No cycle support is required. Use minimal localized edits and preserve unrelated source/docstrings. Only change addict/addict.py. Freeze behavior and lookup behavior are outside this task. Define distinct requirements covering recursion, shape preservation and non-mutation."
+    },
+    {
+      "name": "addict-repair-probe",
+      "repository_id": "addict",
+      "brief": "Validate and automatically repair the retained failed freeze task; these initial artifacts are recorded parent outputs, not new model generation.",
+      "seed_parent": "../artifacts/second-pilot/freeze/attempt-1/construction/construction.json"
+    }
+  ]
+}

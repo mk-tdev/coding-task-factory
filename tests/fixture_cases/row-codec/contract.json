@@ -1,0 +1,63 @@
+{
+  "schema_version": "1",
+  "task_id": "row-codec-extension",
+  "revision": 1,
+  "base_sha256": "819c11d95a68bd9b1bbabf58aabd791c1991423479f6f4f4784776acbe69a610",
+  "task_kind": "new_feature",
+  "family": "format-extension",
+  "title": "Support explicit tab delimiters",
+  "user_need": "Exchange tabular rows with tab-separated systems",
+  "repository_evidence": [
+    {
+      "schema_version": "1",
+      "path": "src/rowcodec/__init__.py",
+      "interface": "decode/encode",
+      "reason": "Extend the existing public entrypoints"
+    }
+  ],
+  "requirements": [
+    {
+      "schema_version": "1",
+      "id": "R1",
+      "behavior": "decode(text, *, delimiter=',') accepts comma or tab and correctly parses quoted delimiter characters."
+    },
+    {
+      "schema_version": "1",
+      "id": "R2",
+      "behavior": "encode(rows, *, delimiter=',') accepts comma or tab, quotes cells as needed, and uses a newline after each row."
+    },
+    {
+      "schema_version": "1",
+      "id": "R3",
+      "behavior": "Both functions reject delimiters other than comma or tab with ValueError, including on empty input."
+    },
+    {
+      "schema_version": "1",
+      "id": "R4",
+      "behavior": "Empty input and blank cells retain their existing meanings for both delimiters."
+    }
+  ],
+  "compatibility_requirements": [
+    {
+      "schema_version": "1",
+      "id": "C1",
+      "behavior": "Omitting delimiter preserves the existing CSV behavior."
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "1",
+      "input": "decode('alpha\\tbeta\\n', delimiter='\\t')",
+      "expected": "[['alpha', 'beta']]"
+    }
+  ],
+  "edge_cases": [
+    "Empty results",
+    "Invalid option values",
+    "Composition with existing behavior"
+  ],
+  "allowed_change_scope": [
+    "src/rowcodec/__init__.py"
+  ],
+  "output_contract": "Edit the existing repository implementation"
+}

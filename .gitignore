@@ -1,0 +1,15 @@
+.venv/
+.factory/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.DS_Store
+.env
+.env.*
+!.env.example
+artifacts/
+.harbor-venv/
+

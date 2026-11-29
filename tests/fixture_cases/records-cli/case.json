@@ -1,0 +1,28 @@
+{
+  "fixture": "records-cli",
+  "development_only": true,
+  "variant_base": "reference",
+  "removal_base": "reference",
+  "alternative_base": "original",
+  "variants": [
+    {
+      "name": "ignore-status",
+      "patch": "variants/ignore-status.patch",
+      "requirement": "R1",
+      "expected_failed_test": "test_status_filter"
+    },
+    {
+      "name": "or-composition",
+      "patch": "variants/or-composition.patch",
+      "requirement": "R2",
+      "expected_failed_test": "test_combined_filters_use_and"
+    },
+    {
+      "name": "changed-default",
+      "patch": "variants/changed-default.patch",
+      "requirement": "C1",
+      "expected_failed_test": "test_default_preserves_all_records"
+    }
+  ],
+  "expected_baseline_errors": []
+}

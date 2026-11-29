@@ -1,0 +1,30 @@
+--- a/src/rowcodec/__init__.py
++++ b/src/rowcodec/__init__.py
+@@ -1,22 +1,15 @@
+-"""Parse and format comma- or tab-separated rows."""
++"""Parse and format comma-separated rows."""
+ 
+ import csv
+ from io import StringIO
+ 
+ 
+-def _check(delimiter):
+-    if delimiter not in (",", "\t"):
+-        raise ValueError("delimiter must be comma or tab")
++def decode(text):
++    return list(csv.reader(StringIO(text)))
+ 
+ 
+-def decode(text, *, delimiter=","):
+-    _check(delimiter)
+-    return list(csv.reader(StringIO(text), delimiter=delimiter))
+-
+-
+-def encode(rows, *, delimiter=","):
+-    _check(delimiter)
++def encode(rows):
+     stream = StringIO(newline="")
+-    writer = csv.writer(stream, delimiter=delimiter, lineterminator="\n")
++    writer = csv.writer(stream, lineterminator="\n")
+     writer.writerows(rows)
+     return stream.getvalue()

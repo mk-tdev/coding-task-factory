@@ -1,0 +1,10 @@
+--- a/src/rowcodec/__init__.py
++++ b/src/rowcodec/__init__.py
+@@ -17,6 +17,6 @@
+ def encode(rows, *, delimiter=","):
+     _check(delimiter)
+     stream = StringIO(newline="")
+-    writer = csv.writer(stream, delimiter=delimiter, lineterminator="\n")
++    writer = csv.writer(stream, lineterminator="\n")
+     writer.writerows(rows)
+     return stream.getvalue()

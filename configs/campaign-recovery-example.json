@@ -1,0 +1,46 @@
+{
+  "name": "automation-recovery",
+  "provider": "codex",
+  "provider_settings": "codex.json",
+  "verify_harbor": true,
+  "limits": {
+    "max_model_calls": 6,
+    "max_repair_cycles_per_task": 2,
+    "max_elapsed_seconds": 5400.0,
+    "max_cost_usd": 25.0,
+    "max_validation_attempts": 2,
+    "command_seconds": 30.0
+  },
+  "repositories": [
+    {
+      "repository_id": "appdirs",
+      "path": "../artifacts/live-pilot/appdirs-base",
+      "tree_sha256": "e6b76c1b3bdbc75fab432dc8ad780cb698f6751fa9fbe58d295e5ae49e16f155"
+    },
+    {
+      "repository_id": "addict",
+      "path": "../artifacts/second-pilot/addict-base",
+      "tree_sha256": "697ad7cde5e06fd959a18fc15168eb69162e0d5a63d45a443252de8b4dab7057"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "appdirs-xdg",
+      "repository_id": "appdirs",
+      "brief": "Revalidate retained live outputs and automatically repair eligible failures under the fixed contract. No new initial model generation is claimed.",
+      "seed_parent": "../artifacts/automated-campaign/attempts/appdirs-xdg/attempt-1/construction/construction.json"
+    },
+    {
+      "name": "addict-conversion",
+      "repository_id": "addict",
+      "brief": "Revalidate retained live outputs and automatically repair eligible failures under the fixed contract. No new initial model generation is claimed.",
+      "seed_parent": "../artifacts/automated-campaign/attempts/addict-conversion/attempt-1/construction/construction.json"
+    },
+    {
+      "name": "addict-repair-probe",
+      "repository_id": "addict",
+      "brief": "Revalidate retained live outputs and automatically repair eligible failures under the fixed contract. No new initial model generation is claimed.",
+      "seed_parent": "../artifacts/automated-campaign/attempts/addict-repair-probe/attempt-2/construction/construction.json"
+    }
+  ]
+}

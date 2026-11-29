@@ -1,0 +1,31 @@
+--- a/src/rowcodec/__init__.py
++++ b/src/rowcodec/__init__.py
+@@ -1,15 +1,22 @@
+-"""Parse and format comma-separated rows."""
++"""Row codec using CSV's registered dialects."""
+ 
+ import csv
+ from io import StringIO
+ 
+ 
+-def decode(text):
+-    return list(csv.reader(StringIO(text)))
++def _dialect(delimiter):
++    if delimiter == ",":
++        return "excel"
++    if delimiter == "\t":
++        return "excel-tab"
++    raise ValueError("unsupported delimiter")
+ 
+ 
+-def encode(rows):
++def decode(text, *, delimiter=","):
++    return list(csv.reader(StringIO(text), dialect=_dialect(delimiter)))
++
++
++def encode(rows, *, delimiter=","):
+     stream = StringIO(newline="")
+-    writer = csv.writer(stream, lineterminator="\n")
+-    writer.writerows(rows)
++    csv.writer(stream, dialect=_dialect(delimiter), lineterminator="\n").writerows(rows)
+     return stream.getvalue()

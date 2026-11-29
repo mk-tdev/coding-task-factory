@@ -1,0 +1,63 @@
+{
+  "schema_version": "1",
+  "task_id": "records-cli-extension",
+  "revision": 1,
+  "base_sha256": "26efae61a8f56680e7e4d5a9e541a1326adad606fa7b901c75b2f733a17cd6c7",
+  "task_kind": "new_feature",
+  "family": "filtering",
+  "title": "Add status filtering",
+  "user_need": "Select inventory records by status",
+  "repository_evidence": [
+    {
+      "schema_version": "1",
+      "path": "records.py",
+      "interface": "main/select_records",
+      "reason": "Extend the existing public entrypoints"
+    }
+  ],
+  "requirements": [
+    {
+      "schema_version": "1",
+      "id": "R1",
+      "behavior": "Add optional --status active|archived; include only matching records in input order."
+    },
+    {
+      "schema_version": "1",
+      "id": "R2",
+      "behavior": "Combine --status and the existing --category option using logical AND."
+    },
+    {
+      "schema_version": "1",
+      "id": "R3",
+      "behavior": "An unknown status exits with usage-error code 2 and no standard output."
+    },
+    {
+      "schema_version": "1",
+      "id": "R4",
+      "behavior": "No matches produce a JSON empty array."
+    }
+  ],
+  "compatibility_requirements": [
+    {
+      "schema_version": "1",
+      "id": "C1",
+      "behavior": "Without --status, preserve all legacy outputs and record order."
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "1",
+      "input": "--category tools --status archived on examples/records.json",
+      "expected": "Only the record with id 3"
+    }
+  ],
+  "edge_cases": [
+    "Empty results",
+    "Invalid option values",
+    "Composition with existing behavior"
+  ],
+  "allowed_change_scope": [
+    "records.py"
+  ],
+  "output_contract": "Edit the existing repository implementation"
+}

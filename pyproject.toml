@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "innodata-task-factory"
+version = "0.5.1"
+description = "Repository-grounded coding task factory"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3", "typer>=0.16,<1"]
+
+[project.scripts]
+task-factory = "task_factory.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/task_factory"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/configs/live.local.json", "/configs/campaign-automation-recovery.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["docker: real Docker integration tests; opt in with TASK_FACTORY_DOCKER_TESTS=1"]
+

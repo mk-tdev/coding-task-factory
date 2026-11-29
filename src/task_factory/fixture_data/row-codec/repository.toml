@@ -1,0 +1,11 @@
+schema_version = "1"
+repository_id = "row-codec"
+source = "repo"
+language = "python"
+source_roots = ["src"]
+development_fixture = true
+report_format = "unittest"
+
+[regression]
+argv = ["python", "-m", "unittest", "discover", "-s", "checks", "-v"]
+cwd = "."

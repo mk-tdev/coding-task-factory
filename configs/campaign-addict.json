@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/mewwts/addict",
+  "commit": "75284f9593dfb929cadd900aff9e35e7c7aec54b",
+  "snapshot_tree_sha256": "697ad7cde5e06fd959a18fc15168eb69162e0d5a63d45a443252de8b4dab7057",
+  "license": "MIT",
+  "test_directory": ".",
+  "provider_settings": "configs/codex.json",
+  "generation_config": "configs/live-pilot.toml",
+  "repair_config": "configs/live-repair.toml",
+  "tasks": [
+    {
+      "name": "lookup",
+      "brief": "Add a non-mutating Dict.get_path(keys, default=None) method in addict/addict.py. Accept only list or tuple paths, treating each element as a literal dictionary key (including integers and keys containing dots); do not split strings. Traverse dictionary mappings without autovivification. Return the existing terminal object by identity when found. On any missing key or non-mapping intermediate, return the exact default object (None by default) without modifying the input. An empty list/tuple returns self. Reject string/bytes paths and other non-list/tuple paths with TypeError. Preserve existing APIs and source text outside necessary localized changes. Only change addict/addict.py. For the absent baseline method, tests should first assert it is callable so expected gaps are AssertionError, rather than incidental missing-method TypeError. Define at least three independently testable behavioral requirements. The solver only implements the method."
+    },
+    {
+      "name": "conversion",
+      "brief": "Fix Dict.to_dict in addict/addict.py to recursively convert every nested Dict instance, including any Dict subclass, into a builtin dict at arbitrary depth through finite acyclic dict/list/tuple structures. Recursively walk ordinary dictionaries too. Preserve dictionary keys, list order, tuple type and nesting; do not coerce tuples to lists. Create fresh dictionaries and lists so mutating converted containers does not mutate the source; scalar/other leaf objects remain the same objects. Do not mutate source containers. Existing top-level conversion and legacy behavior must remain compatible. No cycle support is required. Use minimal localized edits and preserve unrelated source/docstrings. Only change addict/addict.py. Freeze behavior and lookup behavior are outside this task. Define distinct requirements covering recursion, shape preservation and non-mutation."
+    },
+    {
+      "name": "freeze",
+      "brief": "Extend Dict.freeze and Dict.unfreeze in addict/addict.py to propagate the frozen state to Dict instances reachable through arbitrarily nested list and tuple containers as well as directly nested Dict values, for finite acyclic structures. While frozen, adding a new key to any reached Dict must raise KeyError, while updating existing keys stays allowed. unfreeze must restore the ability to add keys to every reached Dict. Preserve identities and contents of the list/tuple containers and unrelated leaf objects, and keep existing direct nesting behavior and method signatures compatible. No cycle support is required. Use minimal localized edits preserving unrelated source and documentation. Only change addict/addict.py. Do not change to_dict or add lookup APIs. Define at least three distinct requirements for propagation, frozen existing-key behavior, and unfreezing."
+    }
+  ]
+}

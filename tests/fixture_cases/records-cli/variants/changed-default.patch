@@ -1,0 +1,11 @@
+--- a/records.py
++++ b/records.py
+@@ -15,7 +15,7 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("input", type=Path)
+     parser.add_argument("--category")
+-    parser.add_argument("--status", choices=("active", "archived"))
++    parser.add_argument("--status", default="active", choices=("active", "archived"))
+     args = parser.parse_args(argv)
+     records = json.loads(args.input.read_text())
+     print(json.dumps(select_records(records, category=args.category, status=args.status)))

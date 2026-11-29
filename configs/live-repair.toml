@@ -1,0 +1,12 @@
+schema_version = "1"
+
+[budget]
+max_candidates = 1
+max_repair_cycles = 1
+max_model_calls = 1
+max_cost_usd = 5.0
+max_elapsed_seconds = 900.0
+
+[timeouts]
+command_seconds = 30.0
+build_seconds = 300.0

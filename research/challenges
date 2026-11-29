@@ -1,0 +1,17 @@
+# Track 1: Coding Task Factory
+
+Using a supplied working software repository and task([text](https://www.harborframework.com/)) interface, your team will build one reusable strategy for generating realistic feature-development tasks suitable for evaluating AI coding systems.
+
+Each task package should contain clear, achievable requirements, a reference implementation, and tests that verify the new feature while protecting existing functionality. Packages must identify their starting repository version and follow the supplied task interface.
+
+Reference implementations and tests must work with the repository's language, framework, dependencies, and execution environment. Validation evidence should show that implementations satisfy the requirements, feature tests detect missing or incorrect behavior, and regression checks protect existing functionality.
+
+# Track 1: Visual Task Factory
+
+Which visual capabilities matter most in real-world applications—and how can we reliably test whether frontier AI models possess them?
+
+Your team will choose an image family and visual-understanding problem with meaningful practical impact. Build an automated pipeline that generates synthetic images, questions about those images, and verifiable reference answers.
+
+Explain the application your chosen problem supports, why errors matter, and how your synthetic examples represent its visual challenges. Teams choose their image family, application domain, and generation approach.
+
+Each task must require visual understanding, provide sufficient image evidence to answer the question, and include a reliable method for checking the answer. Explain how reference answers are established and validated independently of the model being evaluated. Use the generated tasks to evaluate frontier multimodal models and investigate their strengths and weaknesses.
