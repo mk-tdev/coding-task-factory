@@ -54,6 +54,20 @@ def test_native_parameterized_ids_are_preserved():
     assert Mapping(requirement="R1", test_ids=[identity]).test_ids == [identity]
 
 
+@pytest.mark.parametrize("invalid", ["crash", "missing", "skip"])
+def test_regression_veto_cannot_hide_invalid_feature_execution(grading, invalid):
+    original, feature, _ = grading
+    original["tests"][0]["status"] = "failed"
+    if invalid == "crash":
+        feature["discovery_error"] = "environment failed"
+    elif invalid == "missing":
+        feature["tests"].pop()
+    else:
+        feature["tests"][0]["status"] = "skipped"
+    with pytest.raises(ValueError):
+        score_reports(*grading)
+
+
 def test_git_ingestion_uses_commit_blobs_and_rejects_dirty_sources(tmp_path):
     source = tmp_path / "source"
     (source / "tests").mkdir(parents=True)

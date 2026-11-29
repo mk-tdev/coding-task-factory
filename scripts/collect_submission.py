@@ -88,7 +88,7 @@ def main():
     summary = {"team": "PixelTrendAnalytics", "leader": "Muthukumar Arunachalam",
                "repository": URL, "base_commit": COMMIT, "harbor_version": "0.25.0",
                "tasks": rows, "distinct_families": sorted(families),
-               "model_calls": len(state["calls"]), "proposal_calls": 1,
+               "final_campaign_model_calls": len(state["calls"]),
                "final_observations": observation_count, "fault_variants": variants,
                "harbor_trials": 10, "nop_reward": 0, "oracle_reward": 1,
                "estimated_usd": state["estimated_usd"], "status": "passed"}

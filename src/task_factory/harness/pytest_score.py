@@ -18,8 +18,6 @@ def score_reports(regression, requirements, inventory):
     original = checked(regression, inventory["inventories"]["regression"])
     if {key for key, status in original.items() if status == "skipped"} != set(inventory["regression_skips"]):
         raise ValueError("original skip dispositions changed")
-    if any(status in ("failed", "error") for status in original.values()):
-        return 0.0
     feature = checked(requirements, inventory["inventories"]["requirements"])
     if any(status == "skipped" for status in feature.values()):
         raise ValueError("feature checks cannot be skipped")
@@ -27,6 +25,8 @@ def score_reports(regression, requirements, inventory):
     compatibility = set(feature) - gaps
     if not gaps or not gaps <= set(feature) or compatibility != set(inventory["pass_to_pass"]) - set(original):
         raise ValueError("grading inventories do not partition all feature checks")
+    if any(status in ("failed", "error") for status in original.values()):
+        return 0.0
     if any(feature[key] != "passed" for key in compatibility):
         return 0.0
     return sum(feature[key] == "passed" for key in gaps) / len(gaps)

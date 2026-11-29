@@ -22,6 +22,12 @@ jobs:
       - run: uv run task-factory demo --destination artifacts/demo
       - run: uv venv .harbor-venv && uv pip install --python .harbor-venv/bin/python -r tools/harbor-requirements.txt
       - run: uv run task-factory verify-package --tasks artifacts/demo/tasks --destination artifacts/harbor-check --harbor .harbor-venv/bin/harbor
+      - name: Audit submitted Click collection
+        if: hashFiles('submission/release/tasks/*/task.toml') != ''
+        run: uv run python scripts/audit_release.py submission/release
+      - name: Verify submitted Click tasks with Harbor 0.25.0
+        if: hashFiles('submission/release/tasks/*/task.toml') != ''
+        run: uv run task-factory verify-package --tasks submission/release/tasks --destination artifacts/submission-harbor --harbor .harbor025-venv/bin/harbor
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -24,8 +24,9 @@ def main():
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--harbor", required=True)
     parser.add_argument("--recording", type=Path, required=True)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
-    command = [sys.executable, "-m", "task_factory", "campaign", "run", str(args.manifest),
+    command = [sys.executable, "-m", "task_factory", "campaign", "resume" if args.resume else "run", str(args.manifest),
                "--destination", str(args.destination), "--harbor", args.harbor]
     args.recording.parent.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
