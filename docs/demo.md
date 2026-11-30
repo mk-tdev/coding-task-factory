@@ -1,5 +1,7 @@
 # Demo runbook
 
+For the 3-minute video, follow [demo-video-script.md](demo-video-script.md). This runbook covers the terminal walkthrough.
+
 ## Prepare
 
 Run from the source checkout with Docker available. The first image download and

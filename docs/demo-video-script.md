@@ -1,0 +1,159 @@
+# Demo video: 3-minute script
+
+The guidelines ask for "a video demonstration showing the pipeline operating
+end-to-end." This script covers that requirement in 3:00. It uses the 3D mission
+control as the visual spine, then grounds every claim in real evidence: Harbor
+results, the task files, and the agent study. It replaces the 4:32 terminal
+walkthrough from v0.6.0, which predates the sixth task.
+
+Narration is about 420 words, roughly 140 words per minute. Read it calmly. The
+visuals carry the energy.
+
+---
+
+## Before you record (10 minutes)
+
+| Step | Command or action |
+| --- | --- |
+| Start the VM | `scripts/cloud.sh up` |
+| Open mission control | `scripts/cloud.sh dash`, then go to http://localhost:8765 |
+| Pre-open tabs, in order | 1. mission control · 2. https://mk-tdev.github.io/coding-task-factory/ · 3. `docs/dashboard.html` (Pages) · 4. a terminal on the VM: `scripts/cloud.sh ssh` |
+| Browser | Full screen (`⌃⌘F`), 1920×1080, bookmarks bar hidden, zoom 100% |
+| Mission control | Click **Pause**, set speed to **4×**, scroll the campaign list to `click-extension-revised` |
+| Terminal | `cd ~/innodata`, large font (18 pt+), dark theme, clear screen |
+| Recorder | QuickTime or OBS, 1080p 30 fps; record the voice-over separately or live |
+
+Keyboard shortcuts in mission control: `C` toggles cinema mode, `Space`
+plays or pauses, `←` `→` step through events. Drag to orbit, scroll to zoom,
+hover for details.
+
+---
+
+## Shot list
+
+### 0:00–0:15 · Hook (15 s)
+
+**Screen:** Mission control in **Cinema** mode (`C`), slowly orbiting the night
+island. Codex beams arc across the factory.
+
+**Say:**
+> "This is a factory that turns a real open-source repository into verified
+> coding tasks for AI agents. Every task you'll see was built, attacked and
+> verified automatically, and all the evidence is public."
+
+### 0:15–0:35 · The problem (20 s)
+
+**Screen:** Exit cinema (`C`). Slowly hover the stations from left to right:
+Click 8.5.1 → Contract → Reference → Tests → Gates → Harbor dock.
+
+**Say:**
+> "Hand-writing benchmark tasks is slow, and a task can look right while its
+> tests reward a shortcut. So we pin Click 8.5.1 at one commit, and Codex writes
+> a contract, a reference patch and hidden tests, each as a separate step. No
+> task ships until it survives nine gates."
+
+### 0:35–1:10 · Watch one campaign build a task (35 s)
+
+**Screen:** Click `click-extension-revised` in the campaign list, then press
+**Play** at 4×. Let it run: beams from the Codex antenna to Contract, Reference,
+Tests and Gates, then a Diagnose call and a repaired test. The cube for
+`help-formatter-tables` flies to the ship; `bounded-verbosity-option` drops
+into Rejected.
+
+**Say:**
+> "This is a replay from the recorded model-call log. Each beam is one Codex
+> call landing at the station that made it. Gates L0 to L8 check for a healthy
+> baseline, a genuine gap, and that a removed or deliberately broken patch is
+> caught. Here one test was wrong, so diagnosis repaired it once, and the task
+> was accepted: aligned, ANSI-aware help tables. The other proposal's
+> tests passed even without the feature, so the gates rejected it."
+
+### 1:10–1:35 · The factory says no (25 s)
+
+**Screen:** Click `click-extension`, step with `→` to the end, then hover the
+amber cubes on the **Needs review** shelf to show the tooltip reasons.
+
+**Say:**
+> "Refusing bad work is the point. When the brief and the tests contradicted
+> each other, the factory stopped and asked for a human instead of rewriting the
+> contract. In this extension round only one of three proposals became a task,
+> and every rejected attempt is published."
+
+### 1:35–2:05 · Proof: Harbor and the tasks (30 s)
+
+**Screen:** Click the last timeline segment (**Release**). The six containers
+load onto the ship and the hologram lists the tasks. Cut to the **evidence
+dashboard** tab: scroll the task matrix, then open one task's
+`instruction.md` and `reference.patch`.
+
+**Say:**
+> "The result: six feature tasks across four Click subsystems. Each is a
+> standard Harbor 0.25 package. Doing nothing scores zero, the reference scores
+> one, twelve out of twelve trials. The tests caught 21 fault variants across
+> 114 isolated observations."
+
+### 2:05–2:30 · Real agents (25 s)
+
+**Screen:** Scroll the evidence dashboard to the agent study table (18/18).
+Optional cutaway: the terminal on the VM showing
+`cat submission/release/evidence/agent-study/codex-followup/study.md`.
+
+**Say:**
+> "Then we pointed a real coding agent at them. Codex solved 18 of 18 trials.
+> An earlier run on a less clear instruction scored nine of ten tests, which
+> showed partial credit working and led us to clean that instruction up. Since
+> the same model family built the tasks, we report this as solvability, not
+> difficulty."
+
+### 2:30–2:48 · Running in the cloud (18 s)
+
+**Screen:** Back to mission control. Point at the vitals panel: CPU, memory,
+cost this boot. Then show the landing page tab with the **live · open** card.
+
+**Say:**
+> "Heavy runs happen on a Google Cloud VM that stops itself every night.
+> Mission control is live and read-only for judges, and the full replay is on
+> GitHub Pages even when the VM is off."
+
+### 2:48–3:00 · Close (12 s)
+
+**Screen:** Landing page hero with the numbers row. Hold on the URL.
+
+**Say:**
+> "Real repository in, verified tasks out, with every decision on the record.
+> Everything is at mk-tdev.github.io/coding-task-factory."
+
+---
+
+## Honesty notes (keep these true on screen)
+
+- The 3D view **replays recorded campaigns**. Call order, stage, status and
+  outcomes come from `artifacts/*/state.json`, but the timing is compressed.
+  Say "replay" once, as in the 0:35 line. Don't call it a live run unless
+  "Follow live" is actually active.
+- Harbor, fault-variant and agent numbers come from
+  `submission/release/evidence/summary.json`. Don't round them.
+- If you show the terminal, show real output. If you speed it up, label it
+  ("sped up ×8").
+
+## Optional: a live segment instead of 2:05–2:30
+
+If you want the pipeline visibly running, start this before recording and cut
+to it. It needs no model calls and about 5–8 minutes on the VM, so record and
+time-lapse it:
+
+```bash
+scripts/cloud.sh job verify 'uv run task-factory verify-package \
+  --tasks submission/release/tasks --destination artifacts/verify-video \
+  --harbor .harbor025-venv/bin/harbor'
+```
+
+Mission control's **Logs** panel and the Harbor check in the side panel update
+while it runs.
+
+## After recording
+
+1. Export MP4 (H.264, 1080p) and keep it under the upload limit.
+2. Upload it as a release asset or as an unlisted YouTube video, and put the link
+   in `submission/demo/README.md` and the slides' results page.
+3. Stop the VM: `scripts/cloud.sh down`.
