@@ -154,8 +154,8 @@ CADDY
     # Refresh the public, static mission control page published on GitHub Pages.
     need_running
     remote "$VM_USER@$(ip)" "cd ~/$REMOTE_DIR && python3 scripts/mission_control.py --root . --snapshot docs/mission-control.html"
-    rsync -az -e "ssh -i $KEY -o UserKnownHostsFile=$KNOWN" "$VM_USER@$(ip):~/$REMOTE_DIR/docs/mission-control.html" "$ROOT/docs/"
-    echo "Updated docs/mission-control.html. Commit and push to publish it on GitHub Pages." ;;
+    rsync -az -e "ssh -i $KEY -o UserKnownHostsFile=$KNOWN" "$VM_USER@$(ip):~/$REMOTE_DIR/docs/mission-control*.html" "$ROOT/docs/"
+    echo "Updated docs/mission-control.html (3D) and docs/mission-control-classic.html. Commit and push to publish it on GitHub Pages." ;;
   demo)
     echo "Static (always on):  https://${PAGES_URL:-<user>.github.io/<repo>}/"
     echo "Live (while the VM runs): https://$(demo_host)  user: ${DEMO_USER:-judge}  password: ${DEMO_PASSWORD:-<run install-demo>}" ;;

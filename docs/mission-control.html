@@ -3,249 +3,935 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Factory Mission Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: status bar, vitals strip with sparklines, then a two-column board (work on the left, machine on the right). */
+/* Cinematic mission control. A night-time floating factory island (three.js) with glass HUD panels.
+   One committed dark look, matching Shift & Sip and CrisisCraft: deep navy, glass, cyan light. */
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --sunk:#eef0f4; --fg:#1b1f2a; --muted:#5b6475; --line:#dde1e8;
-  --accent:#2f4bb3; --accent-soft:#e6eafb; --good:#1d7a4f; --good-bg:#e3f3ea; --bad:#b4372f; --bad-bg:#fbe7e5;
-  --warn:#8a5a00; --warn-bg:#fbf0d9; --run:#2f4bb3; --run-bg:#e6eafb;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --night:#061127; --glass:rgba(8,20,42,.62); --glass-strong:rgba(8,20,42,.82); --line:rgba(110,220,255,.26);
+  --ink:#e9f4ff; --muted:#8eabd0; --dim:#5f7ba3; --cyan:#62e3ff; --blue:#4d8dff;
+  --good:#3ef0a0; --warn:#ffb648; --bad:#ff6b7a;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12151c; --surface:#1a1e27; --sunk:#151921; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
-  --accent:#8ea2ff; --accent-soft:#232b4a; --good:#5fd39a; --good-bg:#173528; --bad:#ff8a80; --bad-bg:#3d1f1d;
-  --warn:#f0c060; --warn-bg:#3a2e14; --run:#8ea2ff; --run-bg:#232b4a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12151c; --surface:#1a1e27; --sunk:#151921; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2c3240;
-  --accent:#8ea2ff; --accent-soft:#232b4a; --good:#5fd39a; --good-bg:#173528; --bad:#ff8a80; --bad-bg:#3d1f1d;
-  --warn:#f0c060; --warn-bg:#3a2e14; --run:#8ea2ff; --run-bg:#232b4a; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
-.wrap{max-width:1360px;margin:0 auto;padding-block:20px 48px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  display:grid;gap:18px}
-.wrap>*{min-width:0}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-header h1{font-size:1.25rem;font-weight:600;margin:0;flex:1 1 auto}
-.eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.live{display:inline-flex;align-items:center;gap:8px;font:500 .8rem var(--mono);color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pulse 2s infinite}
-.dot.stale{background:var(--bad);animation:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion: reduce){.dot{animation:none}}
-button{font:500 .8rem var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
-button:hover{border-color:var(--accent)} button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.vital{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px;min-width:0}
-.vital b{font:600 1.35rem/1.15 var(--sans);font-variant-numeric:tabular-nums}
-.vital span{color:var(--muted);font-size:.8rem}
-.vital svg{width:100%;height:34px;margin-top:6px;display:block}
-.board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
-@media (max-width:980px){.board{grid-template-columns:minmax(0,1fr)}}
-.col{display:grid;gap:18px;min-width:0}
-section.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
-.panel>h2{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.95rem;font-weight:600;display:flex;gap:8px;align-items:baseline}
-.panel>h2 small{font:400 .78rem var(--mono);color:var(--muted);margin-left:auto}
-.pad{padding:14px 16px;display:grid;gap:12px}
-.empty{color:var(--muted);padding:14px 16px}
-.campaign{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:10px;background:var(--sunk)}
-.campaign.active{border-color:var(--run)}
-.crow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
-.crow h3{margin:0;font-size:.95rem;font-weight:600;flex:1 1 220px;overflow-wrap:anywhere}
-.meter{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--accent)}
-.tasks{display:grid;gap:6px}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
-.task code{overflow-wrap:anywhere}
-.reason{grid-column:1/-1;color:var(--muted);font-size:.8rem;border-left:2px solid var(--line);padding-left:8px}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font:500 .74rem/1.65 var(--mono);white-space:nowrap}
-.good{background:var(--good-bg);color:var(--good)} .bad{background:var(--bad-bg);color:var(--bad)}
-.warn{background:var(--warn-bg);color:var(--warn)} .run{background:var(--run-bg);color:var(--run)}
-.neutral{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:500 .7rem/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td.num{text-align:right}
-code,.mono{font-family:var(--mono);font-size:.84em}
-.cmd{color:var(--muted);overflow-wrap:anywhere}
-.logbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line)}
-.logbar button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-pre.log{margin:0;padding:12px 16px;max-height:340px;overflow:auto;font:12px/1.55 var(--mono);color:var(--fg);background:var(--sunk);border-radius:0 0 8px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-.kv dt{color:var(--muted)} .kv dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-</style></head>
-<body><div class="wrap">
-<header>
-  <div style="display:grid;gap:6px;flex:1 1 auto">
-    <span class="eyebrow">Coding Task Factory · cloud runner</span>
-    <h1 id="title">Mission control</h1>
-  </div>
-  <span class="live"><span class="dot" id="dot"></span><span id="updated">connecting…</span></span>
-  <button id="pause" type="button" aria-pressed="false">Pause</button>
-  <button id="theme" type="button">Theme</button>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:13px/1.45 var(--display)}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+.labels{position:fixed;inset:0;pointer-events:none}
+.vignette{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(2,8,20,.75) 100%),
+  linear-gradient(to bottom,rgba(2,8,20,.55),transparent 18%,transparent 70%,rgba(2,8,20,.7))}
+
+.hud{position:fixed;z-index:5;transition:opacity .5s,transform .5s}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:14px;
+  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+body.cinema .hud:not(#deck){opacity:0;pointer-events:none;transform:translateY(-6px)}
+body.cinema #deck .controls,body.cinema #deck .track{opacity:0;pointer-events:none}
+body.cinema #deck{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+.eyebrow{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+#brand{top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));padding:14px 18px;max-width:min(460px,calc(100vw - 32px))}
+#brand h1{margin:8px 0 4px;font-weight:600;font-size:clamp(1.15rem,2.2vw,1.55rem);letter-spacing:-.01em;line-height:1.15}
+#brand h1 em{font-style:normal;color:var(--cyan)}
+#brand p{margin:0;color:var(--muted);font-size:.85rem}
+.live{display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);animation:pulse 2s infinite}
+.dot.replay{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.dot.stale{background:var(--bad);box-shadow:0 0 10px var(--bad);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+
+#vitals{top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));padding:10px;display:grid;grid-template-columns:repeat(3,minmax(92px,1fr));gap:6px}
+.v{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);min-width:0}
+.v b{display:block;font:600 1.15rem/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v span{display:block;font:500 .64rem/1.3 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v canvas{display:block;width:100%;height:20px;margin-top:4px}
+
+#side{right:max(16px,env(safe-area-inset-right,0px));top:calc(150px + env(safe-area-inset-top,0px));bottom:178px;width:300px;padding:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+#side h2{margin:0;font:600 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stat{padding:8px 10px;border-radius:9px;background:rgba(98,227,255,.06);border:1px solid rgba(98,227,255,.12)}
+.stat b{display:block;font:600 1.1rem/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:.72rem;color:var(--muted)}
+.camps{overflow:auto;display:grid;gap:6px;padding-right:2px;min-height:0;flex:1;align-content:start}
+.camp{all:unset;cursor:pointer;display:grid;gap:5px;padding:9px 10px;border-radius:9px;border:1px solid transparent;background:rgba(255,255,255,.025)}
+.camp:hover,.camp:focus-visible{border-color:var(--line)}
+.camp[aria-current="true"]{border-color:var(--cyan);background:rgba(98,227,255,.09);box-shadow:0 0 18px rgba(98,227,255,.12)}
+.camp .n{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:.84rem}
+.camp .n span{font:500 .68rem var(--mono);color:var(--dim);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:500 .64rem/1.6 var(--mono);padding:0 7px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
+.chip.good{background:rgba(62,240,160,.12);color:var(--good)} .chip.warn{background:rgba(255,182,72,.13);color:var(--warn)}
+.chip.bad{background:rgba(255,107,122,.13);color:var(--bad)} .chip.cyan{background:rgba(98,227,255,.12);color:var(--cyan)}
+
+#logs{left:max(16px,env(safe-area-inset-left,0px));bottom:178px;width:min(420px,calc(100vw - 32px));padding:10px 12px;display:grid;gap:8px}
+#logs header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#logs select{font:500 .72rem var(--mono);background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:250px}
+#logs pre{margin:0;height:150px;overflow:auto;font:400 .7rem/1.5 var(--mono);color:#a9c6ea;white-space:pre-wrap;overflow-wrap:anywhere;
+  mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+
+#deck{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:12px 16px;display:grid;gap:10px}
+.caption{text-align:center;min-height:52px;display:grid;gap:4px;align-content:center}
+.caption .k{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.caption .t{font:500 clamp(1rem,1.9vw,1.35rem)/1.25 var(--display);text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.caption .t b{color:var(--cyan);font-weight:600}
+.caption.fade{animation:cap .6s ease}
+@keyframes cap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;transition:opacity .4s}
+button,.btn{font:500 .74rem/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:99px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+button:focus-visible,.btn:focus-visible,.camp:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.primary{background:rgba(98,227,255,.16);border-color:rgba(98,227,255,.55);color:var(--cyan)}
+.spacer{flex:1}
+.track{position:relative;height:16px;display:flex;gap:2px;cursor:pointer;transition:opacity .4s}
+.seg{height:6px;margin-top:5px;border-radius:3px;background:rgba(142,171,208,.22);min-width:3px;position:relative}
+.seg.good{background:rgba(62,240,160,.35)} .seg.warn{background:rgba(255,182,72,.3)} .seg.release{background:rgba(98,227,255,.5)}
+.seg.on{outline:1px solid var(--cyan)}
+.head{position:absolute;top:0;width:2px;height:16px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);border-radius:2px;pointer-events:none}
+
+.tag{font:500 11px/1.2 var(--mono);color:var(--ink);text-align:center;padding:4px 8px;border-radius:7px;background:rgba(6,17,39,.72);border:1px solid rgba(98,227,255,.3);white-space:nowrap;transform:translateY(-6px)}
+.tag small{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.04em}
+.tag.hot{border-color:var(--cyan);box-shadow:0 0 16px rgba(98,227,255,.45)}
+body.cinema .tag{opacity:.75}
+.holo{font:500 11px/1.5 var(--mono);color:var(--ink);padding:10px 12px;border-radius:10px;background:rgba(10,40,70,.55);border:1px solid rgba(98,227,255,.55);box-shadow:0 0 24px rgba(98,227,255,.3);min-width:220px}
+.holo b{display:block;color:var(--cyan);letter-spacing:.12em;font-size:10px;margin-bottom:4px}
+.holo div{display:flex;justify-content:space-between;gap:10px}
+.holo div span:last-child{color:var(--good)}
+
+#tip{position:fixed;z-index:8;pointer-events:none;padding:8px 10px;max-width:300px;font-size:.78rem}
+#tip b{display:block;font-size:.85rem;margin-bottom:2px}
+#tip span{color:var(--muted)}
+#fallback{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+
+@media (max-width:1100px){#logs{display:none}#logs.open{display:grid}}
+@media (max-width:860px){
+  #side{display:none;top:auto;bottom:178px;left:16px;right:16px;width:auto;max-height:50vh}
+  #side.open{display:flex}
+  #vitals{top:auto;bottom:calc(178px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vitals .v:nth-child(n+4){display:none}
+  body.panels #vitals{display:none}
+}
+@media (min-width:861px){#panelsBtn{display:none}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.caption.fade{animation:none}}
+</style>
+</head><body>
+<div id="stage" aria-hidden="true"></div>
+<div class="vignette"></div>
+
+<header id="brand" class="hud glass">
+  <div class="eyebrow live"><span class="dot" id="dot"></span><span id="mode">connecting</span><span>·</span><span id="host">factory</span><span>·</span><span id="clock"></span></div>
+  <h1>Task Factory <em>Mission Control</em></h1>
+  <p>pallets/click 8.5.1 → verified Harbor 0.25 tasks</p>
 </header>
 
-<section id="errors" class="panel pad" hidden role="status"></section>
-<section class="vitals" id="vitals" aria-label="Machine vitals"></section>
+<section id="vitals" class="hud glass" aria-label="Machine vitals">
+  <div class="v"><span>CPU</span><b id="vCpu">–</b><canvas id="sCpu" width="120" height="20"></canvas></div>
+  <div class="v"><span>Memory</span><b id="vMem">–</b><canvas id="sMem" width="120" height="20"></canvas></div>
+  <div class="v"><span>Load 1m</span><b id="vLoad">–</b><canvas id="sLoad" width="120" height="20"></canvas></div>
+  <div class="v"><span>Disk</span><b id="vDisk">–</b></div>
+  <div class="v"><span>This boot</span><b id="vCost">–</b></div>
+  <div class="v"><span>Codex</span><b id="vCodex">–</b></div>
+</section>
 
-<div class="board">
-  <div class="col">
-    <section class="panel"><h2>Campaigns <small id="campaign-count"></small></h2><div class="pad" id="campaigns"></div></section>
-    <section class="panel"><h2>Agent studies <small>Harbor · real coding agents</small></h2><div id="studies"></div></section>
-    <section class="panel"><h2>Logs <small>latest artifacts/*.log</small></h2><div class="logbar" id="logbar"></div><pre class="log" id="log">No logs yet.</pre></section>
+<aside id="side" class="hud glass" aria-label="Release and campaigns">
+  <h2><span>Release</span><span id="relTag" class="mono"></span></h2>
+  <div class="stats" id="stats"></div>
+  <h2><span>Campaigns</span><span id="campCount"></span></h2>
+  <div class="camps" id="camps"></div>
+</aside>
+
+<section id="logs" class="hud glass" aria-label="Job logs">
+  <header><span class="eyebrow">Job logs</span><select id="logSel" aria-label="Log file"></select></header>
+  <pre id="logText">waiting for logs…</pre>
+</section>
+
+<section id="deck" class="hud glass" aria-label="Replay">
+  <div class="caption" id="caption" aria-live="polite"><div class="k" id="capK">Mission control</div><div class="t" id="capT">Warming up the factory floor…</div></div>
+  <div class="controls">
+    <button type="button" id="prevBtn" aria-label="Previous step">⟨</button>
+    <button type="button" id="playBtn" class="primary">Pause</button>
+    <button type="button" id="nextBtn" aria-label="Next step">⟩</button>
+    <button type="button" id="speedBtn" aria-label="Playback speed">2×</button>
+    <button type="button" id="replayBtn">Replay all</button>
+    <button type="button" id="liveBtn" hidden>Follow live</button>
+    <span class="spacer"></span>
+    <button type="button" id="panelsBtn">Panels</button>
+    <button type="button" id="logsBtn">Logs</button>
+    <button type="button" id="cinemaBtn" title="Hide panels, slow camera orbit (C)">Cinema</button>
+    <a class="btn" id="classicLink" href="classic">Classic view</a>
   </div>
-  <div class="col">
-    <section class="panel"><h2>Release <small>submission/release</small></h2><div id="release"></div></section>
-    <section class="panel"><h2>Harbor checks <small>nop 0 · oracle 1</small></h2><div id="harbor"></div></section>
-    <section class="panel"><h2>Processes <small>factory, Harbor, agents</small></h2><div id="procs"></div></section>
-    <section class="panel"><h2>Containers <small id="images"></small></h2><div id="containers"></div></section>
-  </div>
-</div>
-</div>
-<script>window.MC_SNAPSHOT = {"time": 1795964733.012602, "root": "~/innodata", "public": true, "host": {"hostname": "ctf-runner", "cpus": 4, "cpu_percent": 0.0, "load": [0.1, 0.03, 0.01], "memory": {"total": 16762089472, "used": 898105344}, "uptime_hours": 1.49, "disk": {"total": 102888095744, "used": 7149957120}, "boot_cost_usd": 0.22, "hourly_usd": 0.15}, "containers": {"running": [], "images": 5}, "processes": [], "campaigns": [{"directory": "click-extension-hints-revised", "name": "click-extension-hints-revised", "status": "incomplete", "model_calls": 5, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T16:09:25.306823+00:00", "harbor": null, "tasks": [{"name": "chainable-exception-hints", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The contract is internally inconsistent with preserved Click semantics. R6's test asserts `handled.exception is exc` in default standalone mode, but pristine Command.main catches ClickException, renders it, and calls `sys.exit`, so CliRunner records SystemExit as `Result.exception`. Both the reference and independent alternative correctly preserve that behavior and fail"}], "updated": 1795957981.0}, {"directory": "click-extension-hints", "name": "click-extension-hints", "status": "incomplete", "model_calls": 5, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T16:05:33.147728+00:00", "harbor": null, "tasks": [{"name": "chainable-exception-hints", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The fixed contract is internally inconsistent with pristine Click semantics. C1 and C4 require existing propagation behavior to remain unchanged, but test_no_hints_preserve_existing_output, test_existing_errors_do_not_gain_hints, and test_hints_survive_nested_dispatch require CliRunner().invoke in default standalone mode to expose the handled ClickException/UsageError a"}], "updated": 1795957749.0}, {"directory": "click-extension-verbosity", "name": "click-extension-verbosity-retry", "status": "incomplete", "model_calls": 9, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:53:52.916788+00:00", "harbor": null, "tasks": [{"name": "bounded-verbosity-option", "status": "rejected", "attempts": 3, "reason": "repair cycle limit reached"}], "updated": 1795957514.0}, {"directory": "click-extension-revised", "name": "click-extension-revised", "status": "incomplete", "model_calls": 10, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:39:52.231959+00:00", "harbor": "passed", "tasks": [{"name": "bounded-verbosity-option", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "help-formatter-tables", "status": "accepted", "attempts": 2, "reason": ""}], "updated": 1795956801.0}, {"directory": "click-extension", "name": "click-extension", "status": "incomplete", "model_calls": 13, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:26:10.054654+00:00", "harbor": null, "tasks": [{"name": "bounded-verbosity-option", "status": "needs_review", "attempts": 2, "reason": "Contract revision required: This is a contract conflict, not merely a broken reference or weak test. Both independent implementations fail the same post-consumption completion assertion, and pristine Click completion suppresses options by parameter name rather than by individual spelling. Meeting the assertion while retaining one `verbosity` parameter would require changing core completion semanti"}, {"name": "help-formatter-tables", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The reference and alternative fail the same two checks. The usage-output failure is a test expectation contradicted by unchanged source behavior, but the whitespace failure exposes a contract conflict rather than merely a broken test or reference: exact preservation of a final cell such as \"T \" cannot coexist unambiguously with mandatory wrap_text behavior, which remove"}], "updated": 1795955891.0}, {"directory": "click-ready", "name": "click-submission-ready", "status": "complete", "model_calls": 2, "max_calls": 15, "active_task": null, "deadline_at": "2026-11-29T13:36:26.385717+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 2, "reason": ""}], "updated": 1795952704.0}, {"directory": "click-verified", "name": "click-submission-verified", "status": "complete", "model_calls": 5, "max_calls": 20, "active_task": null, "deadline_at": "2026-11-29T13:35:50.594998+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "accepted", "attempts": 3, "reason": ""}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}], "updated": 1795952107.0}, {"directory": "click-release", "name": "click-submission-recovery", "status": "incomplete", "model_calls": 1, "max_calls": 21, "active_task": null, "deadline_at": "2026-11-29T13:35:50.133849+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "The reference is broken because it rejects valid uppercase units required by R2, and the tests are also incorrect because they expect changed `convert_type` semantics forbidden by C2. The alternative demonstrates the parsing issue can be fixed independently but still fails the invalid constructor-identity/explicit-type check. Since both reference and tests require repair, selecting either single s"}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}], "updated": 1795950795.0}, {"directory": "click-final", "name": "click-submission", "status": "incomplete", "model_calls": 17, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T13:35:50.447254+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "1 validation error for TaskContract\n  Value error, requirement identifiers must be unique [type=value_error, input_value={'allowed_change_scope': ... useful introspection.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}], "updated": 1795949491.0}, {"directory": "click-submission", "name": "click-submission", "status": "incomplete", "model_calls": 0, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T13:31:52.466371+00:00", "harbor": null, "tasks": [{"name": "context-ancestry-iterator", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "delimited-list-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "result-structured-dictionary", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "typed-key-value-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}], "updated": 1795948313.0}, {"directory": "fresh-campaign-final", "name": "fresh-campaign-final", "status": "complete", "model_calls": 0, "max_calls": 4, "active_task": null, "deadline_at": "2026-11-29T08:18:25.652261+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "updated": 1795936933.0}, {"directory": "fresh-campaign-followup", "name": "fresh-campaign-followup", "status": "incomplete", "model_calls": 10, "max_calls": 16, "active_task": null, "deadline_at": "2026-11-29T08:39:36.534054+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "pending", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "updated": 1795936651.0}, {"directory": "fresh-campaign", "name": "both-repositories", "status": "incomplete", "model_calls": 19, "max_calls": 30, "active_task": null, "deadline_at": "2026-11-29T08:50:38.988063+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "needs_review", "attempts": 1, "reason": "Codex construction failed; see provider diagnostic artifacts"}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 2, "reason": ""}], "updated": 1795935832.0}, {"directory": "automated-recovery", "name": "automation-recovery", "status": "complete", "model_calls": 2, "max_calls": 6, "active_task": null, "deadline_at": "2026-11-29T07:43:39.302718+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-repair-probe", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "updated": 1795933019.0}, {"directory": "automated-campaign", "name": "automation-live-smoke", "status": "incomplete", "model_calls": 10, "max_calls": 18, "active_task": null, "deadline_at": "2026-11-29T07:36:07.655907+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-repair-probe", "status": "rejected", "attempts": 2, "reason": "repair ineligible or cycle limit reached"}, {"name": "appdirs-xdg", "status": "rejected", "attempts": 1, "reason": "repair ineligible or cycle limit reached"}], "updated": 1795932761.0}], "harbor": [{"directory": "vm-harbor-check", "status": "passed", "version": "0.25.0", "tasks": 6, "nop_ok": 6, "oracle_ok": 6, "updated": 1795960234.5567183}, {"directory": "combined-harbor", "status": "passed", "version": "0.25.0", "tasks": 6, "nop_ok": 6, "oracle_ok": 6, "updated": 1795958272.0}, {"directory": "ci-linux-submission", "status": "passed", "version": "0.25.0", "tasks": 5, "nop_ok": 5, "oracle_ok": 5, "updated": 1795953460.0}, {"directory": "harbor025-fixture", "status": "failed", "version": "0.25.0", "tasks": 1, "nop_ok": 1, "oracle_ok": 1, "updated": 1795947486.0}, {"directory": "final-harbor", "status": "passed", "version": "0.27.0", "tasks": 2, "nop_ok": 2, "oracle_ok": 2, "updated": 1795928977.0}], "studies": {"rows": [{"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-context-iter-contexts", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-duration-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-helpformatter-write-table", "exceptions": 0, "mean_reward": 0.967, "regression_vetoes": 0, "scored": 3, "solved": 2, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-key-value-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-result-to-dict", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex-followup", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-delimited-list-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex-followup", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-helpformatter-write-table", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}], "running": []}, "release": {"final_observations": 114, "fault_variants": 21, "harbor_trials": 12, "harbor_version": "0.25.0", "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1", "extension_model_calls": 44, "agent_study": {"agent": "codex", "model": "gpt-5.6-sol", "note": "cleaned instructions; same model family generated the tasks", "solved": 18, "tasks": 6, "trials": 18}, "tasks": [{"fail_to_pass": 9, "pass_to_pass": 2434, "task_id": "click-context-iter-contexts"}, {"fail_to_pass": 17, "pass_to_pass": 2434, "task_id": "click-delimited-list-param-type"}, {"fail_to_pass": 17, "pass_to_pass": 2434, "task_id": "click-duration-param-type"}, {"fail_to_pass": 10, "pass_to_pass": 2437, "task_id": "click-helpformatter-write-table"}, {"fail_to_pass": 14, "pass_to_pass": 2435, "task_id": "click-key-value-param-type"}, {"fail_to_pass": 9, "pass_to_pass": 2434, "task_id": "click-result-to-dict"}]}, "logs": [{"name": "vm-docker-tests-2.log", "updated": 1795960719.4372046, "lines": ["{", "  \"image\": \"python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\",", "  \"image_id\": \"sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\"", "}", ".............                                                            [100%]", "13 passed in 472.82s (0:07:52)", "EXIT=0"]}, {"name": "vm-harbor-check.log", "updated": 1795960234.5648987, "lines": ["      \"sha256\": \"7b81cd8b84a2df2dcb47be3a7dc622cc5a1e32d5dcbe64350518a469d143a05d\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"jobs/oracle/result.json\",", "      \"sha256\": \"e6e5a56607f8390fb308e26157feea5ade527d218c7b94e1db4bac9f3fbdc5c2\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"lint.json\",", "      \"sha256\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"lint.stderr.log\",", "      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"nop.stderr.log\",", "      \"sha256\": \"a05d13afee6cbcbf61a979d192ebebe88a7eab05398d2ce415b9cfdd213ad2ea\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"nop.stdout.log\",", "      \"sha256\": \"572ea6834dcc348df7638faedb81f98761ae8ec597560209d6db8f6e29314a32\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"oracle.stderr.log\",", "      \"sha256\": \"c0c8aecadfab4c553ea5f3aed66dc99e9d161f3c4d89a37898c0d31118a53104\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"oracle.stdout.log\",", "      \"sha256\": \"1af397dc0b747e0dbf64ce3509979780cfe03d46a9213f81031f51dabe521cae\",", "      \"executable\": false", "    }", "  ]", "}"]}, {"name": "vm-docker-tests.log", "updated": 1795959724.5305507, "lines": ["        if image.startswith(\"-\"):", "            raise SandboxUnavailable(\"invalid image reference\")", "        if pull:", "            result = capture([self.docker, \"pull\", image], 300)", "            if result.exit_code != 0 or result.timed_out or result.output_limited:", "                raise SandboxUnavailable(\"image pull failed: \" + result.stderr.decode(errors=\"replace\")[-1000:])", "        try:", "            result = capture([self.docker, \"image\", \"inspect\", \"--format\", \"{{.Id}}\", image], 10)", "        except OSError as exc:", "            raise SandboxUnavailable(\"Docker executable is unavailable\") from exc", "        image_id = result.stdout.decode(errors=\"replace\").strip()", "        if result.exit_code != 0 or not re.fullmatch(r\"sha256:[0-9a-f]{64}\", image_id):", ">           raise SandboxUnavailable(\"Docker/image unavailable; start Docker and run task-factory sandbox prepare\")", "E           task_factory.sandbox.SandboxUnavailable: Docker/image unavailable; start Docker and run task-factory sandbox prepare", "src/task_factory/sandbox.py:128: SandboxUnavailable", "During handling of the above exception, another exception occurred:", "    @pytest.fixture", "    def docker_runner():", "        runner = DockerRunner()", "        try:", "            runner.prepare()", "        except SandboxUnavailable as exc:", ">           pytest.fail(f\"Docker tests were explicitly requested but Docker is unavailable: {exc}\")", "E           Failed: Docker tests were explicitly requested but Docker is unavailable: Docker/image unavailable; start Docker and run task-factory sandbox prepare", "tests/test_sandbox_integration.py:34: Failed", "=========================== short test summary info ============================", "ERROR tests/test_sandbox_integration.py::test_actual_container_boundary_and_clean_workspace", "ERROR tests/test_sandbox_integration.py::test_timeout_kills_the_container_and_its_descendants", "ERROR tests/test_sandbox_integration.py::test_log_limit_is_bounded_and_cleans_up", "ERROR tests/test_sandbox_integration.py::test_root_level_unittest_discovery", "ERROR tests/test_sandbox_integration.py::test_missing_or_symlinked_report_cannot_pass[print('Ran 100 tests\\\\nOK')]", "ERROR tests/test_sandbox_integration.py::test_missing_or_symlinked_report_cannot_pass[import os; os.symlink('/etc/passwd','/work/results/report.json')]", "ERROR tests/test_sandbox_integration.py::test_complete_cli_acceptance_and_persisted_evidence[records-cli]", "ERROR tests/test_sandbox_integration.py::test_complete_cli_acceptance_and_persisted_evidence[row-codec]", "ERROR tests/test_sandbox_integration.py::test_cli_rejects_a_surviving_variant_and_keeps_its_evidence", "ERROR tests/test_sandbox_integration.py::test_ingested_repository_construction_acceptance_export_and_stale_refusal", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[True]", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[False]", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[contract-conflict]", "183 passed, 13 errors in 175.51s (0:02:55)"]}, {"name": "click-extension-hints-revised.log", "updated": 1795957981.0, "lines": ["PixelTrendAnalytics | Coding Task Factory", "Actual live generation and validation. Player idle waits may be shortened.", "$ ~/workspace/hackathon/innodata/.venv/bin/python3 -m task_factory campaign run configs/campaign-click-extension-hints-revised.json --destination artifacts/click-extension-hints-revised --harbor .harbor025-venv/bin/harbor", "[1.0s] running | calls=0 | active=chainable-exception-hints", "  chainable-exception-hints: running | attempts=1 | generation", "[7.0s] running | calls=1 | active=chainable-exception-hints", "Latest provider stage: ('contract', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[44.1s] running | calls=2 | active=chainable-exception-hints", "Latest provider stage: ('reference', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[63.1s] running | calls=3 | active=chainable-exception-hints", "Latest provider stage: ('tests', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[118.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[146.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | validation", "[206.3s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "[207.3s] running | calls=5 | active=chainable-exception-hints", "Latest provider stage: ('diagnose', 'reserved')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension-hints-revised\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 5,", "  \"tasks\": {", "    \"chainable-exception-hints\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-hints-revised/report.md\"", "}", "[216.5s] incomplete | calls=5 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  chainable-exception-hints: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-hints.log", "updated": 1795957749.0, "lines": ["PixelTrendAnalytics | Coding Task Factory", "Actual live generation and validation. Player idle waits may be shortened.", "$ ~/workspace/hackathon/innodata/.venv/bin/python3 -m task_factory campaign run configs/campaign-click-extension-hints.json --destination artifacts/click-extension-hints --harbor .harbor025-venv/bin/harbor", "[1.0s] running | calls=0 | active=chainable-exception-hints", "  chainable-exception-hints: running | attempts=1 | generation", "[7.0s] running | calls=1 | active=chainable-exception-hints", "Latest provider stage: ('contract', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[39.1s] running | calls=2 | active=chainable-exception-hints", "Latest provider stage: ('reference', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[59.1s] running | calls=3 | active=chainable-exception-hints", "Latest provider stage: ('tests', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[108.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[137.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | validation", "[204.3s] running | calls=5 | active=chainable-exception-hints", "Latest provider stage: ('diagnose', 'reserved')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension-hints\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 5,", "  \"tasks\": {", "    \"chainable-exception-hints\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-hints/report.md\"", "}", "[216.1s] incomplete | calls=5 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  chainable-exception-hints: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-verbosity.log", "updated": 1795957514.0, "lines": ["[351.5s] running | calls=5 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: running | attempts=2 | generation", "[356.5s] running | calls=6 | active=bounded-verbosity-option", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: running | attempts=2 | generation", "[440.6s] running | calls=6 | active=bounded-verbosity-option", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: running | attempts=2 | validation", "[509.7s] running | calls=7 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'reserved')", "  bounded-verbosity-option: running | attempts=2 | diagnosis", "[524.8s] running | calls=7 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: running | attempts=3 | generation", "[529.8s] running | calls=8 | active=bounded-verbosity-option", "Latest provider stage: ('reference', 'reserved')", "  bounded-verbosity-option: running | attempts=3 | generation", "[563.8s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'reserved')", "  bounded-verbosity-option: running | attempts=3 | generation", "[614.9s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: running | attempts=3 | generation", "[615.9s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: running | attempts=3 | validation", "{", "  \"name\": \"click-extension-verbosity-retry\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 9,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"rejected\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-verbosity/report.md\"", "}", "[681.3s] incomplete | calls=9 | active=None", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: rejected | attempts=3 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-revised.log", "updated": 1795956801.0, "lines": ["  help-formatter-tables: running | attempts=1 | diagnosis", "[617.3s] running | calls=9 | active=help-formatter-tables", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[632.4s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[682.6s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[683.6s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | validation", "[763.8s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | export", "[764.8s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: accepted | attempts=2 | done", "{", "  \"name\": \"click-extension-revised\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 10,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"rejected\",", "    \"help-formatter-tables\": \"accepted\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-revised/report.md\"", "}", "[809.2s] incomplete | calls=10 | active=None", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: accepted | attempts=2 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension.log", "updated": 1795955891.0, "lines": ["  help-formatter-tables: running | attempts=1 | generation", "[545.0s] running | calls=9 | active=help-formatter-tables", "Latest provider stage: ('contract', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[546.0s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('reference', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[564.1s] running | calls=11 | active=help-formatter-tables", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[623.2s] running | calls=12 | active=help-formatter-tables", "Latest provider stage: ('controls', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[653.3s] running | calls=12 | active=help-formatter-tables", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | validation", "[709.5s] running | calls=13 | active=help-formatter-tables", "Latest provider stage: ('diagnose', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 13,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"needs_review\",", "    \"help-formatter-tables\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension/report.md\"", "}", "[721.6s] incomplete | calls=13 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}], "codex": {"installed": true, "logged_in": false}, "errors": {}};</script>
-<script>
+  <div class="track" id="track" role="slider" aria-label="Replay position" tabindex="0"><div class="head" id="head"></div></div>
+</section>
+
+<div id="tip" class="glass" hidden></div>
+<div id="fallback" hidden><div><h2>3D view unavailable</h2><p>This browser could not start WebGL. <a id="fallbackLink" href="classic" style="color:#62e3ff">Open the classic view</a>.</p></div></div>
+
+<script>window.MC_SNAPSHOT = {"time": 1796052090.752533, "root": "~/innodata", "public": true, "host": {"hostname": "ctf-runner", "cpus": 4, "cpu_percent": 1.0, "load": [0.13, 0.03, 0.01], "memory": {"total": 16762093568, "used": 718962688}, "uptime_hours": 0.17, "disk": {"total": 102888095744, "used": 7121862656}, "boot_cost_usd": 0.03, "hourly_usd": 0.15}, "containers": {"running": [], "images": 5}, "processes": [], "campaigns": [{"directory": "click-extension-hints-revised", "name": "click-extension-hints-revised", "status": "incomplete", "model_calls": 5, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T16:09:25.306823+00:00", "harbor": null, "tasks": [{"name": "chainable-exception-hints", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The contract is internally inconsistent with preserved Click semantics. R6's test asserts `handled.exception is exc` in default standalone mode, but pristine Command.main catches ClickException, renders it, and calls `sys.exit`, so CliRunner records SystemExit as `Result.exception`. Both the reference and independent alternative correctly preserve that behavior and fail"}], "started_at": "2026-11-29T13:09:25.306701+00:00", "updated_at": "2026-11-29T13:13:01.700845+00:00", "calls_seq": [["chainable-exception-hints", "contract", "validated"], ["chainable-exception-hints", "reference", "validated"], ["chainable-exception-hints", "tests", "validated"], ["chainable-exception-hints", "controls", "validated"], ["chainable-exception-hints", "diagnose", "validated"]], "updated": 1795957981.0}, {"directory": "click-extension-hints", "name": "click-extension-hints", "status": "incomplete", "model_calls": 5, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T16:05:33.147728+00:00", "harbor": null, "tasks": [{"name": "chainable-exception-hints", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The fixed contract is internally inconsistent with pristine Click semantics. C1 and C4 require existing propagation behavior to remain unchanged, but test_no_hints_preserve_existing_output, test_existing_errors_do_not_gain_hints, and test_hints_survive_nested_dispatch require CliRunner().invoke in default standalone mode to expose the handled ClickException/UsageError a"}], "started_at": "2026-11-29T13:05:33.147572+00:00", "updated_at": "2026-11-29T13:09:09.018527+00:00", "calls_seq": [["chainable-exception-hints", "contract", "validated"], ["chainable-exception-hints", "reference", "validated"], ["chainable-exception-hints", "tests", "validated"], ["chainable-exception-hints", "controls", "validated"], ["chainable-exception-hints", "diagnose", "validated"]], "updated": 1795957749.0}, {"directory": "click-extension-verbosity", "name": "click-extension-verbosity-retry", "status": "incomplete", "model_calls": 9, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:53:52.916788+00:00", "harbor": null, "tasks": [{"name": "bounded-verbosity-option", "status": "rejected", "attempts": 3, "reason": "repair cycle limit reached"}], "started_at": "2026-11-29T12:53:52.916461+00:00", "updated_at": "2026-11-29T13:05:14.027406+00:00", "calls_seq": [["bounded-verbosity-option", "contract", "validated"], ["bounded-verbosity-option", "reference", "validated"], ["bounded-verbosity-option", "tests", "validated"], ["bounded-verbosity-option", "controls", "validated"], ["bounded-verbosity-option", "diagnose", "validated"], ["bounded-verbosity-option", "tests", "validated"], ["bounded-verbosity-option", "diagnose", "validated"], ["bounded-verbosity-option", "reference", "validated"], ["bounded-verbosity-option", "controls", "validated"]], "updated": 1795957514.0}, {"directory": "click-extension-revised", "name": "click-extension-revised", "status": "incomplete", "model_calls": 10, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:39:52.231959+00:00", "harbor": "passed", "tasks": [{"name": "bounded-verbosity-option", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "help-formatter-tables", "status": "accepted", "attempts": 2, "reason": ""}], "started_at": "2026-11-29T12:39:52.231858+00:00", "updated_at": "2026-11-29T12:53:21.271338+00:00", "calls_seq": [["bounded-verbosity-option", "contract", "validated"], ["bounded-verbosity-option", "reference", "validated"], ["bounded-verbosity-option", "tests", "validated"], ["bounded-verbosity-option", "controls", "validated"], ["help-formatter-tables", "contract", "validated"], ["help-formatter-tables", "reference", "validated"], ["help-formatter-tables", "tests", "validated"], ["help-formatter-tables", "controls", "validated"], ["help-formatter-tables", "diagnose", "validated"], ["help-formatter-tables", "tests", "validated"]], "updated": 1795956801.0}, {"directory": "click-extension", "name": "click-extension", "status": "incomplete", "model_calls": 13, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T15:26:10.054654+00:00", "harbor": null, "tasks": [{"name": "bounded-verbosity-option", "status": "needs_review", "attempts": 2, "reason": "Contract revision required: This is a contract conflict, not merely a broken reference or weak test. Both independent implementations fail the same post-consumption completion assertion, and pristine Click completion suppresses options by parameter name rather than by individual spelling. Meeting the assertion while retaining one `verbosity` parameter would require changing core completion semanti"}, {"name": "help-formatter-tables", "status": "needs_review", "attempts": 1, "reason": "Contract revision required: The reference and alternative fail the same two checks. The usage-output failure is a test expectation contradicted by unchanged source behavior, but the whitespace failure exposes a contract conflict rather than merely a broken test or reference: exact preservation of a final cell such as \"T \" cannot coexist unambiguously with mandatory wrap_text behavior, which remove"}], "started_at": "2026-11-29T12:26:10.054201+00:00", "updated_at": "2026-11-29T12:38:11.043515+00:00", "calls_seq": [["bounded-verbosity-option", "contract", "validated"], ["bounded-verbosity-option", "reference", "validated"], ["bounded-verbosity-option", "tests", "validated"], ["bounded-verbosity-option", "controls", "validated"], ["bounded-verbosity-option", "diagnose", "validated"], ["bounded-verbosity-option", "reference", "validated"], ["bounded-verbosity-option", "controls", "validated"], ["bounded-verbosity-option", "diagnose", "validated"], ["help-formatter-tables", "contract", "validated"], ["help-formatter-tables", "reference", "validated"], ["help-formatter-tables", "tests", "validated"], ["help-formatter-tables", "controls", "validated"], ["help-formatter-tables", "diagnose", "validated"]], "updated": 1795955891.0}, {"directory": "click-ready", "name": "click-submission-ready", "status": "complete", "model_calls": 2, "max_calls": 15, "active_task": null, "deadline_at": "2026-11-29T13:36:26.385717+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 2, "reason": ""}], "started_at": "2026-11-29T11:23:46.385584+00:00", "updated_at": "2026-11-29T11:45:04.381029+00:00", "calls_seq": [["typed-key-value-parameter-type", "diagnose", "validated"], ["typed-key-value-parameter-type", "tests", "validated"]], "updated": 1795952704.0}, {"directory": "click-verified", "name": "click-submission-verified", "status": "complete", "model_calls": 5, "max_calls": 20, "active_task": null, "deadline_at": "2026-11-29T13:35:50.594998+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "accepted", "attempts": 3, "reason": ""}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}], "started_at": "2026-11-29T11:11:11.594874+00:00", "updated_at": "2026-11-29T11:35:07.835899+00:00", "calls_seq": [["duration-parameter-type", "diagnose", "validated"], ["duration-parameter-type", "tests", "validated"], ["duration-parameter-type", "diagnose", "validated"], ["duration-parameter-type", "reference", "validated"], ["duration-parameter-type", "controls", "validated"]], "updated": 1795952107.0}, {"directory": "click-release", "name": "click-submission-recovery", "status": "incomplete", "model_calls": 1, "max_calls": 21, "active_task": null, "deadline_at": "2026-11-29T13:35:50.133849+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "The reference is broken because it rejects valid uppercase units required by R2, and the tests are also incorrect because they expect changed `convert_type` semantics forbidden by C2. The alternative demonstrates the parsing issue can be fixed independently but still fails the invalid constructor-identity/explicit-type check. Since both reference and tests require repair, selecting either single s"}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "accepted", "attempts": 1, "reason": ""}], "started_at": "2026-11-29T11:04:14.133574+00:00", "updated_at": "2026-11-29T11:13:15.129017+00:00", "calls_seq": [["duration-parameter-type", "diagnose", "validated"]], "updated": 1795950795.0}, {"directory": "click-final", "name": "click-submission", "status": "incomplete", "model_calls": 17, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T13:35:50.447254+00:00", "harbor": "passed", "tasks": [{"name": "context-ancestry-iterator", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "delimited-list-parameter-type", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "1 validation error for TaskContract\n  Value error, requirement identifiers must be unique [type=value_error, input_value={'allowed_change_scope': ... useful introspection.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"}, {"name": "result-structured-dictionary", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "typed-key-value-parameter-type", "status": "rejected", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}], "started_at": "2026-11-29T10:35:50.447133+00:00", "updated_at": "2026-11-29T10:51:31.773893+00:00", "calls_seq": [["context-ancestry-iterator", "contract", "validated"], ["context-ancestry-iterator", "reference", "validated"], ["context-ancestry-iterator", "tests", "validated"], ["context-ancestry-iterator", "controls", "validated"], ["result-structured-dictionary", "contract", "validated"], ["result-structured-dictionary", "reference", "validated"], ["result-structured-dictionary", "tests", "validated"], ["result-structured-dictionary", "controls", "validated"], ["delimited-list-parameter-type", "contract", "validated"], ["delimited-list-parameter-type", "reference", "validated"], ["delimited-list-parameter-type", "tests", "validated"], ["delimited-list-parameter-type", "controls", "validated"], ["duration-parameter-type", "contract", "received"], ["typed-key-value-parameter-type", "contract", "validated"], ["typed-key-value-parameter-type", "reference", "validated"], ["typed-key-value-parameter-type", "tests", "validated"], ["typed-key-value-parameter-type", "controls", "validated"]], "updated": 1795949491.0}, {"directory": "click-submission", "name": "click-submission", "status": "incomplete", "model_calls": 0, "max_calls": 50, "active_task": null, "deadline_at": "2026-11-29T13:31:52.466371+00:00", "harbor": null, "tasks": [{"name": "context-ancestry-iterator", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "delimited-list-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "duration-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "result-structured-dictionary", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}, {"name": "typed-key-value-parameter-type", "status": "needs_review", "attempts": 1, "reason": "Docker/image unavailable; start Docker and run task-factory sandbox prepare"}], "started_at": "2026-11-29T10:31:52.466266+00:00", "updated_at": "2026-11-29T10:31:53.257810+00:00", "calls_seq": [], "updated": 1795948313.0}, {"directory": "fresh-campaign-final", "name": "fresh-campaign-final", "status": "complete", "model_calls": 0, "max_calls": 4, "active_task": null, "deadline_at": "2026-11-29T08:18:25.652261+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "started_at": "2026-11-29T07:18:25.652127+00:00", "updated_at": "2026-11-29T07:22:13.394120+00:00", "calls_seq": [], "updated": 1795936933.0}, {"directory": "fresh-campaign-followup", "name": "fresh-campaign-followup", "status": "incomplete", "model_calls": 10, "max_calls": 16, "active_task": null, "deadline_at": "2026-11-29T08:39:36.534054+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "pending", "attempts": 1, "reason": "repair ineligible: identity, inventory, regression, stability or infrastructure gate"}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "started_at": "2026-11-29T07:09:36.533907+00:00", "updated_at": "2026-11-29T07:17:31.196654+00:00", "calls_seq": [["addict-lookup", "contract", "validated"], ["addict-lookup", "reference", "validated"], ["addict-lookup", "tests", "validated"], ["addict-lookup", "controls", "validated"], ["addict-lookup", "diagnose", "validated"], ["addict-lookup", "controls", "validated"], ["addict-conversion", "contract", "validated"], ["addict-conversion", "reference", "validated"], ["addict-conversion", "tests", "validated"], ["addict-conversion", "controls", "validated"]], "updated": 1795936651.0}, {"directory": "fresh-campaign", "name": "both-repositories", "status": "incomplete", "model_calls": 19, "max_calls": 30, "active_task": null, "deadline_at": "2026-11-29T08:50:38.988063+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "needs_review", "attempts": 1, "reason": "Codex construction failed; see provider diagnostic artifacts"}, {"name": "addict-freeze", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-lookup", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 2, "reason": ""}], "started_at": "2026-11-29T06:50:38.987918+00:00", "updated_at": "2026-11-29T07:03:52.852987+00:00", "calls_seq": [["appdirs-xdg", "contract", "validated"], ["appdirs-xdg", "reference", "validated"], ["appdirs-xdg", "tests", "validated"], ["appdirs-xdg", "controls", "validated"], ["appdirs-xdg", "diagnose", "validated"], ["appdirs-xdg", "tests", "validated"], ["addict-lookup", "contract", "validated"], ["addict-lookup", "reference", "validated"], ["addict-lookup", "tests", "validated"], ["addict-lookup", "controls", "validated"], ["addict-lookup", "diagnose", "validated"], ["addict-lookup", "tests", "validated"], ["addict-conversion", "contract", "validated"], ["addict-conversion", "reference", "validated"], ["addict-conversion", "tests", "reserved"], ["addict-freeze", "contract", "validated"], ["addict-freeze", "reference", "validated"], ["addict-freeze", "tests", "validated"], ["addict-freeze", "controls", "validated"]], "updated": 1795935832.0}, {"directory": "automated-recovery", "name": "automation-recovery", "status": "complete", "model_calls": 2, "max_calls": 6, "active_task": null, "deadline_at": "2026-11-29T07:43:39.302718+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-repair-probe", "status": "accepted", "attempts": 2, "reason": ""}, {"name": "appdirs-xdg", "status": "accepted", "attempts": 1, "reason": ""}], "started_at": "2026-11-29T06:13:39.302578+00:00", "updated_at": "2026-11-29T06:16:59.425951+00:00", "calls_seq": [["addict-repair-probe", "diagnose", "validated"], ["addict-repair-probe", "controls", "validated"]], "updated": 1795933019.0}, {"directory": "automated-campaign", "name": "automation-live-smoke", "status": "incomplete", "model_calls": 10, "max_calls": 18, "active_task": null, "deadline_at": "2026-11-29T07:36:07.655907+00:00", "harbor": "passed", "tasks": [{"name": "addict-conversion", "status": "accepted", "attempts": 1, "reason": ""}, {"name": "addict-repair-probe", "status": "rejected", "attempts": 2, "reason": "repair ineligible or cycle limit reached"}, {"name": "appdirs-xdg", "status": "rejected", "attempts": 1, "reason": "repair ineligible or cycle limit reached"}], "started_at": "2026-11-29T06:06:07.655799+00:00", "updated_at": "2026-11-29T06:12:41.209278+00:00", "calls_seq": [["appdirs-xdg", "contract", "validated"], ["appdirs-xdg", "reference", "validated"], ["appdirs-xdg", "tests", "validated"], ["appdirs-xdg", "controls", "validated"], ["addict-conversion", "contract", "validated"], ["addict-conversion", "reference", "validated"], ["addict-conversion", "tests", "validated"], ["addict-conversion", "controls", "validated"], ["addict-repair-probe", "diagnose", "validated"], ["addict-repair-probe", "tests", "validated"]], "updated": 1795932761.0}], "harbor": [{"directory": "vm-harbor-check", "status": "passed", "version": "0.25.0", "tasks": 6, "nop_ok": 6, "oracle_ok": 6, "updated": 1795960234.5567183}, {"directory": "combined-harbor", "status": "passed", "version": "0.25.0", "tasks": 6, "nop_ok": 6, "oracle_ok": 6, "updated": 1795958272.0}, {"directory": "ci-linux-submission", "status": "passed", "version": "0.25.0", "tasks": 5, "nop_ok": 5, "oracle_ok": 5, "updated": 1795953460.0}, {"directory": "harbor025-fixture", "status": "failed", "version": "0.25.0", "tasks": 1, "nop_ok": 1, "oracle_ok": 1, "updated": 1795947486.0}, {"directory": "final-harbor", "status": "passed", "version": "0.27.0", "tasks": 2, "nop_ok": 2, "oracle_ok": 2, "updated": 1795928977.0}], "studies": {"rows": [{"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-context-iter-contexts", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-duration-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-helpformatter-write-table", "exceptions": 0, "mean_reward": 0.967, "regression_vetoes": 0, "scored": 3, "solved": 2, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-key-value-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-result-to-dict", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex-followup", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-delimited-list-param-type", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}, {"study": "codex-followup", "agent": "codex", "model": "gpt-5.6-sol", "task": "click-helpformatter-write-table", "exceptions": 0, "mean_reward": 1.0, "regression_vetoes": 0, "scored": 3, "solved": 3, "trials": 3}], "running": []}, "release": {"final_observations": 114, "fault_variants": 21, "harbor_trials": 12, "harbor_version": "0.25.0", "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1", "extension_model_calls": 44, "agent_study": {"agent": "codex", "model": "gpt-5.6-sol", "note": "cleaned instructions; same model family generated the tasks", "solved": 18, "tasks": 6, "trials": 18}, "tasks": [{"fail_to_pass": 9, "pass_to_pass": 2434, "task_id": "click-context-iter-contexts"}, {"fail_to_pass": 17, "pass_to_pass": 2434, "task_id": "click-delimited-list-param-type"}, {"fail_to_pass": 17, "pass_to_pass": 2434, "task_id": "click-duration-param-type"}, {"fail_to_pass": 10, "pass_to_pass": 2437, "task_id": "click-helpformatter-write-table"}, {"fail_to_pass": 14, "pass_to_pass": 2435, "task_id": "click-key-value-param-type"}, {"fail_to_pass": 9, "pass_to_pass": 2434, "task_id": "click-result-to-dict"}]}, "logs": [{"name": "vm-docker-tests-2.log", "updated": 1795960719.4372046, "lines": ["{", "  \"image\": \"python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\",", "  \"image_id\": \"sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b\"", "}", ".............                                                            [100%]", "13 passed in 472.82s (0:07:52)", "EXIT=0"]}, {"name": "vm-harbor-check.log", "updated": 1795960234.5648987, "lines": ["      \"sha256\": \"7b81cd8b84a2df2dcb47be3a7dc622cc5a1e32d5dcbe64350518a469d143a05d\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"jobs/oracle/result.json\",", "      \"sha256\": \"e6e5a56607f8390fb308e26157feea5ade527d218c7b94e1db4bac9f3fbdc5c2\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"lint.json\",", "      \"sha256\": \"37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"lint.stderr.log\",", "      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"nop.stderr.log\",", "      \"sha256\": \"a05d13afee6cbcbf61a979d192ebebe88a7eab05398d2ce415b9cfdd213ad2ea\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"nop.stdout.log\",", "      \"sha256\": \"572ea6834dcc348df7638faedb81f98761ae8ec597560209d6db8f6e29314a32\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"oracle.stderr.log\",", "      \"sha256\": \"c0c8aecadfab4c553ea5f3aed66dc99e9d161f3c4d89a37898c0d31118a53104\",", "      \"executable\": false", "    },", "    {", "      \"path\": \"oracle.stdout.log\",", "      \"sha256\": \"1af397dc0b747e0dbf64ce3509979780cfe03d46a9213f81031f51dabe521cae\",", "      \"executable\": false", "    }", "  ]", "}"]}, {"name": "vm-docker-tests.log", "updated": 1795959724.5305507, "lines": ["        if image.startswith(\"-\"):", "            raise SandboxUnavailable(\"invalid image reference\")", "        if pull:", "            result = capture([self.docker, \"pull\", image], 300)", "            if result.exit_code != 0 or result.timed_out or result.output_limited:", "                raise SandboxUnavailable(\"image pull failed: \" + result.stderr.decode(errors=\"replace\")[-1000:])", "        try:", "            result = capture([self.docker, \"image\", \"inspect\", \"--format\", \"{{.Id}}\", image], 10)", "        except OSError as exc:", "            raise SandboxUnavailable(\"Docker executable is unavailable\") from exc", "        image_id = result.stdout.decode(errors=\"replace\").strip()", "        if result.exit_code != 0 or not re.fullmatch(r\"sha256:[0-9a-f]{64}\", image_id):", ">           raise SandboxUnavailable(\"Docker/image unavailable; start Docker and run task-factory sandbox prepare\")", "E           task_factory.sandbox.SandboxUnavailable: Docker/image unavailable; start Docker and run task-factory sandbox prepare", "src/task_factory/sandbox.py:128: SandboxUnavailable", "During handling of the above exception, another exception occurred:", "    @pytest.fixture", "    def docker_runner():", "        runner = DockerRunner()", "        try:", "            runner.prepare()", "        except SandboxUnavailable as exc:", ">           pytest.fail(f\"Docker tests were explicitly requested but Docker is unavailable: {exc}\")", "E           Failed: Docker tests were explicitly requested but Docker is unavailable: Docker/image unavailable; start Docker and run task-factory sandbox prepare", "tests/test_sandbox_integration.py:34: Failed", "=========================== short test summary info ============================", "ERROR tests/test_sandbox_integration.py::test_actual_container_boundary_and_clean_workspace", "ERROR tests/test_sandbox_integration.py::test_timeout_kills_the_container_and_its_descendants", "ERROR tests/test_sandbox_integration.py::test_log_limit_is_bounded_and_cleans_up", "ERROR tests/test_sandbox_integration.py::test_root_level_unittest_discovery", "ERROR tests/test_sandbox_integration.py::test_missing_or_symlinked_report_cannot_pass[print('Ran 100 tests\\\\nOK')]", "ERROR tests/test_sandbox_integration.py::test_missing_or_symlinked_report_cannot_pass[import os; os.symlink('/etc/passwd','/work/results/report.json')]", "ERROR tests/test_sandbox_integration.py::test_complete_cli_acceptance_and_persisted_evidence[records-cli]", "ERROR tests/test_sandbox_integration.py::test_complete_cli_acceptance_and_persisted_evidence[row-codec]", "ERROR tests/test_sandbox_integration.py::test_cli_rejects_a_surviving_variant_and_keeps_its_evidence", "ERROR tests/test_sandbox_integration.py::test_ingested_repository_construction_acceptance_export_and_stale_refusal", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[True]", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[False]", "ERROR tests/test_sandbox_integration.py::test_two_repository_campaign_repairs_once_and_resumes_without_model_calls[contract-conflict]", "183 passed, 13 errors in 175.51s (0:02:55)"]}, {"name": "click-extension-hints-revised.log", "updated": 1795957981.0, "lines": ["PixelTrendAnalytics | Coding Task Factory", "Actual live generation and validation. Player idle waits may be shortened.", "$ ~/workspace/hackathon/innodata/.venv/bin/python3 -m task_factory campaign run configs/campaign-click-extension-hints-revised.json --destination artifacts/click-extension-hints-revised --harbor .harbor025-venv/bin/harbor", "[1.0s] running | calls=0 | active=chainable-exception-hints", "  chainable-exception-hints: running | attempts=1 | generation", "[7.0s] running | calls=1 | active=chainable-exception-hints", "Latest provider stage: ('contract', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[44.1s] running | calls=2 | active=chainable-exception-hints", "Latest provider stage: ('reference', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[63.1s] running | calls=3 | active=chainable-exception-hints", "Latest provider stage: ('tests', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[118.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[146.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | validation", "[206.3s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "[207.3s] running | calls=5 | active=chainable-exception-hints", "Latest provider stage: ('diagnose', 'reserved')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension-hints-revised\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 5,", "  \"tasks\": {", "    \"chainable-exception-hints\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-hints-revised/report.md\"", "}", "[216.5s] incomplete | calls=5 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  chainable-exception-hints: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-hints.log", "updated": 1795957749.0, "lines": ["PixelTrendAnalytics | Coding Task Factory", "Actual live generation and validation. Player idle waits may be shortened.", "$ ~/workspace/hackathon/innodata/.venv/bin/python3 -m task_factory campaign run configs/campaign-click-extension-hints.json --destination artifacts/click-extension-hints --harbor .harbor025-venv/bin/harbor", "[1.0s] running | calls=0 | active=chainable-exception-hints", "  chainable-exception-hints: running | attempts=1 | generation", "[7.0s] running | calls=1 | active=chainable-exception-hints", "Latest provider stage: ('contract', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[39.1s] running | calls=2 | active=chainable-exception-hints", "Latest provider stage: ('reference', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[59.1s] running | calls=3 | active=chainable-exception-hints", "Latest provider stage: ('tests', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[108.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'reserved')", "  chainable-exception-hints: running | attempts=1 | generation", "[137.2s] running | calls=4 | active=chainable-exception-hints", "Latest provider stage: ('controls', 'validated')", "  chainable-exception-hints: running | attempts=1 | validation", "[204.3s] running | calls=5 | active=chainable-exception-hints", "Latest provider stage: ('diagnose', 'reserved')", "  chainable-exception-hints: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension-hints\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 5,", "  \"tasks\": {", "    \"chainable-exception-hints\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-hints/report.md\"", "}", "[216.1s] incomplete | calls=5 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  chainable-exception-hints: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-verbosity.log", "updated": 1795957514.0, "lines": ["[351.5s] running | calls=5 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: running | attempts=2 | generation", "[356.5s] running | calls=6 | active=bounded-verbosity-option", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: running | attempts=2 | generation", "[440.6s] running | calls=6 | active=bounded-verbosity-option", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: running | attempts=2 | validation", "[509.7s] running | calls=7 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'reserved')", "  bounded-verbosity-option: running | attempts=2 | diagnosis", "[524.8s] running | calls=7 | active=bounded-verbosity-option", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: running | attempts=3 | generation", "[529.8s] running | calls=8 | active=bounded-verbosity-option", "Latest provider stage: ('reference', 'reserved')", "  bounded-verbosity-option: running | attempts=3 | generation", "[563.8s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'reserved')", "  bounded-verbosity-option: running | attempts=3 | generation", "[614.9s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: running | attempts=3 | generation", "[615.9s] running | calls=9 | active=bounded-verbosity-option", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: running | attempts=3 | validation", "{", "  \"name\": \"click-extension-verbosity-retry\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 9,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"rejected\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-verbosity/report.md\"", "}", "[681.3s] incomplete | calls=9 | active=None", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: rejected | attempts=3 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension-revised.log", "updated": 1795956801.0, "lines": ["  help-formatter-tables: running | attempts=1 | diagnosis", "[617.3s] running | calls=9 | active=help-formatter-tables", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[632.4s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[682.6s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | generation", "[683.6s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | validation", "[763.8s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: running | attempts=2 | export", "[764.8s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: accepted | attempts=2 | done", "{", "  \"name\": \"click-extension-revised\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 10,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"rejected\",", "    \"help-formatter-tables\": \"accepted\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension-revised/report.md\"", "}", "[809.2s] incomplete | calls=10 | active=None", "Latest provider stage: ('tests', 'validated')", "  bounded-verbosity-option: rejected | attempts=1 | done", "  help-formatter-tables: accepted | attempts=2 | done", "Campaign process finished with exit code 3."]}, {"name": "click-extension.log", "updated": 1795955891.0, "lines": ["  help-formatter-tables: running | attempts=1 | generation", "[545.0s] running | calls=9 | active=help-formatter-tables", "Latest provider stage: ('contract', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[546.0s] running | calls=10 | active=help-formatter-tables", "Latest provider stage: ('reference', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[564.1s] running | calls=11 | active=help-formatter-tables", "Latest provider stage: ('tests', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[623.2s] running | calls=12 | active=help-formatter-tables", "Latest provider stage: ('controls', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | generation", "[653.3s] running | calls=12 | active=help-formatter-tables", "Latest provider stage: ('controls', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | validation", "[709.5s] running | calls=13 | active=help-formatter-tables", "Latest provider stage: ('diagnose', 'reserved')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: running | attempts=1 | diagnosis", "{", "  \"name\": \"click-extension\",", "  \"status\": \"incomplete\",", "  \"model_calls\": 13,", "  \"tasks\": {", "    \"bounded-verbosity-option\": \"needs_review\",", "    \"help-formatter-tables\": \"needs_review\"", "  },", "  \"report\": \"~/workspace/hackathon/innodata/artifacts/click-extension/report.md\"", "}", "[721.6s] incomplete | calls=13 | active=None", "Latest provider stage: ('diagnose', 'validated')", "  bounded-verbosity-option: needs_review | attempts=2 | done", "  help-formatter-tables: needs_review | attempts=1 | done", "Campaign process finished with exit code 3."]}], "codex": {"installed": true, "logged_in": false}, "errors": {}};</script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const SNAP = window.MC_SNAPSHOT || null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const gb = b => (b / 1073741824).toFixed(1) + " GB";
-const ago = t => { const s = Math.max(0, Date.now()/1000 - t); return s < 90 ? Math.round(s) + "s ago" : s < 5400 ? Math.round(s/60) + "m ago" : (s/3600).toFixed(1) + "h ago"; };
-const dur = s => s < 90 ? s + "s" : s < 5400 ? Math.round(s/60) + "m" : (s/3600).toFixed(1) + "h";
-const tone = st => ({accepted:"good",passed:"good",complete:"good",running:"run",planned:"neutral",
-  rejected:"bad",failed:"bad",needs_review:"warn",incomplete:"warn",budget_exhausted:"bad"})[st] || "neutral";
-const pill = (text, t) => `<span class="pill ${t}">${esc(text)}</span>`;
-const history = {cpu: [], mem: [], load: []};
-let paused = false, selectedLog = null, lastOk = 0;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (SNAP) { $("classicLink").href = "mission-control-classic.html"; $("fallbackLink").href = "mission-control-classic.html"; }
 
-function spark(values, max) {
-  const w = 160, h = 34, n = 60;
-  if (!values.length) return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"></svg>`;
-  const pts = values.slice(-n).map((v, i, a) => [i * (w / Math.max(1, n - 1)), h - 2 - (Math.min(v, max) / max) * (h - 4)]);
-  const line = pts.map(p => p.map(x => x.toFixed(1)).join(",")).join(" ");
-  const last = pts[pts.length - 1];
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" y1="${h-1}" x2="${w}" y2="${h-1}" stroke="var(--line)" stroke-width="1"/>
-    <polygon points="0,${h} ${line} ${last[0].toFixed(1)},${h}" fill="var(--accent-soft)"/>
-    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="var(--accent)"/></svg>`;
+/* ------------------------------------------------------------------ renderer */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+} catch (e) { $("fallback").hidden = false; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+$("stage").appendChild(renderer.domElement);
+const labels = new CSS2DRenderer();
+labels.setSize(innerWidth, innerHeight);
+labels.domElement.className = "labels";
+document.body.insertBefore(labels.domElement, document.querySelector(".vignette"));
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x061127);
+scene.fog = new THREE.Fog(0x061127, 70, 150);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 400);
+camera.position.set(70, 52, 70);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.06;
+controls.minDistance = 18; controls.maxDistance = 90; controls.maxPolarAngle = 1.32;
+controls.target.set(0, 0, 0);
+controls.autoRotateSpeed = 0.35;
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.55, 0.72);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const C = { slab: 0x1b2f52, floor: 0x203a63, rock: 0x111c31, cyan: 0x62e3ff, blue: 0x2f6bff, white: 0xf1f6ff,
+  navy: 0x173a8f, good: 0x3ef0a0, warn: 0xffb648, bad: 0xff5d70, slate: 0x7d97c4, steel: 0xb8c6dc };
+
+scene.add(new THREE.HemisphereLight(0x7fb2ff, 0x0a1428, 0.75));
+const moon = new THREE.DirectionalLight(0xc6dcff, 1.5);
+moon.position.set(-18, 30, 14); moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+Object.assign(moon.shadow.camera, { left: -26, right: 26, top: 22, bottom: -22, near: 1, far: 90 });
+moon.shadow.bias = -0.0004;
+scene.add(moon);
+const rim = new THREE.DirectionalLight(0x3f7dff, 0.7); rim.position.set(20, 10, -24); scene.add(rim);
+
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.15, ...o });
+const G = (color, intensity = 2.2, o = {}) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.4, ...o });
+function add(mesh, parent = scene, shadow = true) { mesh.castShadow = shadow; mesh.receiveShadow = true; parent.add(mesh); return mesh; }
+function rbox(w, h, d, mat, x = 0, y = 0, z = 0, parent, r) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r ?? Math.min(w, h, d) * 0.14), mat);
+  m.position.set(x, y, z); return add(m, parent);
+}
+function bx(w, h, d, mat, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return add(m, parent);
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, parent, seg = 24) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); return add(m, parent);
+}
+function edges(mesh, color = C.cyan, opacity = 0.85) {
+  const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+  mesh.add(l); return l;
+}
+function label(html, parent, y, cls = "tag") {
+  const el = document.createElement("div"); el.className = cls; el.innerHTML = html;
+  const o = new CSS2DObject(el); o.position.set(0, y, 0); parent.add(o); return o;
 }
 
-function vitals(s) {
-  const h = s.host, mem = h.memory || {total: 1, used: 0}, disk = h.disk;
-  const memPct = 100 * mem.used / mem.total;
-  history.cpu.push(h.cpu_percent ?? 0); history.mem.push(memPct); history.load.push((h.load || [0])[0]);
-  for (const k in history) if (history[k].length > 60) history[k].shift();
-  const active = s.campaigns.filter(c => c.status === "running").length;
-  const codex = s.codex.logged_in ? pill("logged in", "good") : pill(s.codex.installed ? "login needed" : "not installed", "bad");
-  $("vitals").innerHTML = [
-    `<div class="vital"><span>CPU · ${h.cpus} vCPU</span><b>${(h.cpu_percent ?? 0).toFixed(0)}%</b>${spark(history.cpu, 100)}</div>`,
-    `<div class="vital"><span>Memory</span><b>${gb(mem.used)} <span>/ ${gb(mem.total)}</span></b>${spark(history.mem, 100)}</div>`,
-    `<div class="vital"><span>Load (1m)</span><b>${(h.load || [0])[0].toFixed(2)}</b>${spark(history.load, Math.max(h.cpus, ...history.load))}</div>`,
-    `<div class="vital"><span>Disk</span><b>${gb(disk.used)} <span>/ ${gb(disk.total)}</span></b><div class="meter" style="margin-top:14px"><i style="width:${(100*disk.used/disk.total).toFixed(1)}%"></i></div></div>`,
-    `<div class="vital"><span>Work in flight</span><b>${active} <span>campaign${active===1?"":"s"}</span></b><span>${s.processes.length} factory processes · ${s.containers.running.length} containers</span></div>`,
-    `<div class="vital"><span>Uptime · cost this boot</span><b>${dur(Math.round((h.uptime_hours||0)*3600))}</b><span>≈ $${(h.boot_cost_usd ?? 0).toFixed(2)} at $${h.hourly_usd}/h · Codex ${codex}</span></div>`
-  ].join("");
+/* ------------------------------------------------------------------ island */
+const island = new THREE.Group(); scene.add(island);
+rbox(24, 2.4, 18, M(C.slab, { roughness: 0.7 }), -2, -1.2, 0, island, 0.9);
+const floor = bx(23, 0.06, 17, M(C.floor, { roughness: 0.35, metalness: 0.35 }), -2, 0.03, 0, island);
+floor.castShadow = false;
+{ // floor tiles
+  const pts = [];
+  for (let x = -13.5; x <= 9.5; x += 1.5) pts.push(x, 0.07, -8.5, x, 0.07, 8.5);
+  for (let z = -8.5; z <= 8.5; z += 1.5) pts.push(-13.5, 0.07, z, 9.5, 0.07, z);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  island.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x3d6aa8, transparent: true, opacity: 0.22 })));
+}
+const rockMat = M(C.rock, { roughness: 0.95, flatShading: true });
+[[-8, -3.4, -2, 7], [2, -3.8, 2, 6.5], [-3, -5.2, -1, 4.8], [6, -3.2, -4, 4], [-12, -3, 4, 3.6], [-2, -7, 0.5, 2.6]].forEach(([x, y, z, s]) => {
+  const r = add(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat), island);
+  r.position.set(x, y, z); r.scale.set(1, 0.75, 0.8); r.rotation.set(x, z, y);
+});
+// basin + sea
+rbox(9.5, 1.4, 18, M(C.rock, { roughness: 0.9 }), 14.6, -1.35, 0, island, 0.6);
+const seaGeo = new THREE.PlaneGeometry(9, 17.4, 36, 70); seaGeo.rotateX(-Math.PI / 2);
+const sea = add(new THREE.Mesh(seaGeo, new THREE.MeshStandardMaterial({ color: 0x0b3d78, emissive: 0x06224a, emissiveIntensity: 0.6,
+  roughness: 0.18, metalness: 0.45, transparent: true, opacity: 0.94 })), island, false);
+sea.position.set(14.6, -0.5, 0);
+const seaBase = seaGeo.attributes.position.array.slice();
+// floating rocks
+const floaters = [[-17, 2, -10, 0.9], [20, 3, -9, 0.7], [-16, -1, 10, 0.6], [21, 1, 11, 0.8]].map(([x, y, z, s]) => {
+  const r = add(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat)); r.position.set(x, y, z); r.userData.y = y; return r;
+});
+{ // stars
+  const n = 900, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = Math.random() * Math.PI * 2, v = Math.acos(Math.random() * 1.6 - 0.6), r = 110 + Math.random() * 40;
+    p.set([r * Math.sin(v) * Math.cos(u), r * Math.cos(v), r * Math.sin(v) * Math.sin(u)], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xa8ccff, size: 0.45, transparent: true, opacity: 0.75, fog: false })));
 }
 
-function campaigns(s) {
-  $("campaign-count").textContent = s.campaigns.length + " found";
-  if (!s.campaigns.length) { $("campaigns").innerHTML = `<p class="empty">No campaigns yet. Start one with <code>task-factory campaign run</code>.</p>`; return; }
-  $("campaigns").innerHTML = s.campaigns.slice(0, 8).map(c => {
-    const pct = c.max_calls ? Math.min(100, 100 * c.model_calls / c.max_calls) : 0;
-    const tasks = c.tasks.map(t => `<div class="task"><code>${esc(t.name)}</code>${pill(t.status, tone(t.status))}<span class="mono" style="color:var(--muted)">${t.attempts} att.</span>
-      ${t.reason && t.status !== "accepted" ? `<div class="reason">${esc(t.reason)}</div>` : ""}</div>`).join("");
-    return `<article class="campaign ${c.status === "running" ? "active" : ""}">
-      <div class="crow"><h3>${esc(c.name)}</h3>${pill(c.status, tone(c.status))}${c.harbor ? pill("harbor " + c.harbor, tone(c.harbor)) : ""}<span class="mono" style="color:var(--muted)">${ago(c.updated)}</span></div>
-      <div class="crow mono" style="color:var(--muted)"><span>${c.model_calls}${c.max_calls ? " / " + c.max_calls : ""} model calls</span>${c.active_task ? `<span>active: ${esc(c.active_task)}</span>` : ""}<span>artifacts/${esc(c.directory)}</span></div>
-      ${c.max_calls ? `<div class="meter" role="img" aria-label="${c.model_calls} of ${c.max_calls} calls"><i style="width:${pct}%"></i></div>` : ""}
-      <div class="tasks">${tasks}</div></article>`;
+/* ------------------------------------------------------------------ glass hall */
+{
+  const w = 21, h = 4.8, d = 13.4, cx = -3, cz = 0.6;
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: 0x8fd8ff, transparent: true,
+    opacity: 0.045, roughness: 0.05, metalness: 0.2, side: THREE.DoubleSide, depthWrite: false }));
+  glass.position.set(cx, h / 2 + 0.05, cz); scene.add(glass); edges(glass, C.cyan, 0.55);
+  const beamMat = M(0x1e3f78, { metalness: 0.6, roughness: 0.35 });
+  for (let i = 0; i < 9; i++) bx(0.16, 0.1, d * 0.5, beamMat, cx - w / 2 + 1.5 + i * 2.3, h + 0.06, cz - d * 0.25);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const post = bx(0.12, h, 0.12, G(C.cyan, 0.55), cx + sx * w / 2, h / 2 + 0.05, cz + sz * d / 2); post.castShadow = false;
+  });
+}
+
+/* ------------------------------------------------------------------ stations */
+const ST = {
+  source:    { x: -11, z: -3.6, name: "Click 8.5.1", sub: "source · cf19179e", tip: "The real repository at a pinned commit. Proposals must target code that exists here." },
+  contract:  { x: -7,  z: -0.4, name: "Contract", sub: "brief + requirements", tip: "Codex drafts the solver brief and numbered requirements. Contracts are never rewritten automatically." },
+  reference: { x: -3,  z: -3.6, name: "Reference", sub: "patch", tip: "A reference implementation proves the feature is buildable." },
+  tests:     { x: 1,   z: -0.4, name: "Tests", sub: "fail→pass · pass→pass", tip: "Hidden tests: new ones must fail on the base and pass with the patch; existing ones must keep passing." },
+  controls:  { x: 5,   z: -3.6, name: "Gates L0–L8", sub: "fault variants", tip: "Nine acceptance gates, including deliberately broken patches the tests must catch." },
+  diagnose:  { x: 1.8, z: 4.3,  name: "Diagnose", sub: "bounded repair ×2", tip: "Failures are diagnosed; test defects get at most two repairs, contract conflicts go to review." },
+  review:    { x: -3.6, z: 5,   name: "Needs review", sub: "contract conflict", tip: "Stopped for a human: the brief and the tests disagree." },
+  reject:    { x: -8.6, z: 5,   name: "Rejected", sub: "gate failure", tip: "Did not pass the gates within the repair budget." },
+  dock:      { x: 8.4, z: 1.4,  name: "Harbor dock", sub: "nop 0.0 · oracle 1.0", tip: "Harbor 0.25 checks: doing nothing scores 0, the reference scores 1." },
+};
+const hot = {};      // station heat, 0..1
+const pickables = [];
+for (const [key, s] of Object.entries(ST)) {
+  s.group = new THREE.Group(); s.group.position.set(s.x, 0, s.z); scene.add(s.group);
+  const tone = key === "review" ? C.warn : key === "reject" ? C.bad : key === "diagnose" ? C.warn : C.cyan;
+  const pad = cyl(1.35, 1.35, 0.08, M(0x24477a, { roughness: 0.3, metalness: 0.5 }), 0, 0.08, 0, s.group, 40);
+  pad.userData.tip = s; pickables.push(pad);
+  s.ringMat = G(tone, 0.5);
+  const ring = add(new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.045, 8, 64), s.ringMat), s.group, false);
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.13;
+  s.tag = label(`${esc(s.name)}<small>${esc(s.sub)}</small>`, s.group, key === "controls" ? 5.6 : 3.1);
+  s.light = new THREE.PointLight(tone, 0, 7, 2); s.light.position.set(0, 2, 0); s.group.add(s.light);
+  hot[key] = 0;
+}
+const steel = M(C.steel, { metalness: 0.7, roughness: 0.3 });
+const navyMat = M(0x1d3f8f, { roughness: 0.45 });
+const deskMat = M(0xdfe8f6, { roughness: 0.35, metalness: 0.2 });
+
+// source: shelves of code
+const books = [];
+{ const g = ST.source.group;
+  rbox(2.6, 2.6, 0.7, navyMat, 0, 1.4, -0.4, g);
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) {
+    const glowing = (row * 7 + i) % 3 === 0;
+    const b = bx(0.24, 0.55 + Math.random() * 0.15, 0.45, glowing ? G([C.cyan, C.blue, 0x9fb8ff][i % 3], 0.6) : M([0x3a6fd8, 0xd7e3f7, 0x2a4f9e][i % 3]),
+      -1.0 + i * 0.32, 0.55 + row * 0.8, -0.15, g);
+    if (glowing) books.push(b.material);
+  }
+  const holo = add(new THREE.Mesh(new THREE.OctahedronGeometry(0.32), G(C.cyan, 2.4, { transparent: true, opacity: 0.9 })), g, false);
+  holo.position.y = 3.2; ST.source.spin = holo;
+}
+// contract: desk with floating brief
+{ const g = ST.contract.group;
+  rbox(1.9, 0.12, 1, deskMat, 0, 0.85, -0.3, g);
+  [[-0.8, -0.65], [0.8, -0.65], [-0.8, 0.05], [0.8, 0.05]].forEach(([x, z]) => cyl(0.04, 0.04, 0.8, steel, x, 0.45, z, g, 8));
+  bx(0.7, 0.02, 0.5, G(0x9fdcff, 0.7), -0.2, 0.93, -0.35, g);
+  const sheet = add(new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.2), G(C.cyan, 1.2, { transparent: true, opacity: 0.32, side: THREE.DoubleSide })), g, false);
+  sheet.position.set(0.2, 1.9, -0.4); edges(sheet, C.cyan, 0.9);
+  for (let i = 0; i < 5; i++) { const l = bx(0.6 - (i % 2) * 0.2, 0.03, 0.01, G(C.cyan, 2), 0, 0.38 - i * 0.17, 0.01, sheet); l.castShadow = false; }
+  ST.contract.float = sheet;
+}
+// reference: bench with diff panel
+const diffBars = [];
+{ const g = ST.reference.group;
+  rbox(2, 0.9, 0.9, navyMat, 0, 0.5, -0.4, g);
+  const panel = rbox(1.8, 1.3, 0.08, M(0x0c1a33, { roughness: 0.2 }), 0, 1.75, -0.75, g); edges(panel, C.cyan, 0.6);
+  for (let i = 0; i < 7; i++) { const good = i % 3 !== 1;
+    const m = G(good ? C.good : C.bad, 1.2); diffBars.push(m);
+    bx(0.4 + ((i * 37) % 9) / 10, 0.07, 0.02, m, -0.35 + ((i * 13) % 5) / 20, 2.25 - i * 0.15, -0.7, g); }
+}
+// tests: rack of test tubes
+const tubes = [];
+{ const g = ST.tests.group;
+  rbox(2.2, 0.22, 0.7, navyMat, 0, 0.9, -0.4, g);
+  [[-0.9, -0.6], [0.9, -0.6], [-0.9, -0.15], [0.9, -0.15]].forEach(([x, z]) => cyl(0.04, 0.04, 0.85, steel, x, 0.45, z, g, 8));
+  for (let i = 0; i < 6; i++) {
+    const x = -0.8 + i * 0.32;
+    const glass = add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.85, 16, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xcfeeff, transparent: true, opacity: 0.25, roughness: 0.05, side: THREE.DoubleSide })), g, false);
+    glass.position.set(x, 1.45, -0.4);
+    const liquidMat = G(C.cyan, 1.5);
+    const liquid = cyl(0.09, 0.09, 0.6, liquidMat, x, 1.32, -0.4, g, 12);
+    tubes.push({ liquid, mat: liquidMat, level: 0.5 });
+  }
+}
+// controls: gate tower with nine rings
+const gateRings = [];
+{ const g = ST.controls.group;
+  cyl(0.28, 0.4, 5, steel, 0, 2.5, -0.2, g, 16);
+  for (let i = 0; i < 9; i++) {
+    const mat = G(C.cyan, 0.2);
+    const r = add(new THREE.Mesh(new THREE.TorusGeometry(0.62 - i * 0.025, 0.07, 10, 40), mat), g, false);
+    r.rotation.x = Math.PI / 2; r.position.set(0, 0.55 + i * 0.52, -0.2);
+    gateRings.push({ mat, heat: 0, color: new THREE.Color(C.cyan) });
+  }
+  const beacon = add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), G(C.cyan, 3)), g, false); beacon.position.set(0, 5.15, -0.2);
+}
+// diagnose: scanner arch
+{ const g = ST.diagnose.group;
+  const arch = add(new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.09, 12, 40, Math.PI), G(C.warn, 0.9)), g);
+  arch.position.set(0, 0.1, -0.3);
+  const sweep = add(new THREE.Mesh(new THREE.PlaneGeometry(2, 0.05), G(C.warn, 3, { transparent: true, opacity: 0.8, side: THREE.DoubleSide })), g, false);
+  sweep.position.set(0, 0.6, -0.3); ST.diagnose.sweep = sweep;
+}
+// review shelf + reject bin
+{ const g = ST.review.group;
+  rbox(2.4, 0.1, 0.8, M(0x3b3a55), 0, 0.7, -0.5, g); rbox(2.4, 0.1, 0.8, M(0x3b3a55), 0, 1.45, -0.5, g);
+  [-1.15, 1.15].forEach(x => bx(0.08, 1.7, 0.8, G(C.warn, 0.5), x, 0.85, -0.5, g));
+  const r = ST.reject.group;
+  const bin = rbox(2, 0.9, 1.3, M(0x3a2032, { roughness: 0.6 }), 0, 0.5, -0.3, r); edges(bin, C.bad, 0.7);
+}
+// dock, crane and ship
+const ship = new THREE.Group(); ship.position.set(14.6, -0.42, 1.4); scene.add(ship);
+{ const g = ST.dock.group;
+  bx(4.6, 0.18, 2.2, M(0x5b6f8f, { roughness: 0.8 }), 2.4, -0.02, 0, g);
+  for (let i = 0; i < 4; i++) cyl(0.09, 0.09, 1.2, M(0x3a4660), 0.6 + i * 1.3, -0.55, 1.05, g, 8);
+  const tower = bx(0.3, 5.4, 0.3, M(0xf0b84a, { metalness: 0.4 }), 1.2, 2.7, -1.6, g);
+  const arm = bx(5.4, 0.22, 0.22, M(0xf0b84a, { metalness: 0.4 }), 3.6, 5.3, -1.6, g);
+  edges(tower, C.cyan, 0.35); edges(arm, C.cyan, 0.35);
+  const lamp = add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), G(C.bad, 3)), g, false); lamp.position.set(6.2, 5.45, -1.6);
+  ST.dock.lamp = lamp;
+}
+const hullMat = M(0xd9e3f2, { roughness: 0.35, metalness: 0.25 });
+rbox(2.9, 1.0, 7.4, hullMat, 0, 0.2, 0, ship, 0.35);
+bx(2.95, 0.14, 7.45, G(0x2f6bff, 1.1), 0, -0.05, 0, ship);
+rbox(2.6, 0.08, 7.0, M(0x1d3f8f), 0, 0.72, 0, ship);
+const bridge = rbox(2.3, 1.5, 1.4, M(0xeef4ff, { roughness: 0.3 }), 0, 1.45, 2.8, ship);
+const windowMat = G(0xffe7a8, 1.6);
+bx(2.0, 0.22, 0.02, windowMat, 0, 1.8, 2.09, ship);
+const mast = cyl(0.05, 0.05, 1.4, steel, 0, 2.8, 2.9, ship, 8);
+const shipLights = [G(C.good, 0.6), G(C.bad, 0.6)];
+add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), shipLights[0]), ship, false).position.set(1.5, 0.75, -3.4);
+add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), shipLights[1]), ship, false).position.set(-1.5, 0.75, -3.4);
+const holoAnchor = new THREE.Object3D(); holoAnchor.position.set(0, 6.2, 0); ship.add(holoAnchor);
+const shipSlots = []; for (let layer = 0; layer < 2; layer++) for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++)
+  shipSlots.push(new THREE.Vector3(-0.62 + c * 1.24, 1.02 + layer * 0.64, -2.6 + r * 1.35));
+
+// model antenna on the hill (Codex)
+const antenna = new THREE.Group(); antenna.position.set(-1, 0, -7.4); scene.add(antenna);
+{ const hill = add(new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.6, 9), rockMat), antenna); hill.position.y = 0.8;
+  const legMat = M(0xdfe8f6, { metalness: 0.5, roughness: 0.3 });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const leg = cyl(0.04, 0.06, 5.2, legMat, sx * 0.32, 4.1, sz * 0.32, antenna, 6);
+    leg.rotation.set(-sz * 0.06, 0, sx * 0.06);
+  });
+  for (let i = 0; i < 6; i++) { const y = 2 + i * 0.85, s = 0.75 - i * 0.07;
+    const f = new THREE.Mesh(new THREE.BoxGeometry(s, 0.04, s), legMat); f.position.y = y; antenna.add(f); edges(f, C.cyan, 0.5); }
+  const top = add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 12), G(C.cyan, 3.2)), antenna, false); top.position.y = 6.8;
+  antenna.userData.rings = [0, 1, 2].map(i => {
+    const r = add(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.03, 8, 48), G(C.cyan, 2.5, { transparent: true, opacity: 0.8 })), antenna, false);
+    r.position.y = 6.8; r.rotation.x = Math.PI / 2; r.userData.phase = i / 3; return r;
+  });
+  const t = label(`Codex<small>gpt-5.6-sol · model calls</small>`, antenna, 7.9);
+  const hit = add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 7, 8), new THREE.MeshBasicMaterial({ visible: false })), antenna, false);
+  hit.position.y = 4; hit.userData.tip = { name: "Codex · gpt-5.6-sol", tip: "Every model call beams from here to the station that asked for it." };
+  pickables.push(hit);
+}
+const ANT_TOP = new THREE.Vector3(-1, 6.8, -7.4);
+
+/* ------------------------------------------------------------------ conveyor */
+const P3 = (s, y = 0.14) => new THREE.Vector3(s.x, y, s.z);
+const mainCurve = new THREE.CatmullRomCurve3([ST.source, ST.contract, ST.reference, ST.tests, ST.controls, ST.dock].map(s => P3(s)), false, "centripetal");
+const repairCurve = new THREE.CatmullRomCurve3([P3(ST.controls), new THREE.Vector3(5.2, 0.14, 2.5), P3(ST.diagnose), new THREE.Vector3(0.2, 0.14, 1.8), P3(ST.tests)], false, "centripetal");
+const reviewCurve = new THREE.CatmullRomCurve3([P3(ST.diagnose), new THREE.Vector3(-1, 0.14, 5.6), P3(ST.review), new THREE.Vector3(-6, 0.14, 5.6), P3(ST.reject)], false, "centripetal");
+const flows = [];
+function flow(curve, color, count, speed, width = 0.05) {
+  add(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, width, 6, false), G(color, 0.9, { transparent: true, opacity: 0.55 })), scene, false);
+  const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.04, 0.12), G(color, 2.6), count);
+  scene.add(dash); flows.push({ curve, dash, count, speed, offset: Math.random() });
+}
+flow(mainCurve, C.cyan, 90, 0.035, 0.06);
+flow(repairCurve, C.warn, 34, 0.05, 0.035);
+flow(reviewCurve, C.bad, 30, 0.04, 0.03);
+const dummy = new THREE.Object3D();
+
+/* ------------------------------------------------------------------ robots */
+const white = M(C.white, { roughness: 0.3, metalness: 0.05 });
+const black = M(0x0b1020, { roughness: 0.4 });
+function robot(cap = C.navy) {
+  const r = new THREE.Group(); const capMat = M(cap, { roughness: 0.5 });
+  const body = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.42, 6, 14), white), r); body.position.y = 0.62;
+  bx(0.42, 0.44, 0.04, capMat, 0, 0.56, 0.29, r);
+  const head = add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 16), white), r); head.position.y = 1.32;
+  [-0.1, 0.1].forEach(x => add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), black), r, false).position.set(x, 1.36, 0.27));
+  const smile = add(new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.013, 6, 16, Math.PI), black), r, false);
+  smile.position.set(0, 1.26, 0.28); smile.rotation.z = Math.PI;
+  const capTop = add(new THREE.Mesh(new THREE.SphereGeometry(0.315, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), capMat), r); capTop.position.y = 1.38;
+  bx(0.36, 0.03, 0.24, capMat, 0, 1.4, 0.3, r);
+  const arms = [-1, 1].map(sx => { const pivot = new THREE.Group(); pivot.position.set(sx * 0.37, 0.92, 0); r.add(pivot);
+    const a = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.3, 4, 8), white), pivot); a.position.y = -0.2; return pivot; });
+  const legs = [-1, 1].map(sx => { const pivot = new THREE.Group(); pivot.position.set(sx * 0.13, 0.32, 0); r.add(pivot);
+    const l = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.18, 4, 8), white), pivot); l.position.y = -0.17; return pivot; });
+  const hand = new THREE.Object3D(); hand.position.set(0, 0.78, 0.5); r.add(hand);
+  r.userData = { arms, legs, hand, walk: 0, carrying: false, bobPhase: Math.random() * 6 };
+  r.scale.setScalar(1.35); scene.add(r); return r;
+}
+const courier = robot(0x1f4fd1);
+courier.position.set(ST.source.x + 1.2, 0, ST.source.z + 1.6);
+const crew = [["contract", -1.25, 0.35], ["tests", 1.3, 0.4], ["controls", -1.25, 0.6], ["dock", 0.2, -1.1]].map(([k, dx, dz]) => {
+  const r = robot(k === "dock" ? 0xd98c1f : C.navy); r.position.set(ST[k].x + dx, 0, ST[k].z + dz); r.userData.station = k;
+  r.lookAt(ST[k].x, 0, ST[k].z - 0.4); return r;
+});
+
+/* ------------------------------------------------------------------ task cubes */
+const STATE_COLOR = { queued: C.slate, work: C.cyan, accepted: C.good, rejected: C.bad, needs_review: C.warn, pending: C.slate };
+const cubeGeo = new RoundedBoxGeometry(0.72, 0.72, 0.72, 2, 0.1);
+const containerGeo = new RoundedBoxGeometry(1.1, 0.58, 1.25, 2, 0.06);
+let cubes = new Map();
+function makeCube(name, container = false) {
+  const mat = new THREE.MeshStandardMaterial({ color: C.slate, emissive: C.slate, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.2 });
+  const m = add(new THREE.Mesh(container ? containerGeo : cubeGeo, mat)); m.userData = { name, state: "queued", tip: null };
+  if (container) edges(m, 0xffffff, 0.25);
+  pickables.push(m); return m;
+}
+function setCubeState(m, state) {
+  const col = STATE_COLOR[state] ?? C.slate; m.userData.state = state;
+  m.material.color.setHex(col); m.material.emissive.setHex(col);
+  m.material.emissiveIntensity = state === "queued" || state === "pending" ? 0.35 : m.geometry === containerGeo ? 0.38 : 1.4;
+}
+function clearCubes() {
+  for (const m of cubes.values()) { scene.remove(m); m.parent?.remove(m); pickables.splice(pickables.indexOf(m), 1); m.material.dispose(); }
+  cubes = new Map();
+}
+
+/* ------------------------------------------------------------------ tweens, beams */
+let tweens = [];
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+function tween(dur, update, done, delay = 0) { const t = { dur: Math.max(0.001, dur), el: -delay, update, done }; tweens.push(t); return t; }
+function flushTweens() { for (let guard = 0; tweens.length && guard < 20; guard++) { const all = tweens; tweens = []; for (const t of all) { t.update(1); t.done?.(); } } }
+function arc(obj, to, dur, height = 1.6, delay = 0, done) {
+  const from = obj.position.clone();
+  return tween(dur, k => { const e = ease(k); obj.position.lerpVectors(from, to, e); obj.position.y += Math.sin(Math.PI * e) * height; }, done, delay);
+}
+let beams = [];
+function beam(to, color = C.cyan, life = 1.5) {
+  const end = to.clone().add(new THREE.Vector3(0, 1.4, 0));
+  const mid = ANT_TOP.clone().lerp(end, 0.5); mid.y += 5;
+  const curve = new THREE.QuadraticBezierCurve3(ANT_TOP, mid, end);
+  const mat = G(color, 3, { transparent: true, opacity: 0.9 });
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.045, 6, false), mat);
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 8), G(0xffffff, 4, { transparent: true }));
+  scene.add(tube, spark); beams.push({ tube, spark, curve, mat, age: 0, life });
+}
+function clearBeams() { for (const b of beams) { scene.remove(b.tube, b.spark); b.tube.geometry.dispose(); b.mat.dispose(); } beams = []; }
+
+/* ------------------------------------------------------------------ data → story */
+let DATA = null, EVENTS = [], RUNNING = null;
+const STAGE_STATION = { contract: "contract", reference: "reference", tests: "tests", controls: "controls", diagnose: "diagnose" };
+const STAGE_VERB = { contract: "drafts the contract brief for", reference: "writes the reference patch for", tests: "writes hidden tests for",
+  controls: "runs gates L0–L8 and fault variants on", diagnose: "diagnoses the failure in" };
+const pretty = s => String(s || "").replace(/-/g, " ");
+function runningCampaign(d) {
+  const busy = (d.processes || []).some(p => /record_campaign|campaign (run|resume)|task-factory campaign/.test(p.command));
+  if (!busy) return null;
+  const c = [...d.campaigns].filter(c => c.status !== "complete").sort((a, b) => b.updated - a.updated)[0];
+  return c && Date.now() / 1000 - c.updated < 900 ? c : null;
+}
+function buildEvents(d) {
+  const camps = [...d.campaigns].sort((a, b) => String(a.started_at || a.updated).localeCompare(String(b.started_at || b.updated)));
+  const run = runningCampaign(d);
+  const ev = [];
+  camps.forEach((c, ci) => {
+    ev.push({ kind: "start", c, ci, total: camps.length });
+    (c.calls_seq || []).forEach(([task, stage, status], n) => ev.push({ kind: "call", c, ci, task, stage, status, n: n + 1, of: c.calls_seq.length }));
+    if (!run || run.directory !== c.directory) ev.push({ kind: "settle", c, ci });
+  });
+  if (!run && (d.release?.tasks || []).length) ev.push({ kind: "release" });
+  return ev;
+}
+const DUR = { start: 2.4, call: 2.1, settle: 2.8, release: 6 };
+
+/* ------------------------------------------------------------------ playback */
+const PB = { i: -1, t: 0, playing: true, speed: 2, live: false };
+let focus = new THREE.Vector3(0, 0, 0), currentCamp = null, slotsUsed = { ship: 0, review: 0, reject: 0 };
+function caption(k, t) {
+  const el = $("caption"); $("capK").textContent = k; $("capT").innerHTML = t;
+  el.classList.remove("fade"); void el.offsetWidth; el.classList.add("fade");
+}
+function heat(key, v = 1) { hot[key] = Math.max(hot[key], v); }
+function slotPos(kind, i) {
+  if (kind === "ship") { const p = shipSlots[i % shipSlots.length].clone(); return ship.localToWorld(p); }
+  if (kind === "review") return new THREE.Vector3(ST.review.x - 0.85 + (i % 4) * 0.56, i < 4 ? 1.05 : 1.8, ST.review.z - 0.5);
+  if (kind === "reject") return new THREE.Vector3(ST.reject.x - 0.5 + (i % 3) * 0.5, 1.15 + Math.floor(i / 3) * 0.3, ST.reject.z - 0.3 + ((i * 7) % 3) * 0.2 - 0.2);
+  return new THREE.Vector3(ST.source.x - 0.9 + (i % 4) * 0.62, 0.36, ST.source.z + 1.5 + Math.floor(i / 4) * 0.62);
+}
+function stationSpot(key) { const s = ST[key]; return new THREE.Vector3(s.x + 0.15, 0.4, s.z + 0.85); }
+function courierTo(key, dur, instant) {
+  const s = ST[key]; const to = new THREE.Vector3(s.x - 0.95, 0, s.z + 1.35);
+  if (instant) { courier.position.copy(to); return; }
+  const from = courier.position.clone(); const dist = from.distanceTo(to);
+  if (dist < 0.05) return;
+  courier.lookAt(to.x, 0, to.z);
+  tween(dur, k => { courier.position.lerpVectors(from, to, ease(k)); courier.userData.walk = k < 1 ? 1 : 0; },
+    () => { courier.userData.walk = 0; courier.lookAt(s.x, 0, s.z - 0.5); });
+}
+function apply(ev, instant) {
+  const sp = PB.speed, D = x => instant ? 0 : x / sp;
+  if (ev.kind === "start") {
+    currentCamp = ev.c; clearCubes(); slotsUsed = { ship: 0, review: 0, reject: 0 };
+    ev.c.tasks.forEach((t, i) => { const m = makeCube(t.name); m.position.copy(slotPos("queue", i)); m.userData.tip = { name: t.name, tip: `Task in ${ev.c.name}` }; cubes.set(t.name, m); });
+    gateRings.forEach(g => { g.heat = 0; g.color.setHex(C.cyan); });
+    tubes.forEach(t => { t.level = 0.35; t.mat.color.setHex(C.cyan); t.mat.emissive.setHex(C.cyan); });
+    courierTo("source", D(1.2), instant); heat("source");
+    focus.set(-4, 0, 0);
+    if (!instant) caption(`Campaign ${ev.ci + 1} of ${ev.total} · ${ev.c.directory}`,
+      `<b>${esc(ev.c.name)}</b>: ${ev.c.tasks.length} proposed task${ev.c.tasks.length === 1 ? "" : "s"} enter the factory · budget ${ev.c.max_calls ?? "?"} model calls`);
+    markCampaign(ev.c);
+  } else if (ev.kind === "call") {
+    if (currentCamp !== ev.c) return;
+    const key = STAGE_STATION[ev.stage] || "contract";
+    const m = cubes.get(ev.task);
+    courierTo(key, D(0.9), instant);
+    if (m) {
+      setCubeState(m, "work");
+      if (instant) m.position.copy(stationSpot(key));
+      else arc(m, stationSpot(key), D(0.95), 1.2);
+    }
+    const ok = ev.status === "validated", pendingCall = ev.status === "reserved";
+    if (!instant) {
+      tween(D(0.7), () => {}, () => {
+        beam(P3(ST[key], 0), ok || pendingCall ? C.cyan : C.warn, 1.6 / Math.sqrt(sp));
+        heat(key);
+        if (key === "controls") gateRings.forEach((g, i) => tween(D(0.12), () => {}, () => { g.heat = 1; g.color.setHex(ok ? C.good : (i === 6 ? C.bad : C.cyan)); }, D(i * 0.11)));
+        if (key === "tests") tubes.forEach((t, i) => tween(D(0.6), k => { t.level = 0.35 + k * 0.6; }, () => { const c = ok ? C.good : C.warn; t.mat.color.setHex(c); t.mat.emissive.setHex(c); }, D(i * 0.06)));
+      });
+      focus.copy(P3(ST[key], 0)).multiplyScalar(0.3).add(new THREE.Vector3(1.5, 0, 0));
+      const who = `<b>Codex</b> ${STAGE_VERB[ev.stage] || `runs ${esc(ev.stage)} for`} <b>${esc(pretty(ev.task))}</b>`;
+      caption(`${ev.c.directory} · model call ${ev.n} of ${ev.of}${ev.c.max_calls ? ` · budget ${ev.c.max_calls}` : ""}`,
+        who + (pendingCall ? " · in flight" : ok ? "" : " · response failed validation"));
+    }
+  } else if (ev.kind === "settle") {
+    if (currentCamp !== ev.c) return;
+    const counts = { accepted: 0, rejected: 0, needs_review: 0, other: 0 };
+    ev.c.tasks.forEach((t, i) => {
+      const m = cubes.get(t.name); if (!m) return;
+      const st = t.status; let dest = null;
+      if (st === "accepted") { dest = slotPos("ship", slotsUsed.ship++); counts.accepted++; }
+      else if (st === "rejected") { dest = slotPos("reject", slotsUsed.reject++); counts.rejected++; }
+      else if (st === "needs_review") { dest = slotPos("review", slotsUsed.review++); counts.needs_review++; }
+      else counts.other++;
+      setCubeState(m, st in STATE_COLOR ? st : "pending");
+      m.userData.tip = { name: t.name, tip: `${st}${t.attempts > 1 ? ` after ${t.attempts} attempts` : ""}${t.reason ? ` — ${t.reason}` : ""}` };
+      if (!dest) return;
+      if (instant) m.position.copy(dest); else arc(m, dest, D(1.3), st === "accepted" ? 3.2 : 1.6, D(i * 0.25));
+    });
+    if (!instant) {
+      if (counts.accepted) { heat("dock"); courierTo("dock", D(1.1)); focus.set(7, 0, 1); }
+      if (ev.c.harbor === "passed") { shipFlash = 1; }
+      const parts = [counts.accepted && `<b style="color:#3ef0a0">${counts.accepted} accepted</b>`, counts.needs_review && `<b style="color:#ffb648">${counts.needs_review} need review</b>`,
+        counts.rejected && `<b style="color:#ff6b7a">${counts.rejected} rejected</b>`, counts.other && `${counts.other} unfinished`].filter(Boolean);
+      caption(`${ev.c.directory} · ${ev.c.model_calls} model calls used`,
+        `${parts.join(" · ") || "No decisions"}${ev.c.harbor === "passed" ? " · Harbor nop 0.0 / oracle 1.0 ✓" : ""}`);
+    }
+  } else if (ev.kind === "release") {
+    currentCamp = null; clearCubes(); markCampaign(null);
+    const tasks = DATA.release.tasks || [];
+    tasks.forEach((t, i) => {
+      const m = makeCube(t.task_id, true); setCubeState(m, "accepted");
+      m.userData.tip = { name: t.task_id, tip: `${t.fail_to_pass} fail→pass tests · ${t.pass_to_pass} pass→pass tests` };
+      const dest = slotPos("ship", i);
+      m.position.copy(instant ? dest : stationSpot("dock"));
+      if (!instant) arc(m, dest, D(1.4), 3.4, D(0.3 + i * 0.3));
+      m.rotation.y = 0;
+      cubes.set(t.task_id, m);
+    });
+    showRelease(true);
+    focus.set(10, 0, 1); shipFlash = 1;
+    if (!instant) { const r = DATA.release;
+      caption("Release · submission/release",
+        `<b>${tasks.length} tasks</b> shipped · ${r.harbor_trials} Harbor trials passing · ${r.final_observations} observations · ${r.fault_variants} fault variants · Codex solved <b>${r.agent_study?.solved}/${r.agent_study?.trials}</b>`); }
+  }
+}
+let shipFlash = 0, releaseHolo = null;
+function showRelease(on) {
+  if (releaseHolo) { holoAnchor.remove(releaseHolo); releaseHolo.element.remove(); releaseHolo = null; }
+  if (!on || !DATA) return;
+  const r = DATA.release;
+  releaseHolo = label(`<b>RELEASE · HARBOR ${esc(r.harbor_version || "")}</b>${(r.tasks || []).map(t =>
+    `<div><span>${esc(t.task_id.replace(/^click-/, ""))}</span><span>✓ ${t.fail_to_pass} F2P</span></div>`).join("")}`, holoAnchor, 0.6, "holo");
+}
+function begin(i, instant = false) {
+  PB.i = i; PB.t = 0;
+  if (EVENTS[i].kind !== "release") showRelease(false);
+  apply(EVENTS[i], instant);
+  drawHead();
+}
+function seek(i) {
+  i = Math.max(0, Math.min(EVENTS.length - 1, i));
+  flushTweens(); clearBeams();
+  let s = i; while (s > 0 && EVENTS[s].kind !== "start" && EVENTS[s].kind !== "release") s--;
+  for (let k = s; k < i; k++) { PB.i = k; apply(EVENTS[k], true); }
+  begin(i);
+}
+function step(dt) {
+  if (!PB.playing || !EVENTS.length) return;
+  if (PB.i < 0) { begin(0); return; }
+  PB.t += dt * PB.speed;
+  if (PB.t >= DUR[EVENTS[PB.i].kind]) {
+    if (PB.i + 1 < EVENTS.length) begin(PB.i + 1);
+    else { PB.playing = false; PB.done = true; syncButtons(); }
+  }
+}
+
+/* ------------------------------------------------------------------ HUD */
+const hist = { cpu: [], mem: [], load: [] };
+function spark(id, arr, max, color) {
+  const c = $(id); if (!c) return; const x = c.getContext("2d"), w = c.width, h = c.height;
+  x.clearRect(0, 0, w, h); if (arr.length < 2) return;
+  x.beginPath(); arr.forEach((v, i) => { const px = i / (arr.length - 1) * w, py = h - 2 - Math.min(1, v / max) * (h - 4); i ? x.lineTo(px, py) : x.moveTo(px, py); });
+  x.strokeStyle = color; x.lineWidth = 1.5; x.shadowColor = color; x.shadowBlur = 6; x.stroke();
+}
+const gb = b => (b / 1e9).toFixed(1);
+function vitals(d) {
+  const h = d.host || {};
+  $("host").textContent = h.hostname || "factory";
+  if (h.cpu_percent != null) { hist.cpu.push(h.cpu_percent); $("vCpu").textContent = h.cpu_percent.toFixed(0) + "%"; }
+  if (h.memory) { const p = 100 * h.memory.used / h.memory.total; hist.mem.push(p); $("vMem").textContent = `${gb(h.memory.used)} / ${gb(h.memory.total)} GB`; }
+  if (h.load) { hist.load.push(h.load[0]); $("vLoad").textContent = h.load[0].toFixed(2); }
+  for (const k in hist) if (hist[k].length > 60) hist[k].shift();
+  spark("sCpu", hist.cpu, 100, "#62e3ff"); spark("sMem", hist.mem, 100, "#4d8dff"); spark("sLoad", hist.load, Math.max(4, ...hist.load), "#3ef0a0");
+  if (h.disk) $("vDisk").textContent = `${Math.round(100 * h.disk.used / h.disk.total)}%`;
+  $("vCost").textContent = h.boot_cost_usd != null ? `$${h.boot_cost_usd.toFixed(2)}` : "–";
+  $("vCodex").innerHTML = d.codex?.logged_in ? `<span style="color:#3ef0a0">online</span>` : `<span style="color:#ffb648">signed out</span>`;
+}
+function sideStats(d) {
+  const r = d.release || {}, a = r.agent_study || {}, hb = (d.harbor || [])[0];
+  $("relTag").textContent = r.harbor_version ? `harbor ${r.harbor_version}` : "";
+  const cells = [[(r.tasks || []).length, "tasks"], [r.harbor_trials ?? "–", "Harbor trials"], [r.final_observations ?? "–", "observations"],
+    [r.fault_variants ?? "–", "fault variants"], [a.trials ? `${a.solved}/${a.trials}` : "–", "agent trials solved"],
+    [hb ? `${hb.nop_ok + hb.oracle_ok}/${hb.tasks * 2}` : "–", hb ? `latest check · ${hb.directory}` : "latest check"]];
+  $("stats").innerHTML = cells.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+}
+function campaignList(d) {
+  const camps = [...d.campaigns].sort((a, b) => String(a.started_at || a.updated).localeCompare(String(b.started_at || b.updated)));
+  $("campCount").textContent = camps.length;
+  $("camps").innerHTML = camps.map(c => {
+    const n = s => c.tasks.filter(t => t.status === s).length;
+    const chips = [[n("accepted"), "accepted", "good"], [n("needs_review"), "review", "warn"], [n("rejected"), "rejected", "bad"]]
+      .filter(x => x[0]).map(([v, l, cls]) => `<span class="chip ${cls}">${v} ${l}</span>`).join("");
+    return `<button type="button" class="camp" data-dir="${esc(c.directory)}"><span class="n">${esc(c.directory)}<span>${c.model_calls}/${c.max_calls ?? "?"} calls</span></span>
+      <span class="chips">${chips}${c.harbor === "passed" ? `<span class="chip cyan">harbor ✓</span>` : ""}</span></button>`;
   }).join("");
+  markCampaign(currentCamp);
 }
-
-function studies(s) {
-  const st = s.studies;
-  if (!st.rows.length && !st.running.length) { $("studies").innerHTML = `<p class="empty">No agent studies yet. Run <code>scripts/agent_study.py</code>.</p>`; return; }
-  const running = st.running.map(r => `<tr><td>${esc(r.study)}</td><td colspan="2">${pill("running", "run")}</td><td class="num">${r.rewards} scored</td><td></td></tr>`).join("");
-  $("studies").innerHTML = `<div class="scroll"><table><thead><tr><th>Study</th><th>Task</th><th>Solved</th><th>Mean reward</th><th>Model</th></tr></thead><tbody>${running}` +
-    st.rows.map(r => `<tr><td>${esc(r.study)}</td><td><code>${esc(r.task)}</code></td><td>${pill(r.solved + "/" + r.scored, r.solved === r.scored && r.scored ? "good" : r.solved ? "warn" : "bad")}</td><td class="num">${r.mean_reward == null ? "—" : r.mean_reward.toFixed(2)}</td><td class="mono">${esc(r.agent)} · ${esc(r.model)}</td></tr>`).join("") +
-    `</tbody></table></div>`;
+function markCampaign(c) {
+  document.querySelectorAll(".camp").forEach(b => {
+    const on = !!c && b.dataset.dir === c.directory; b.setAttribute("aria-current", on);
+    if (on) b.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  });
 }
-
-function release(s) {
-  const r = s.release;
-  if (!r.tasks.length) { $("release").innerHTML = `<p class="empty">No release summary found.</p>`; return; }
-  const study = r.agent_study ? `${r.agent_study.solved}/${r.agent_study.trials} solved (${esc(r.agent_study.model)})` : "—";
-  $("release").innerHTML = `<div class="pad"><dl class="kv">
-    <dt>Tasks</dt><dd><b>${r.tasks.length}</b></dd>
-    <dt>Harbor</dt><dd>${esc(r.harbor_version)} · ${r.harbor_trials} trials</dd>
-    <dt>Observations</dt><dd>${r.final_observations}</dd>
-    <dt>Fault variants</dt><dd>${r.fault_variants} caught</dd>
-    <dt>Agent study</dt><dd>${study}</dd>
-    <dt>Base commit</dt><dd><code>${esc((r.base_commit || "").slice(0, 12))}</code></dd></dl>
-    <div class="tasks">${r.tasks.map(t => `<div class="task"><code>${esc(t.task_id)}</code><span class="mono" style="color:var(--muted)">${t.fail_to_pass} F2P</span><span class="mono" style="color:var(--muted)">${t.pass_to_pass} P2P</span></div>`).join("")}</div></div>`;
-}
-
-function harbor(s) {
-  if (!s.harbor.length) { $("harbor").innerHTML = `<p class="empty">No Harbor checks yet.</p>`; return; }
-  $("harbor").innerHTML = `<div class="scroll"><table><thead><tr><th>Run</th><th>Status</th><th>nop</th><th>oracle</th><th>When</th></tr></thead><tbody>` +
-    s.harbor.map(h => `<tr><td><code>${esc(h.directory)}</code></td><td>${pill(h.status, tone(h.status))}</td><td class="num">${h.nop_ok}/${h.tasks}</td><td class="num">${h.oracle_ok}/${h.tasks}</td><td class="mono">${ago(h.updated)}</td></tr>`).join("") + `</tbody></table></div>`;
-}
-
-function procs(s) {
-  if (!s.processes.length) { $("procs").innerHTML = `<p class="empty">Idle. No factory, Harbor or agent processes running.</p>`; return; }
-  $("procs").innerHTML = `<div class="scroll"><table><thead><tr><th>PID</th><th>Age</th><th>CPU</th><th>Command</th></tr></thead><tbody>` +
-    s.processes.map(p => `<tr><td class="mono">${p.pid}</td><td class="mono">${dur(p.seconds)}</td><td class="num">${p.cpu.toFixed(0)}%</td><td class="cmd mono">${esc(p.command)}</td></tr>`).join("") + `</tbody></table></div>`;
-}
-
-function containers(s) {
-  const c = s.containers;
-  $("images").textContent = c.images + " images on disk";
-  if (!c.running.length) { $("containers").innerHTML = `<p class="empty">No containers running.</p>`; return; }
-  $("containers").innerHTML = `<div class="scroll"><table><thead><tr><th>Name</th><th>CPU</th><th>Memory</th><th>Up</th></tr></thead><tbody>` +
-    c.running.map(r => `<tr><td class="mono cmd">${esc(r.name)}</td><td class="num">${esc(r.cpu || "—")}</td><td class="mono">${esc(r.mem || "—")}</td><td class="mono">${esc(r.running_for)}</td></tr>`).join("") + `</tbody></table></div>`;
-}
-
-function logs(s) {
-  if (!s.logs.length) return;
-  if (!selectedLog || !s.logs.find(l => l.name === selectedLog)) selectedLog = s.logs[0].name;
-  $("logbar").innerHTML = s.logs.map(l => `<button type="button" data-log="${esc(l.name)}" aria-pressed="${l.name === selectedLog}">${esc(l.name.replace(/\.log$/, ""))} · ${ago(l.updated)}</button>`).join("");
-  const pre = $("log"), atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8;
-  pre.textContent = s.logs.find(l => l.name === selectedLog).lines.join("\n");
+let selectedLog = null;
+function logs(d) {
+  const sel = $("logSel"), list = d.logs || [];
+  if (!list.length) return;
+  if (!selectedLog || !list.some(l => l.name === selectedLog)) selectedLog = list[0].name;
+  const opts = list.map(l => `<option value="${esc(l.name)}"${l.name === selectedLog ? " selected" : ""}>${esc(l.name)}</option>`).join("");
+  if (sel.innerHTML !== opts) sel.innerHTML = opts;
+  const pre = $("logText"), atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 8;
+  pre.textContent = list.find(l => l.name === selectedLog).lines.join("\n");
   if (atBottom) pre.scrollTop = pre.scrollHeight;
 }
-
-$("logbar").addEventListener("click", e => { const b = e.target.closest("button[data-log]"); if (b) { selectedLog = b.dataset.log; tick(true); } });
-$("pause").addEventListener("click", e => { paused = !paused; e.target.textContent = paused ? "Resume" : "Pause"; e.target.setAttribute("aria-pressed", paused); });
-$("theme").addEventListener("click", () => {
-  const root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)").matches;
-  const cur = root.dataset.theme || (dark ? "dark" : "light");
-  root.dataset.theme = cur === "dark" ? "light" : "dark";
-  try { localStorage.setItem("mc-theme", root.dataset.theme); } catch (_) {}
-});
-try { const t = localStorage.getItem("mc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
-
-async function tick(force) {
-  if (paused && !force) return;
-  try {
-    const s = window.MC_SNAPSHOT || await (await fetch("api/state", {cache: "no-store"})).json();
-    lastOk = Date.now();
-    $("title").textContent = "Mission control · " + s.host.hostname;
-    vitals(s); campaigns(s); studies(s); release(s); harbor(s); procs(s); containers(s); logs(s);
-    const errs = Object.entries(s.errors || {});
-    $("errors").hidden = !errs.length;
-    $("errors").innerHTML = errs.map(([k, v]) => `<div>${pill(k, "bad")} <span class="mono">${esc(v)}</span></div>`).join("");
-  } catch (e) { /* the stale indicator below reports it */ }
-  const stale = Date.now() - lastOk > 15000;
-  $("dot").classList.toggle("stale", stale);
-  $("updated").textContent = lastOk ? (stale ? "connection lost · last " : "live · ") + new Date(lastOk).toLocaleTimeString() : "connecting…";
-}
-if (window.MC_SNAPSHOT) {
-  tick(true).then(() => {
-    $("dot").classList.add("stale"); $("pause").hidden = true;
-    $("updated").textContent = "snapshot · " + new Date(window.MC_SNAPSHOT.time * 1000).toLocaleString();
+function buildTrack() {
+  const tr = $("track"); tr.querySelectorAll(".seg").forEach(s => s.remove());
+  const groups = []; EVENTS.forEach((e, i) => { if (e.kind === "start" || e.kind === "release") groups.push({ i, e, w: 0 }); if (groups.length) groups.at(-1).w += DUR[e.kind]; });
+  groups.forEach(g => {
+    const s = document.createElement("div"); const c = g.e.c;
+    s.className = "seg " + (g.e.kind === "release" ? "release" : c.tasks.some(t => t.status === "accepted") ? "good" : "warn");
+    s.style.flex = String(g.w); s.dataset.i = g.i; s.title = g.e.kind === "release" ? "Release" : c.directory;
+    tr.insertBefore(s, $("head"));
   });
-} else { tick(true); setInterval(tick, 5000); }
-</script></body></html>
+}
+function drawHead() {
+  if (!EVENTS.length) return;
+  let total = 0, upto = 0; EVENTS.forEach((e, i) => { const d = DUR[e.kind]; if (i < PB.i) upto += d; total += d; });
+  upto += Math.min(PB.t, DUR[EVENTS[Math.max(0, PB.i)].kind]);
+  $("head").style.left = `calc(${(100 * upto / total).toFixed(2)}% - 1px)`;
+  const cur = EVENTS[PB.i]; document.querySelectorAll(".seg").forEach(s => {
+    const gi = +s.dataset.i; const next = [...document.querySelectorAll(".seg")].map(x => +x.dataset.i).filter(x => x > gi)[0] ?? Infinity;
+    s.classList.toggle("on", PB.i >= gi && PB.i < next);
+  });
+}
+function syncButtons() {
+  $("playBtn").textContent = PB.playing ? "Pause" : (PB.done ? "Replay" : "Play");
+  $("speedBtn").textContent = PB.speed + "×";
+  $("mode").textContent = PB.live ? "live" : SNAP ? "snapshot replay" : (RUNNING ? "replay · campaign running" : "replay");
+  $("dot").className = "dot" + (PB.live ? "" : " replay");
+  $("liveBtn").hidden = !RUNNING || PB.live;
+}
+$("playBtn").onclick = () => { if (PB.done) { PB.done = false; PB.playing = true; seek(0); } else PB.playing = !PB.playing; PB.live = false; syncButtons(); };
+$("speedBtn").onclick = () => { PB.speed = PB.speed === 1 ? 2 : PB.speed === 2 ? 4 : 1; syncButtons(); };
+$("prevBtn").onclick = () => { PB.live = false; PB.done = false; seek(PB.i - 1); syncButtons(); };
+$("nextBtn").onclick = () => { PB.live = false; PB.done = false; seek(PB.i + 1); syncButtons(); };
+$("replayBtn").onclick = () => { PB.live = false; PB.done = false; PB.playing = true; seek(0); syncButtons(); };
+$("liveBtn").onclick = () => followLive();
+$("cinemaBtn").onclick = () => toggleCinema();
+$("logsBtn").onclick = () => $("logs").classList.toggle("open");
+$("panelsBtn").onclick = () => { $("side").classList.toggle("open"); document.body.classList.toggle("panels"); };
+$("logSel").onchange = e => { selectedLog = e.target.value; if (DATA) logs(DATA); };
+$("camps").onclick = e => { const b = e.target.closest(".camp"); if (!b) return;
+  const i = EVENTS.findIndex(ev => ev.kind === "start" && ev.c.directory === b.dataset.dir);
+  if (i >= 0) { PB.live = false; PB.done = false; PB.playing = true; seek(i); syncButtons(); } };
+$("track").onclick = e => {
+  const seg = e.target.closest(".seg"); if (!seg) return; PB.live = false; PB.done = false; PB.playing = true; seek(+seg.dataset.i); syncButtons(); };
+$("track").onkeydown = e => { if (e.key === "ArrowRight") $("nextBtn").click(); if (e.key === "ArrowLeft") $("prevBtn").click(); };
+function toggleCinema(force) {
+  const on = force ?? !document.body.classList.contains("cinema");
+  document.body.classList.toggle("cinema", on); controls.autoRotate = on && !REDUCED;
+  $("cinemaBtn").textContent = on ? "Exit cinema" : "Cinema"; viewOffset();
+}
+addEventListener("keydown", e => {
+  if (e.target.closest("select")) return;
+  if (e.key === "c" || e.key === "C") toggleCinema();
+  else if (e.key === "Escape") toggleCinema(false);
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); $("playBtn").click(); }
+});
+function followLive() {
+  const i = EVENTS.findIndex(ev => ev.kind === "start" && RUNNING && ev.c.directory === RUNNING.directory);
+  if (i < 0) return; PB.live = true; PB.playing = true; PB.done = false; seek(i); syncButtons();
+}
+
+/* ------------------------------------------------------------------ hover tips */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+renderer.domElement.addEventListener("pointermove", e => {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables, false).find(h => h.object.userData.tip || h.object.userData.name);
+  const tip = $("tip");
+  if (!hit) { tip.hidden = true; renderer.domElement.style.cursor = ""; return; }
+  const u = hit.object.userData, t = u.tip || {};
+  tip.innerHTML = `<b>${esc(t.name || u.name)}</b><span>${esc(t.tip || t.sub || u.state || "")}</span>`;
+  tip.hidden = false; renderer.domElement.style.cursor = "help";
+  tip.style.left = Math.min(innerWidth - 310, e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+renderer.domElement.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+
+/* ------------------------------------------------------------------ data loop */
+let lastOk = 0;
+function ingest(d) {
+  const first = !DATA; DATA = d; lastOk = Date.now();
+  RUNNING = runningCampaign(d);
+  vitals(d); sideStats(d); logs(d);
+  const ev = buildEvents(d);
+  const changed = ev.length !== EVENTS.length;
+  if (first || changed) {
+    const prevLen = EVENTS.length; EVENTS = ev; campaignList(d); buildTrack();
+    if (first) { if (RUNNING) followLive(); }
+    else if (PB.live && PB.done && EVENTS.length > prevLen) { PB.done = false; PB.playing = true; begin(prevLen); }
+  }
+  syncButtons();
+}
+async function poll() {
+  try { ingest(await (await fetch("api/state", { cache: "no-store" })).json()); } catch (_) {}
+  const stale = !SNAP && Date.now() - lastOk > 15000;
+  if (stale) { $("dot").className = "dot stale"; $("mode").textContent = "connection lost"; }
+}
+setInterval(() => { $("clock").textContent = SNAP ? new Date(SNAP.time * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+  : new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }, 1000);
+if (SNAP) ingest(SNAP); else { poll(); setInterval(poll, 5000); }
+
+/* ------------------------------------------------------------------ frame loop */
+const clock = new THREE.Clock(); let introT = 0;
+const camStart = camera.position.clone(), camEnd = new THREE.Vector3(37, 29, 37);
+const tmpTarget = new THREE.Vector3();
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime;
+  if (introT < 1) { introT = REDUCED ? 1 : Math.min(1, introT + dt / 4.2); camera.position.lerpVectors(camStart, camEnd, ease(introT)); }
+  else step(dt);
+  drawHead();
+  for (const tw of [...tweens]) { tw.el += dt; if (tw.el < 0) continue; const k = Math.min(1, tw.el / tw.dur); tw.update(k); if (k >= 1) { tweens.splice(tweens.indexOf(tw), 1); tw.done?.(); } }
+  for (const f of flows) for (let i = 0; i < f.count; i++) {
+    const u = (i / f.count + t * f.speed + f.offset) % 1;
+    f.curve.getPointAt(u, dummy.position); dummy.position.y += 0.03;
+    const tan = f.curve.getTangentAt(u); dummy.rotation.set(0, Math.atan2(-tan.z, tan.x), 0);
+    dummy.updateMatrix(); f.dash.setMatrixAt(i, dummy.matrix);
+  }
+  flows.forEach(f => f.dash.instanceMatrix.needsUpdate = true);
+  const pos = seaGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const x = seaBase[i * 3], z = seaBase[i * 3 + 2];
+    pos.array[i * 3 + 1] = Math.sin(x * 1.3 + t * 1.4) * 0.06 + Math.cos(z * 0.9 + t * 1.1) * 0.07; }
+  pos.needsUpdate = true; seaGeo.computeVertexNormals();
+  ship.position.y = -0.42 + Math.sin(t * 1.1) * 0.06; ship.rotation.z = Math.sin(t * 0.8) * 0.018; ship.rotation.x = Math.sin(t * 0.6) * 0.012;
+  shipFlash = Math.max(0, shipFlash - dt * 0.4);
+  windowMat.emissiveIntensity = 1.4 + shipFlash * 2; shipLights[0].emissiveIntensity = 0.6 + shipFlash * 4 + (Math.sin(t * 3) > 0.6 ? 2 : 0);
+  shipLights[1].emissiveIntensity = 0.6 + (Math.sin(t * 3 + 1.5) > 0.6 ? 2 : 0);
+  ST.dock.lamp.material.emissiveIntensity = Math.sin(t * 4) > 0 ? 3 : 0.4;
+  for (const [k, s] of Object.entries(ST)) {
+    hot[k] = Math.max(0, hot[k] - dt * 0.45);
+    s.ringMat.emissiveIntensity = 0.45 + hot[k] * 3 + Math.sin(t * 2 + s.x) * 0.1; s.light.intensity = hot[k] * 14;
+    s.tag.element.classList.toggle("hot", hot[k] > 0.35);
+  }
+  ST.source.spin.rotation.y = t * 0.9; ST.source.spin.position.y = 3.2 + Math.sin(t * 1.6) * 0.12;
+  books.forEach((m, i) => m.emissiveIntensity = 0.45 + hot.source * 2.5 * (0.5 + 0.5 * Math.sin(t * 6 + i)));
+  ST.contract.float.position.y = 1.9 + Math.sin(t * 1.3) * 0.08; ST.contract.float.rotation.y = Math.sin(t * 0.5) * 0.25;
+  ST.contract.float.scale.setScalar(1 + hot.contract * 0.18);
+  diffBars.forEach((m, i) => m.emissiveIntensity = 0.7 + hot.reference * 2.5 * (Math.sin(t * 9 + i * 1.7) > 0 ? 1 : 0.2));
+  tubes.forEach((tb, i) => { tb.liquid.scale.y = tb.level + Math.sin(t * 3 + i) * 0.02; tb.liquid.position.y = 1.02 + 0.3 * tb.liquid.scale.y; tb.mat.emissiveIntensity = 1 + hot.tests * 2; });
+  gateRings.forEach((g, i) => { g.heat = Math.max(0, g.heat - dt * 0.3); g.mat.color.copy(g.color); g.mat.emissive.copy(g.color);
+    g.mat.emissiveIntensity = 0.2 + g.heat * 2.6 + (hot.controls > 0.1 ? 0 : Math.max(0, Math.sin(t * 1.6 - i * 0.5)) * 0.25); });
+  ST.diagnose.sweep.position.y = 0.4 + (Math.sin(t * (1.5 + hot.diagnose * 4)) * 0.5 + 0.5) * 0.85; ST.diagnose.sweep.material.opacity = 0.25 + hot.diagnose * 0.7;
+  antenna.userData.rings.forEach(r => { const k = (t * 0.6 + r.userData.phase) % 1; r.scale.setScalar(1 + k * 3.2); r.material.opacity = (1 - k) * 0.75; });
+  for (const b of [...beams]) { b.age += dt; const k = b.age / b.life;
+    b.curve.getPoint(Math.min(1, k * 1.4), b.spark.position); b.mat.opacity = Math.max(0, 0.95 * (1 - k)); b.spark.material.opacity = Math.max(0, 1 - k);
+    if (k >= 1) { scene.remove(b.tube, b.spark); b.tube.geometry.dispose(); b.mat.dispose(); beams.splice(beams.indexOf(b), 1); } }
+  for (const r of [courier, ...crew]) {
+    const u = r.userData, walking = u.walk > 0;
+    const ph = t * (walking ? 11 : 2) + u.bobPhase;
+    u.legs[0].rotation.x = walking ? Math.sin(ph) * 0.6 : 0; u.legs[1].rotation.x = walking ? -Math.sin(ph) * 0.6 : 0;
+    const busy = r.userData.station ? hot[r.userData.station] : 0;
+    u.arms[0].rotation.x = walking ? -Math.sin(ph) * 0.5 : -busy * (0.8 + Math.sin(t * 10) * 0.4);
+    u.arms[1].rotation.x = walking ? Math.sin(ph) * 0.5 : -busy * (0.8 + Math.cos(t * 10) * 0.4);
+    r.children[0].position.y = 0.62 + (walking ? Math.abs(Math.sin(ph)) * 0.06 : Math.sin(ph) * 0.015);
+  }
+  floaters.forEach((f, i) => { f.position.y = f.userData.y + Math.sin(t * 0.6 + i) * 0.35; f.rotation.y = t * 0.1 + i; });
+  for (const m of cubes.values()) if (m.userData.state === "work") m.rotation.y += dt * 0.8;
+  if (!document.body.classList.contains("cinema")) { tmpTarget.copy(focus); controls.target.lerp(tmpTarget, 0.02); }
+  else controls.target.lerp(tmpTarget.set(0, 0, 0), 0.01);
+  controls.update();
+  composer.render(); labels.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+function viewOffset() { // keep the island centred in the space left of the side panel
+  const shift = innerWidth > 860 && !document.body.classList.contains("cinema") ? Math.min(170, innerWidth * 0.1) : 0;
+  camera.setViewOffset(innerWidth, innerHeight, shift, 0, innerWidth, innerHeight);
+}
+addEventListener("resize", () => {
+  viewOffset();
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight);
+});
+if (innerWidth < 760) { camEnd.set(48, 40, 48); }
+viewOffset(); syncButtons();
+requestAnimationFrame(frame);
+</script>
+</body></html>

@@ -193,6 +193,21 @@ scripts/cloud.sh down                         # stop billing for compute (23:00 
 
 ## Mission control
 
+The main view is a **3D factory floor** (three.js), in the same night-island
+style as Shift & Sip and CrisisCraft. Codex sits on an antenna and beams each
+model call to the station that made it: Contract, Reference, Tests, Gates L0–L8,
+Diagnose. A courier robot carries each task cube between stations. Accepted tasks
+are loaded onto the Harbor ship; the rest go to Needs review or Rejected.
+
+- **Replay** plays every campaign in order from its recorded call sequence,
+  then the final release. Click a campaign or a timeline segment to jump to it.
+  The controls are play/pause, previous/next step (arrow keys) and 1×/2×/4× speed.
+- **Live**: when a campaign is running on the VM, the view follows it as calls
+  arrive ("Follow live").
+- **Cinema** (`C`) hides the panels and slowly orbits the camera, which suits a
+  presentation. Drag to orbit and scroll to zoom. Hover a station or cube for details.
+- **Classic view** (`/classic`) is the original dense board with every panel below.
+
 | Panel | What it shows | Source on the VM |
 | --- | --- | --- |
 | Vitals | CPU, memory and load with live sparklines, disk, work in flight, uptime and estimated cost this boot, Codex login | `/proc`, `codex login status` |

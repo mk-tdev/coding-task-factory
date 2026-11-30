@@ -152,6 +152,8 @@ def campaigns():
                      "model_calls": len(state.get("calls", [])), "max_calls": limits.get("max_model_calls"),
                      "active_task": state.get("active_task"), "deadline_at": state.get("deadline_at"),
                      "harbor": (state.get("harbor") or {}).get("status"), "tasks": tasks,
+                     "started_at": state.get("started_at"), "updated_at": state.get("updated_at"),
+                     "calls_seq": [[c.get("task"), c.get("stage"), c.get("status")] for c in state.get("calls", [])],
                      "updated": state_path.stat().st_mtime})
     rows.sort(key=lambda r: r["updated"], reverse=True)
     return rows
@@ -267,12 +269,26 @@ def snapshot():
 
 # ---------------------------------------------------------------- server
 
+SCENE = Path(__file__).with_name("mission_control_scene.html")
+
+
+def scene_page():
+    """The cinematic 3D view; read per request so edits show up without a restart."""
+    try:
+        return SCENE.read_text()
+    except OSError:
+        return PAGE  # fall back to the classic board
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/state"):
             body = json.dumps(snapshot()).encode()
             content_type = "application/json"
         elif self.path in ("/", "/index.html"):
+            body = scene_page().encode()
+            content_type = "text/html; charset=utf-8"
+        elif self.path in ("/classic", "/classic.html"):
             body = PAGE.encode()
             content_type = "text/html; charset=utf-8"
         else:
@@ -555,9 +571,11 @@ def main():
     PUBLIC = args.public or bool(args.snapshot)
     if args.snapshot:
         data = json.dumps(snapshot()).replace("</", "<\\/")
-        page = PAGE.replace("<script>", f"<script>window.MC_SNAPSHOT = {data};</script>\n<script>", 1)
-        args.snapshot.write_text(page)
-        print(f"wrote {args.snapshot}")
+        inject = f"<script>window.MC_SNAPSHOT = {data};</script>\n<script"
+        classic = args.snapshot.with_name(args.snapshot.stem + "-classic" + args.snapshot.suffix)
+        args.snapshot.write_text(scene_page().replace("<script", inject, 1))
+        classic.write_text(PAGE.replace("<script", inject, 1))
+        print(f"wrote {args.snapshot} and {classic}")
         return
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"mission control on http://{args.host}:{args.port} for {ROOT}", flush=True)
