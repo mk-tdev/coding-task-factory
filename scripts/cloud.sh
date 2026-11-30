@@ -110,19 +110,20 @@ sudo systemctl daemon-reload && sudo systemctl enable --now mission-control && s
       gcloud compute firewall-rules create allow-demo-web --project "$GCP_PROJECT" --allow=tcp:80,tcp:443 \
         --target-tags=demo-web --description="Caddy for the mission control demo" >/dev/null
     gcloud compute instances add-tags "$VM_NAME" "${G[@]}" --tags=demo-web >/dev/null
-    if [[ -z "${DEMO_PASSWORD:-}" ]]; then
+    auth="${DEMO_AUTH:-off}"   # off: open to anyone (read-only, redacted); on: basic auth
+    if [[ "$auth" == on && -z "${DEMO_PASSWORD:-}" ]]; then
       DEMO_USER="${DEMO_USER:-judge}"; DEMO_PASSWORD="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-16)"
       printf '\nDEMO_USER=%s\nDEMO_PASSWORD=%s\n' "$DEMO_USER" "$DEMO_PASSWORD" >> "$ENV_FILE"
     fi
     host="$(demo_host)"
-    printf '%s\n' "$DEMO_PASSWORD" | remote "$VM_USER@$addr" "set -e
+    printf '%s\n' "$( [[ "$auth" == on ]] && echo "${DEMO_PASSWORD:-}" )" | remote "$VM_USER@$addr" "set -e
       read -r pw
       command -v caddy >/dev/null || {
         sudo apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl >/dev/null
         curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
         curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt | sudo tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
         sudo apt-get update -qq && sudo apt-get install -y -qq caddy >/dev/null; }
-      hash=\$(caddy hash-password --plaintext \"\$pw\")
+      hash=\$( [ -n \"\$pw\" ] && caddy hash-password --plaintext \"\$pw\" || true )
       sudo tee /etc/systemd/system/mission-control-public.service >/dev/null <<UNIT
 [Unit]
 Description=Task factory mission control, redacted view for the demo (localhost only)
@@ -140,16 +141,15 @@ WantedBy=multi-user.target
 UNIT
       sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
 $host {
-	basic_auth {
-		$DEMO_USER \$hash
-	}
+	$( [[ "$auth" == on ]] && printf 'basic_auth {\n\t\t%s $hash\n\t}' "$DEMO_USER" )
 	header Cache-Control no-store
 	reverse_proxy 127.0.0.1:$DEMO_PORT
 }
 CADDY
       sudo systemctl daemon-reload && sudo systemctl enable --now mission-control-public >/dev/null 2>&1
       sudo systemctl restart mission-control-public && sudo systemctl reload-or-restart caddy"
-    echo "Live demo: https://$host  (user: $DEMO_USER, password in .env.cloud)" ;;
+    if [[ "$auth" == on ]]; then echo "Live demo: https://$host  (user: $DEMO_USER, password in .env.cloud)"
+    else echo "Live demo: https://$host  (open, no login)"; fi ;;
   snapshot)
     # Refresh the public, static mission control page published on GitHub Pages.
     need_running
@@ -158,7 +158,8 @@ CADDY
     echo "Updated docs/mission-control.html (3D) and docs/mission-control-classic.html. Commit and push to publish it on GitHub Pages." ;;
   demo)
     echo "Static (always on):  https://${PAGES_URL:-<user>.github.io/<repo>}/"
-    echo "Live (while the VM runs): https://$(demo_host)  user: ${DEMO_USER:-judge}  password: ${DEMO_PASSWORD:-<run install-demo>}" ;;
+    if [[ "${DEMO_AUTH:-off}" == on ]]; then echo "Live (while the VM runs): https://$(demo_host)  user: ${DEMO_USER:-judge}  password: ${DEMO_PASSWORD:-<run install-demo>}"
+    else echo "Live (while the VM runs): https://$(demo_host)  (no login)"; fi ;;
   *)
     cat <<'HELP'
 Usage: scripts/cloud.sh COMMAND

@@ -283,7 +283,9 @@ def scene_page():
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/state"):
-            body = json.dumps(snapshot()).encode()
+            # Public demo: everyone shares one snapshot every 3 s, so visitors cannot load the VM.
+            state = cached("public-snapshot", 3, snapshot) if PUBLIC else snapshot()
+            body = json.dumps(state).encode()
             content_type = "application/json"
         elif self.path in ("/", "/index.html"):
             body = scene_page().encode()
