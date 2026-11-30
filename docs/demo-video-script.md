@@ -6,7 +6,7 @@ control as the visual spine, then grounds every claim in real evidence: Harbor
 results, the task files, and the agent study. It replaces the 4:32 terminal
 walkthrough from v0.6.0, which predates the sixth task.
 
-Narration is about 420 words, roughly 140 words per minute. Read it calmly. The
+Narration is about 350 words, roughly 120 words per minute, leaving room for pauses. Read it calmly. The
 visuals carry the energy.
 
 ---
