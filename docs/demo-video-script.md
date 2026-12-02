@@ -23,8 +23,10 @@ visuals carry the energy.
 | Terminal | `cd ~/innodata`, large font (18 pt+), dark theme, clear screen |
 | Recorder | QuickTime or OBS, 1080p 30 fps; record the voice-over separately or live |
 
-Keyboard shortcuts in mission control: `C` toggles cinema mode, `Space`
-plays or pauses, `←` `→` step through events. Drag to orbit, scroll to zoom,
+Keyboard shortcuts in mission control: `C` cinema (letterbox), `H` hide panels,
+`D` director camera on/off, `Space` play/pause, `←` `→` step through events.
+Reload the page right before you hit record to capture the boot sequence
+("ACCESS GRANTED") as your opening shot. Drag to orbit, scroll to zoom,
 hover for details.
 
 ---

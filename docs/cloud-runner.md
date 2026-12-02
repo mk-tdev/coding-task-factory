@@ -204,8 +204,11 @@ are loaded onto the Harbor ship; the rest go to Needs review or Rejected.
   The controls are play/pause, previous/next step (arrow keys) and 1×/2×/4× speed.
 - **Live**: when a campaign is running on the VM, the view follows it as calls
   arrive ("Follow live").
-- **Cinema** (`C`) hides the panels and slowly orbits the camera, which suits a
-  presentation. Drag to orbit and scroll to zoom. Hover a station or cube for details.
+- **Director cam** (`D`, on by default) cuts to whichever station is acting; a
+  target reticle tracks it and the **uplink feed** types each recorded call.
+  Dragging or scrolling takes the camera for 9 seconds.
+- **Cinema** (`C`) letterboxes the view and hides the side rails; `H` hides
+  all panels. A short boot sequence plays on load (any key skips it).
 - **Classic view** (`/classic`) is the original dense board with every panel below.
 
 | Panel | What it shows | Source on the VM |
