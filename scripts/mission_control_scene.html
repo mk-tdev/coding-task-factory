@@ -290,7 +290,7 @@ const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 40
 camera.position.set(70, 52, 70);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.06;
-controls.minDistance = 18; controls.maxDistance = 90; controls.maxPolarAngle = 1.32;
+controls.minDistance = 18; controls.maxDistance = 120; controls.maxPolarAngle = 1.32;
 controls.target.set(0, 0, 0);
 controls.autoRotateSpeed = 0.35;
 
@@ -307,7 +307,7 @@ scene.add(new THREE.HemisphereLight(0x7fb2ff, 0x0a1428, 0.75));
 const moon = new THREE.DirectionalLight(0xc6dcff, 1.5);
 moon.position.set(-18, 30, 14); moon.castShadow = true;
 moon.shadow.mapSize.set(2048, 2048);
-Object.assign(moon.shadow.camera, { left: -26, right: 26, top: 22, bottom: -22, near: 1, far: 90 });
+Object.assign(moon.shadow.camera, { left: -38, right: 38, top: 30, bottom: -30, near: 1, far: 120 });
 moon.shadow.bias = -0.0004;
 scene.add(moon);
 const rim = new THREE.DirectionalLight(0x3f7dff, 0.7); rim.position.set(20, 10, -24); scene.add(rim);
@@ -337,30 +337,30 @@ function label(html, parent, y, cls = "tag") {
 
 /* ------------------------------------------------------------------ island */
 const island = new THREE.Group(); scene.add(island);
-rbox(24, 2.4, 18, M(C.slab, { roughness: 0.7 }), -2, -1.2, 0, island, 0.9);
-const floor = bx(23, 0.06, 17, M(C.floor, { roughness: 0.35, metalness: 0.35 }), -2, 0.03, 0, island);
+rbox(38, 2.4, 24, M(C.slab, { roughness: 0.7 }), -2.5, -1.2, 0.3, island, 1.1);
+const floor = bx(37, 0.06, 23, M(C.floor, { roughness: 0.35, metalness: 0.35 }), -2.5, 0.03, 0.3, island);
 floor.castShadow = false;
 { // floor tiles
   const pts = [];
-  for (let x = -13.5; x <= 9.5; x += 1.5) pts.push(x, 0.07, -8.5, x, 0.07, 8.5);
-  for (let z = -8.5; z <= 8.5; z += 1.5) pts.push(-13.5, 0.07, z, 9.5, 0.07, z);
+  for (let x = -21; x <= 16; x += 1.85) pts.push(x, 0.07, -11.2, x, 0.07, 11.8);
+  for (let z = -11.2; z <= 11.8; z += 1.85) pts.push(-21, 0.07, z, 16, 0.07, z);
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
   island.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x3d6aa8, transparent: true, opacity: 0.22 })));
 }
 const rockMat = M(C.rock, { roughness: 0.95, flatShading: true });
-[[-8, -3.4, -2, 7], [2, -3.8, 2, 6.5], [-3, -5.2, -1, 4.8], [6, -3.2, -4, 4], [-12, -3, 4, 3.6], [-2, -7, 0.5, 2.6]].forEach(([x, y, z, s]) => {
+[[-12, -10.5, -3, 8], [5, -10, 3, 7.5], [-4, -12, -1, 6], [11, -8, -5, 5], [-18, -7.6, 5, 4.6], [-3, -15, 0.5, 3.5]].forEach(([x, y, z, s]) => {
   const r = add(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat), island);
   r.position.set(x, y, z); r.scale.set(1, 0.75, 0.8); r.rotation.set(x, z, y);
 });
 // basin + sea
-rbox(9.5, 1.4, 18, M(C.rock, { roughness: 0.9 }), 14.6, -1.35, 0, island, 0.6);
-const seaGeo = new THREE.PlaneGeometry(9, 17.4, 36, 70); seaGeo.rotateX(-Math.PI / 2);
+rbox(14, 1.4, 24, M(C.rock, { roughness: 0.9 }), 23.3, -1.35, 0.3, island, 0.7);
+const seaGeo = new THREE.PlaneGeometry(13.4, 23.4, 44, 80); seaGeo.rotateX(-Math.PI / 2);
 const sea = add(new THREE.Mesh(seaGeo, new THREE.MeshStandardMaterial({ color: 0x0b3d78, emissive: 0x06224a, emissiveIntensity: 0.6,
   roughness: 0.18, metalness: 0.45, transparent: true, opacity: 0.94 })), island, false);
-sea.position.set(14.6, -0.5, 0);
+sea.position.set(23.3, -0.5, 0.3);
 const seaBase = seaGeo.attributes.position.array.slice();
 // floating rocks
-const floaters = [[-17, 2, -10, 0.9], [20, 3, -9, 0.7], [-16, -1, 10, 0.6], [21, 1, 11, 0.8]].map(([x, y, z, s]) => {
+const floaters = [[-27, 2, -15, 1.2], [33, 3, -14, 0.9], [-25, -1, 15, 0.8], [34, 1, 16, 1.1]].map(([x, y, z, s]) => {
   const r = add(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat)); r.position.set(x, y, z); r.userData.y = y; return r;
 });
 { // stars
@@ -373,12 +373,12 @@ const floaters = [[-17, 2, -10, 0.9], [20, 3, -9, 0.7], [-16, -1, 10, 0.6], [21,
 
 /* ------------------------------------------------------------------ glass hall */
 {
-  const w = 21, h = 4.8, d = 13.4, cx = -3, cz = 0.6;
+  const w = 32, h = 5.2, d = 19.6, cx = -4.6, cz = 1.0;
   const glass = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: 0x8fd8ff, transparent: true,
     opacity: 0.045, roughness: 0.05, metalness: 0.2, side: THREE.DoubleSide, depthWrite: false }));
   glass.position.set(cx, h / 2 + 0.05, cz); scene.add(glass); edges(glass, C.cyan, 0.55);
   const beamMat = M(0x1e3f78, { metalness: 0.6, roughness: 0.35 });
-  for (let i = 0; i < 9; i++) bx(0.16, 0.1, d * 0.5, beamMat, cx - w / 2 + 1.5 + i * 2.3, h + 0.06, cz - d * 0.25);
+  for (let i = 0; i < 13; i++) bx(0.16, 0.1, d * 0.5, beamMat, cx - w / 2 + 1.5 + i * 2.4, h + 0.06, cz - d * 0.25);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const post = bx(0.12, h, 0.12, G(C.cyan, 0.55), cx + sx * w / 2, h / 2 + 0.05, cz + sz * d / 2); post.castShadow = false;
   });
@@ -386,15 +386,15 @@ const floaters = [[-17, 2, -10, 0.9], [20, 3, -9, 0.7], [-16, -1, 10, 0.6], [21,
 
 /* ------------------------------------------------------------------ stations */
 const ST = {
-  source:    { x: -11, z: -3.6, name: "Click 8.5.1", sub: "source · cf19179e", tip: "The real repository at a pinned commit. Proposals must target code that exists here." },
-  contract:  { x: -7,  z: -0.4, name: "Contract", sub: "brief + requirements", tip: "Codex drafts the solver brief and numbered requirements. Contracts are never rewritten automatically." },
-  reference: { x: -3,  z: -3.6, name: "Reference", sub: "patch", tip: "A reference implementation proves the feature is buildable." },
-  tests:     { x: 1,   z: -0.4, name: "Tests", sub: "fail→pass · pass→pass", tip: "Hidden tests: new ones must fail on the base and pass with the patch; existing ones must keep passing." },
-  controls:  { x: 5,   z: -3.6, name: "Gates L0–L8", sub: "fault variants", tip: "Nine acceptance gates, including deliberately broken patches the tests must catch." },
-  diagnose:  { x: 1.8, z: 4.3,  name: "Diagnose", sub: "bounded repair ×2", tip: "Failures are diagnosed; test defects get at most two repairs, contract conflicts go to review." },
-  review:    { x: -3.6, z: 5,   name: "Needs review", sub: "contract conflict", tip: "Stopped for a human: the brief and the tests disagree." },
-  reject:    { x: -8.6, z: 5,   name: "Rejected", sub: "gate failure", tip: "Did not pass the gates within the repair budget." },
-  dock:      { x: 8.4, z: 1.4,  name: "Harbor dock", sub: "nop 0.0 · oracle 1.0", tip: "Harbor 0.25 checks: doing nothing scores 0, the reference scores 1." },
+  source:    { x: -17.5, z: -5.6, name: "Click 8.5.1", sub: "source · cf19179e", tip: "The real repository at a pinned commit. Proposals must target code that exists here." },
+  contract:  { x: -11.5, z: -0.6, name: "Contract", sub: "brief + requirements", tip: "Codex drafts the solver brief and numbered requirements. Contracts are never rewritten automatically." },
+  reference: { x: -5,  z: -5.6, name: "Reference", sub: "patch", tip: "A reference implementation proves the feature is buildable." },
+  tests:     { x: 1.5, z: -0.6, name: "Tests", sub: "fail→pass · pass→pass", tip: "Hidden tests: new ones must fail on the base and pass with the patch; existing ones must keep passing." },
+  controls:  { x: 8,   z: -5.6, name: "Gates L0–L8", sub: "fault variants", tip: "Nine acceptance gates, including deliberately broken patches the tests must catch." },
+  diagnose:  { x: 3,   z: 7,    name: "Diagnose", sub: "bounded repair ×2", tip: "Failures are diagnosed; test defects get at most two repairs, contract conflicts go to review." },
+  review:    { x: -6,  z: 8.2,  name: "Needs review", sub: "contract conflict", tip: "Stopped for a human: the brief and the tests disagree." },
+  reject:    { x: -14, z: 8.2,  name: "Rejected", sub: "gate failure", tip: "Did not pass the gates within the repair budget." },
+  dock:      { x: 13.5, z: 2.2, name: "Harbor dock", sub: "nop 0.0 · oracle 1.0", tip: "Harbor 0.25 checks: doing nothing scores 0, the reference scores 1." },
 };
 const hot = {};      // station heat, 0..1
 const pickables = [];
@@ -488,14 +488,14 @@ const gateRings = [];
   const bin = rbox(2, 0.9, 1.3, M(0x3a2032, { roughness: 0.6 }), 0, 0.5, -0.3, r); edges(bin, C.bad, 0.7);
 }
 // dock, crane and ship
-const ship = new THREE.Group(); ship.position.set(14.6, -0.42, 1.4); scene.add(ship);
+const ship = new THREE.Group(); ship.position.set(23.6, -0.42, 2.2); scene.add(ship);
 { const g = ST.dock.group;
-  bx(4.6, 0.18, 2.2, M(0x5b6f8f, { roughness: 0.8 }), 2.4, -0.02, 0, g);
-  for (let i = 0; i < 4; i++) cyl(0.09, 0.09, 1.2, M(0x3a4660), 0.6 + i * 1.3, -0.55, 1.05, g, 8);
+  bx(7.6, 0.18, 2.2, M(0x5b6f8f, { roughness: 0.8 }), 3.9, -0.02, 0, g);
+  for (let i = 0; i < 6; i++) cyl(0.09, 0.09, 1.2, M(0x3a4660), 0.6 + i * 1.4, -0.55, 1.05, g, 8);
   const tower = bx(0.3, 5.4, 0.3, M(0xf0b84a, { metalness: 0.4 }), 1.2, 2.7, -1.6, g);
-  const arm = bx(5.4, 0.22, 0.22, M(0xf0b84a, { metalness: 0.4 }), 3.6, 5.3, -1.6, g);
+  const arm = bx(9.2, 0.22, 0.22, M(0xf0b84a, { metalness: 0.4 }), 5.5, 5.3, -1.6, g);
   edges(tower, C.cyan, 0.35); edges(arm, C.cyan, 0.35);
-  const lamp = add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), G(C.bad, 3)), g, false); lamp.position.set(6.2, 5.45, -1.6);
+  const lamp = add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), G(C.bad, 3)), g, false); lamp.position.set(10, 5.45, -1.6);
   ST.dock.lamp = lamp;
 }
 const hullMat = M(0xd9e3f2, { roughness: 0.35, metalness: 0.25 });
@@ -514,7 +514,7 @@ const shipSlots = []; for (let layer = 0; layer < 2; layer++) for (let r = 0; r 
   shipSlots.push(new THREE.Vector3(-0.62 + c * 1.24, 1.02 + layer * 0.64, -2.6 + r * 1.35));
 
 // model antenna on the hill (Codex)
-const antenna = new THREE.Group(); antenna.position.set(-1, 0, -7.4); scene.add(antenna);
+const antenna = new THREE.Group(); antenna.position.set(-1.5, 0, -10.2); scene.add(antenna);
 { const hill = add(new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.6, 9), rockMat), antenna); hill.position.y = 0.8;
   const legMat = M(0xdfe8f6, { metalness: 0.5, roughness: 0.3 });
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
@@ -533,22 +533,22 @@ const antenna = new THREE.Group(); antenna.position.set(-1, 0, -7.4); scene.add(
   hit.position.y = 4; hit.userData.tip = { name: "Codex · gpt-5.6-sol", tip: "Every model call beams from here to the station that asked for it." };
   pickables.push(hit);
 }
-const ANT_TOP = new THREE.Vector3(-1, 6.8, -7.4);
+const ANT_TOP = new THREE.Vector3(-1.5, 6.8, -10.2);
 
 /* ------------------------------------------------------------------ conveyor */
 const P3 = (s, y = 0.14) => new THREE.Vector3(s.x, y, s.z);
 const mainCurve = new THREE.CatmullRomCurve3([ST.source, ST.contract, ST.reference, ST.tests, ST.controls, ST.dock].map(s => P3(s)), false, "centripetal");
-const repairCurve = new THREE.CatmullRomCurve3([P3(ST.controls), new THREE.Vector3(5.2, 0.14, 2.5), P3(ST.diagnose), new THREE.Vector3(0.2, 0.14, 1.8), P3(ST.tests)], false, "centripetal");
-const reviewCurve = new THREE.CatmullRomCurve3([P3(ST.diagnose), new THREE.Vector3(-1, 0.14, 5.6), P3(ST.review), new THREE.Vector3(-6, 0.14, 5.6), P3(ST.reject)], false, "centripetal");
+const repairCurve = new THREE.CatmullRomCurve3([P3(ST.controls), new THREE.Vector3(8.4, 0.14, 4), P3(ST.diagnose), new THREE.Vector3(0.4, 0.14, 3), P3(ST.tests)], false, "centripetal");
+const reviewCurve = new THREE.CatmullRomCurve3([P3(ST.diagnose), new THREE.Vector3(-1.5, 0.14, 9.2), P3(ST.review), new THREE.Vector3(-10, 0.14, 9.2), P3(ST.reject)], false, "centripetal");
 const flows = [];
 function flow(curve, color, count, speed, width = 0.05) {
   add(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, width, 6, false), G(color, 0.9, { transparent: true, opacity: 0.55 })), scene, false);
-  const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.04, 0.12), G(color, 2.6), count);
+  const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.05, 0.2), G(color, 2.6), count);
   scene.add(dash); flows.push({ curve, dash, count, speed, offset: Math.random() });
 }
-flow(mainCurve, C.cyan, 90, 0.035, 0.06);
-flow(repairCurve, C.warn, 34, 0.05, 0.035);
-flow(reviewCurve, C.bad, 30, 0.04, 0.03);
+flow(mainCurve, C.cyan, 150, 0.022, 0.12);
+flow(repairCurve, C.warn, 50, 0.035, 0.07);
+flow(reviewCurve, C.bad, 46, 0.03, 0.06);
 const dummy = new THREE.Object3D();
 
 /* ------------------------------------------------------------------ robots */
@@ -601,12 +601,12 @@ function clearCubes() {
 }
 
 /* ------------------------------------------------------------------ atmosphere */
-scene.background.setHex(0x020814); scene.fog.color.setHex(0x020814); scene.fog.near = 55; scene.fog.far = 175;
+scene.background.setHex(0x020814); scene.fog.color.setHex(0x020814); scene.fog.near = 80; scene.fog.far = 230;
 {
   const grid = new THREE.GridHelper(440, 150, 0x1d7fc0, 0x0b3156);
   grid.position.y = -9; grid.material.transparent = true; grid.material.opacity = 0.4; scene.add(grid);
 }
-const laser = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 18.4), G(C.cyan, 3.2, { transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+const laser = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 24), G(C.cyan, 3.2, { transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
 laser.rotation.x = -Math.PI / 2; laser.position.y = 0.16; scene.add(laser);
 const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 44, 8, 1, true), G(C.cyan, 1.6, { transparent: true, opacity: 0.3, depthWrite: false }));
 pillar.position.set(-1, 28.8, -7.4); scene.add(pillar);
@@ -662,12 +662,12 @@ const DUR = { start: 3.0, call: 2.1, settle: 3.0, release: 7 };
 
 /* ------------------------------------------------------------------ cinematic layer */
 // Director camera: every event frames its station; user input pauses it for a few seconds.
-const DIR = { on: true, pause: 0, pos: new THREE.Vector3(27, 21, 29), tgt: new THREE.Vector3(-1, 0, 0) };
+const DIR = { on: true, pause: 0, pos: new THREE.Vector3(34, 30, 40), tgt: new THREE.Vector3(-1, 0, 1) };
 bloom.strength = 0.42; bloom.threshold = 0.85; bloom.radius = 0.45; renderer.toneMappingExposure = 0.88;
 flows.forEach(f => { f.dash.material.emissiveIntensity = 1.5; });
 function shot(x, y, z, dist = 1, side = 1) { DIR.tgt.set(x, y, z); DIR.pos.set(x + 7.2 * dist * side, y + 5.6 * dist, z + 9.6 * dist); }
-const wide = () => { DIR.tgt.set(-0.5, 0, 0.5); DIR.pos.set(25, 19.5, 27); };
-const shipShot = (d = 1) => { DIR.tgt.set(12.5, 1.2, 1.4); DIR.pos.set(12.5 + 8.5 * d, 7.2 * d, 1.4 + 11 * d); };
+const wide = () => { DIR.tgt.set(-1, 0, 1); DIR.pos.set(34, 30, 40); };
+const shipShot = (d = 1) => { DIR.tgt.set(18, 1.2, 2.2); DIR.pos.set(18 + 11 * d, 12 * d, 2.2 + 18 * d); };
 renderer.domElement.addEventListener("pointerdown", () => { DIR.pause = performance.now() + 9000; });
 renderer.domElement.addEventListener("wheel", () => { DIR.pause = performance.now() + 9000; }, { passive: true });
 
@@ -731,7 +731,7 @@ function apply(ev, instant) {
     gateRings.forEach(g => { g.heat = 0; g.color.setHex(C.cyan); });
     tubes.forEach(t => { t.level = 0.35; t.mat.color.setHex(C.cyan); t.mat.emissive.setHex(C.cyan); });
     courierTo("source", D(1.2), instant); heat("source");
-    shot(ST.source.x + 3, 1, ST.source.z + 1.5, 1.7);
+    shot(ST.source.x * 0.5, 0.5, ST.source.z * 0.4 + 1, 2.6);
     $("campChip").textContent = `${pad2(ev.ci + 1)}/${pad2(ev.total)}`; $("callChip").textContent = `0/${ev.c.max_calls ?? "?"}`;
     if (fx) {
       card(`Campaign ${pad2(ev.ci + 1)} / ${pad2(ev.total)}`, ev.c.directory, `${ev.c.tasks.length} task${ev.c.tasks.length === 1 ? "" : "s"} · budget ${ev.c.max_calls ?? "?"} model calls`);
@@ -750,7 +750,7 @@ function apply(ev, instant) {
     const ok = ev.status === "validated", inflight = ev.status === "reserved";
     const [word, wcls] = STATUS_WORD[ev.status] || [String(ev.status).toUpperCase(), "w"];
     $("callChip").textContent = `${ev.n}/${ev.c.max_calls ?? ev.of}`;
-    shot(ST[key].x * 0.8, 1.2, ST[key].z * 0.8, 1.55);
+    shot(ST[key].x * 0.5, 0.6, ST[key].z * 0.4 + 0.8, 2.6);
     if (fx) {
       tween(D(0.7), () => {}, () => {
         beam(P3(ST[key], 0), ok || inflight ? C.cyan : C.warn, 1.7 / Math.sqrt(sp));
@@ -781,14 +781,14 @@ function apply(ev, instant) {
       if (!dest) return;
       if (instant) m.position.copy(dest); else arc(m, dest, D(1.3), st === "accepted" ? 3.4 : 1.6, D(i * 0.25));
     });
-    if (counts.accepted) { shipShot(1.3); courierTo("dock", D(1.1), instant); } else shot(-5, 1, 4, 1.6);
+    if (counts.accepted) { shipShot(1); courierTo("dock", D(1.1), instant); } else shot(-6, 0.6, 5, 2.2);
     if (fx) {
       if (counts.accepted) { heat("dock"); flash("good"); } else if (counts.rejected || counts.needs_review) flash("bad");
       if (ev.c.harbor === "passed") { shipFlash = 1; feed([`[C${pad2(ev.ci + 1)}] `, "k"], ["<< harbor ", "t"], ["nop=0.0 oracle=1.0 PASS", "g"]); }
       const parts = [counts.accepted && `<b style="color:#3ef0a0">${counts.accepted} accepted</b>`, counts.needs_review && `<b style="color:#ffb648">${counts.needs_review} need review</b>`,
         counts.rejected && `<b style="color:#ff3d5f">${counts.rejected} rejected</b>`, counts.other && `${counts.other} unfinished`].filter(Boolean);
       caption(`${ev.c.directory} · ${ev.c.model_calls} model calls used`, `${parts.join(" · ") || "No decisions"}${ev.c.harbor === "passed" ? " · Harbor nop 0.0 / oracle 1.0 ✓" : ""}`);
-      target(counts.accepted ? new THREE.Vector3(12.6, 2.4, 1.4) : P3(counts.needs_review ? ST.review : ST.reject, 1.6),
+      target(counts.accepted ? new THREE.Vector3(23.6, 2.4, 2.2) : P3(counts.needs_review ? ST.review : ST.reject, 1.6),
         counts.accepted ? "good" : "bad", counts.accepted ? `<b>Shipped // Harbor</b>${counts.accepted} accepted task${counts.accepted > 1 ? "s" : ""}${ev.c.harbor === "passed" ? "<br>nop 0.0 · oracle 1.0" : ""}`
           : `<b>Stopped // ${counts.needs_review ? "Needs review" : "Rejected"}</b>${counts.needs_review} review · ${counts.rejected} rejected<br>contract never rewritten`);
     }
@@ -802,7 +802,7 @@ function apply(ev, instant) {
       if (!instant) arc(m, dest, D(1.4), 3.6, D(0.3 + i * 0.3));
       cubes.set(t.task_id, m);
     });
-    showRelease(true); DIR.tgt.set(11.5, 3.4, 1.4); DIR.pos.set(23, 11.5, 17); shipFlash = 1;
+    showRelease(true); DIR.tgt.set(16, 3, 2.2); DIR.pos.set(34, 16, 26); shipFlash = 1;
     $("campChip").textContent = "release"; $("callChip").textContent = String((DATA.campaigns || []).reduce((n, c) => n + (c.calls_seq || []).length, 0));
     if (fx) {
       card("Submission · Harbor " + (r.harbor_version || ""), "Release verified", `${tasks.length} tasks · ${r.harbor_trials} trials · ${r.fault_variants} fault variants`, "good");
@@ -811,7 +811,7 @@ function apply(ev, instant) {
       feed(["[REL] ", "k"], ["== RELEASE VERIFIED ==", "g"]);
       tasks.forEach(t => feed(["      ", ""], ["✓ ", "g"], [t.task_id, ""], [`  f2p=${t.fail_to_pass}`, "k"]));
       feed(["      ", ""], [`harbor ${r.harbor_trials}/${r.harbor_trials} · variants ${r.fault_variants} · codex ${r.agent_study?.solved}/${r.agent_study?.trials}`, "c"]);
-      target(new THREE.Vector3(12.6, 2.6, 1.4), "good", `<b>Release // Harbor ${esc(r.harbor_version || "")}</b>${tasks.length} tasks loaded<br>codex solved ${r.agent_study?.solved}/${r.agent_study?.trials}`);
+      target(new THREE.Vector3(23.6, 2.6, 2.2), "good", `<b>Release // Harbor ${esc(r.harbor_version || "")}</b>${tasks.length} tasks loaded<br>codex solved ${r.agent_study?.solved}/${r.agent_study?.trials}`);
     }
   }
 }
@@ -1070,7 +1070,7 @@ function frame() {
   ST.diagnose.sweep.position.y = 0.4 + (Math.sin(t * (1.5 + hot.diagnose * 4)) * 0.5 + 0.5) * 0.85; ST.diagnose.sweep.material.opacity = 0.25 + hot.diagnose * 0.7;
   antenna.userData.rings.forEach(r => { const k = (t * 0.6 + r.userData.phase) % 1; r.scale.setScalar(1 + k * 3.2); r.material.opacity = (1 - k) * 0.75; });
   pillar.material.opacity = 0.12 + (beams.length ? 0.15 : 0) + Math.sin(t * 3) * 0.03;
-  laser.position.x = -14 + ((t * 0.16) % 1) * 33; laser.material.opacity = 0.2 + Math.sin(t * 7) * 0.06;
+  laser.position.x = -21 + ((t * 0.11) % 1) * 51; laser.position.z = 0.3; laser.material.opacity = 0.2 + Math.sin(t * 7) * 0.06;
   for (const b of [...beams]) { b.age += dt; const k = b.age / b.life;
     b.sparks.forEach((s, j) => { const u = Math.min(1, Math.max(0, k * 1.5 - j * 0.18)); b.curve.getPoint(u, s.position); s.material.opacity = Math.max(0, 1 - k); });
     b.mat.opacity = Math.max(0, 0.95 * (1 - k));
