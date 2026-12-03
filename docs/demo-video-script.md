@@ -24,7 +24,7 @@ shows 16 campaigns with Codex ONLINE.
 | VM is up | `scripts/cloud.sh status` | `RUNNING  IP: 35.197.130.139` (if not: `scripts/cloud.sh up`) |
 | Codex is logged in | `scripts/cloud.sh ssh codex login status` | `Logged in using ChatGPT` |
 | Keep it awake while you record | `scripts/cloud.sh keepawake on` | `Keep-awake ON` (otherwise it sleeps after 30 quiet minutes) |
-| Live view answers | open https://factory-gate-592877787845.asia-southeast1.run.app (or factory.pixeltrendanalytics.com once DNS is live) | boot sequence, then the island; bottom of the left rail shows `CODEX ONLINE` |
+| Live view answers | open https://factory-gate-592877787845.asia-southeast1.run.app | boot sequence, then the island; bottom of the left rail shows `CODEX ONLINE` |
 
 Record from the **public live URL** (the wake gate), not the `localhost:8765`
 tunnel. It is exactly what judges get (no login, redacted paths). The tunnel
@@ -32,7 +32,7 @@ tunnel. It is exactly what judges get (no login, redacted paths). The tunnel
 
 ### 2. Browser tabs, in this order
 
-1. https://factory-gate-592877787845.asia-southeast1.run.app (live mission control; factory.pixeltrendanalytics.com once DNS is live)
+1. https://factory-gate-592877787845.asia-southeast1.run.app (live mission control)
 2. https://mk-tdev.github.io/coding-task-factory/ (landing page)
 3. https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html (evidence dashboard)
 4. Optional: a terminal on the VM, `scripts/cloud.sh ssh`, then `cd ~/innodata`
