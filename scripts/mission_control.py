@@ -221,10 +221,16 @@ def logs():
 
 def codex_status():
     def produce():
-        out = run(["codex", "login", "status"], timeout=6).strip()
+        # codex prints its login status on stderr, and "Not logged in" contains "logged in".
+        try:
+            done = subprocess.run(["codex", "login", "status"], capture_output=True, text=True, timeout=6)
+            out = (done.stdout + done.stderr).strip()
+        except (OSError, subprocess.TimeoutExpired):
+            out = ""
         if not out:
             return {"installed": shutil.which("codex") is not None, "logged_in": False, "detail": "not logged in"}
-        return {"installed": True, "logged_in": "logged in" in out.lower(), "detail": out.splitlines()[0][:120]}
+        first = out.splitlines()[0]
+        return {"installed": True, "logged_in": first.lower().startswith("logged in"), "detail": first[:120]}
     return cached("codex", 60, produce)
 
 
