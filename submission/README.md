@@ -26,7 +26,7 @@ The [private archive](https://github.com/mk-tdev/coding-task-factory-evidence) r
 
 Six feature tasks across four Click subsystems; 114 isolated factory observations; 21 detected fault variants; twelve passing Harbor 0.25.0 nop/oracle trials. 82 logical model calls (38 original, 44 extension) including proposal and rejected attempts. Codex gpt-5.6-sol solved 18/18 agent trials.
 
-The frozen runtime passed **191 tests** in [hosted CI](https://github.com/mk-tdev/coding-task-factory/actions/runs/46257017292), including Docker and real Harbor integration. CI separately revalidates the published five-task collection. Each submitted nop reward is 0 and oracle reward is 1, without exceptions and with separate verifiers. Deliberate diagnostic candidates separately demonstrate 4/9 partial credit, a zero regression veto and a null crash reward.
+The frozen runtime passed **196 tests** in [hosted CI](https://github.com/mk-tdev/coding-task-factory/actions/runs/47117849637), including Docker and real Harbor integration. CI separately revalidates the published six-task collection. Each submitted nop reward is 0 and oracle reward is 1, without exceptions and with separate verifiers. Deliberate diagnostic candidates separately demonstrate 4/9 partial credit, a zero regression veto and a null crash reward.
 
 All tasks start from pristine Click 8.5.1, commit
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause. Native baseline:
