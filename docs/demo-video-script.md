@@ -6,28 +6,63 @@ control as the visual spine, then grounds every claim in real evidence: Harbor
 results, the task files, and the agent study. It replaces the 4:32 terminal
 walkthrough from v0.6.0, which predates the sixth task.
 
-Narration is about 350 words, roughly 120 words per minute, leaving room for pauses. Read it calmly. The
-visuals carry the energy.
+Narration is about 360 words, roughly 120 words per minute, leaving room for
+pauses. Read it calmly. The visuals carry the energy.
+
+Last checked 2026-12-03: CI green (196 tests, release audit, Harbor 0.25 on all
+six tasks), every public link returns 200, the live view has no console errors and
+shows 16 campaigns with Codex ONLINE.
 
 ---
 
 ## Before you record (10 minutes)
 
-| Step | Command or action |
-| --- | --- |
-| Start the VM | `scripts/cloud.sh up` |
-| Open mission control | `scripts/cloud.sh dash`, then go to http://localhost:8765 |
-| Pre-open tabs, in order | 1. mission control · 2. https://mk-tdev.github.io/coding-task-factory/ · 3. `docs/dashboard.html` (Pages) · 4. a terminal on the VM: `scripts/cloud.sh ssh` |
-| Browser | Full screen (`⌃⌘F`), 1920×1080, bookmarks bar hidden, zoom 100% |
-| Mission control | Click **Pause**, set speed to **4×**, scroll the campaign list to `click-extension-revised` |
-| Terminal | `cd ~/innodata`, large font (18 pt+), dark theme, clear screen |
-| Recorder | QuickTime or OBS, 1080p 30 fps; record the voice-over separately or live |
+### 1. Cloud runner
 
-Keyboard shortcuts in mission control: `C` cinema (letterbox), `H` hide panels,
-`D` director camera on/off, `Space` play/pause, `←` `→` step through events.
+| Check | Command | Expect |
+| --- | --- | --- |
+| VM is up | `scripts/cloud.sh status` | `RUNNING  IP: 35.197.130.139` (if not: `scripts/cloud.sh up`) |
+| Codex is logged in | `scripts/cloud.sh ssh codex login status` | `Logged in using ChatGPT` |
+| Live view answers | open https://35-197-130-139.sslip.io | boot sequence, then the island; bottom of the left rail shows `CODEX ONLINE` |
+
+Record from the **public live URL**, not the `localhost:8765` tunnel. It is
+exactly what judges get (no login, redacted paths), and it needs no tunnel. The
+tunnel (`scripts/cloud.sh dash`) is only a fallback if the public URL is down.
+
+### 2. Browser tabs, in this order
+
+1. https://35-197-130-139.sslip.io (live mission control)
+2. https://mk-tdev.github.io/coding-task-factory/ (landing page)
+3. https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html (evidence dashboard)
+4. Optional: a terminal on the VM, `scripts/cloud.sh ssh`, then `cd ~/innodata`
+
+### 3. Screen and recorder
+
+| Item | Setting |
+| --- | --- |
+| Browser | Full screen (`⌃⌘F`), 1920×1080, bookmarks bar hidden, zoom 100% |
+| Terminal | Large font (18 pt+), dark theme, clear screen |
+| Recorder | QuickTime or OBS, 1080p 30 fps; record the voice-over separately or live |
+| Notifications | macOS Focus on, so no banners appear on screen |
+
+### 4. Mission control controls
+
+The replay **auto-plays from the first campaign at 2×** when the page loads.
+
+| Action | How |
+| --- | --- |
+| Play / pause | `Space` or the **Pause** button |
+| Speed | the **2×** button cycles 1× → 2× → 4× (click once for 4×) |
+| Step through events | `←` `→` |
+| Jump to a campaign | click it in the **Campaign ledger** (right rail) |
+| Jump to a phase | click a segment on the timeline track at the bottom; the last one is **Release** |
+| Cinema (letterbox, panels hidden) | `C`; `Esc` exits |
+| Hide panels only | `H` |
+| Director camera on / off | `D` (dragging or scrolling pauses it for 9 s) |
+| Orbit / zoom / details | drag, scroll, hover |
+
 Reload the page right before you hit record to capture the boot sequence
-("ACCESS GRANTED") as your opening shot. Drag to orbit, scroll to zoom,
-hover for details.
+("ACCESS GRANTED") as your opening shot.
 
 ---
 
@@ -35,8 +70,8 @@ hover for details.
 
 ### 0:00–0:15 · Hook (15 s)
 
-**Screen:** Mission control in **Cinema** mode (`C`), slowly orbiting the night
-island. Codex beams arc across the factory.
+**Screen:** Reload, let the boot sequence play, then press `C` for Cinema. The
+director camera orbits the night island while Codex beams arc across the factory.
 
 **Say:**
 > "This is a factory that turns a real open-source repository into verified
@@ -45,8 +80,9 @@ island. Codex beams arc across the factory.
 
 ### 0:15–0:35 · The problem (20 s)
 
-**Screen:** Exit cinema (`C`). Slowly hover the stations from left to right:
-Click 8.5.1 → Contract → Reference → Tests → Gates → Harbor dock.
+**Screen:** `Esc` to leave cinema. Press `D` to stop the director camera, then
+slowly hover the stations from left to right: Click 8.5.1 → Contract → Reference
+→ Tests → Gates → Harbor dock.
 
 **Say:**
 > "Hand-writing benchmark tasks is slow, and a task can look right while its
@@ -56,11 +92,12 @@ Click 8.5.1 → Contract → Reference → Tests → Gates → Harbor dock.
 
 ### 0:35–1:10 · Watch one campaign build a task (35 s)
 
-**Screen:** Click `click-extension-revised` in the campaign list, then press
-**Play** at 4×. Let it run: beams from the Codex antenna to Contract, Reference,
-Tests and Gates, then a Diagnose call and a repaired test. The cube for
-`help-formatter-tables` flies to the ship; `bounded-verbosity-option` drops
-into Rejected.
+**Screen:** Press `D` to turn the director camera back on. Click
+`click-extension-revised` in the campaign ledger, click the speed button until it
+reads **4×**, and let it run: beams from the Codex antenna to Contract,
+Reference, Tests and Gates, then a Diagnose call and a repaired test. The cube for
+`help-formatter-tables` flies to the ship; `bounded-verbosity-option` drops into
+Rejected.
 
 **Say:**
 > "This is a replay from the recorded model-call log. Each beam is one Codex
@@ -81,12 +118,20 @@ amber cubes on the **Needs review** shelf to show the tooltip reasons.
 > contract. In this extension round only one of three proposals became a task,
 > and every rejected attempt is published."
 
+**Alternative (fresher example, same length):** click `click-utils-trial` (4/12 calls), the
+cloud run from 3 December, and step to the end, where the cube drops into
+Rejected. Say instead:
+> "Refusing bad work is the point. In this run on our cloud VM, Codex wrote a
+> test that blocked file access for the whole test process, which crashed the
+> test runner itself. The gates caught it on the first check and rejected the
+> task rather than shipping a fragile test. Every rejected attempt is published."
+
 ### 1:35–2:05 · Proof: Harbor and the tasks (30 s)
 
 **Screen:** Click the last timeline segment (**Release**). The six containers
-load onto the ship and the hologram lists the tasks. Cut to the **evidence
-dashboard** tab: scroll the task matrix, then open one task's
-`instruction.md` and `reference.patch`.
+load onto the ship and the hologram lists the tasks. Switch to the **evidence
+dashboard** tab: scroll the collection table (gates 9/9, nop 0.0, oracle 1.0,
+Codex 3/3 per task), then open one task's `instruction.md` and `reference.patch`.
 
 **Say:**
 > "The result: six feature tasks across four Click subsystems. Each is a
@@ -109,13 +154,17 @@ Optional cutaway: the terminal on the VM showing
 
 ### 2:30–2:48 · Running in the cloud (18 s)
 
-**Screen:** Back to mission control. Point at the vitals panel: CPU, memory,
-cost this boot. Then show the landing page tab with the **live · open** card.
+**Screen:** Back to mission control. Point at the vitals panel at the bottom of the
+left rail: CPU, memory, boot cost, `CODEX ONLINE`. Then show the landing page tab
+with the **live · open** card.
 
 **Say:**
-> "Heavy runs happen on a Google Cloud VM that stops itself every night.
-> Mission control is live and read-only for judges, and the full replay is on
-> GitHub Pages even when the VM is off."
+> "Heavy runs happen on a Google Cloud VM that starts on demand and shuts itself
+> down every night. Mission control is live and open for judges, and the full
+> replay is on GitHub Pages even when the VM is off."
+
+The nightly shutdown is switched **off** while you record. Turn it back on
+before publishing the video (see "After recording") so this line stays true.
 
 ### 2:48–3:00 · Close (12 s)
 
@@ -132,17 +181,19 @@ cost this boot. Then show the landing page tab with the **live · open** card.
 - The 3D view **replays recorded campaigns**. Call order, stage, status and
   outcomes come from `artifacts/*/state.json`, but the timing is compressed.
   Say "replay" once, as in the 0:35 line. Don't call it a live run unless
-  "Follow live" is actually active.
+  **Follow live** is showing and active (it appears only while a campaign runs).
 - Harbor, fault-variant and agent numbers come from
   `submission/release/evidence/summary.json`. Don't round them.
+- `click-utils-trial` is a real rejection, not a staged one. Don't imply it
+  shipped or that it is one of the six tasks.
 - If you show the terminal, show real output. If you speed it up, label it
   ("sped up ×8").
 
 ## Optional: a live segment instead of 2:05–2:30
 
-If you want the pipeline visibly running, start this before recording and cut
-to it. It needs no model calls and about 5–8 minutes on the VM, so record and
-time-lapse it:
+Pick one. Start it before recording, then cut to it.
+
+**A. Harbor re-verification (no model calls, about 5–8 minutes).** Time-lapse it.
 
 ```bash
 scripts/cloud.sh job verify 'uv run task-factory verify-package \
@@ -150,12 +201,45 @@ scripts/cloud.sh job verify 'uv run task-factory verify-package \
   --harbor .harbor025-venv/bin/harbor'
 ```
 
-Mission control's **Logs** panel and the Harbor check in the side panel update
+Mission control's **Logs** panel (Raw log toggle) and the Harbor reading update
 while it runs.
+
+**B. A live Codex campaign (uses your ChatGPT plan, at most 12 calls, about 3–6
+minutes).** This shows real beams arriving as Codex works; mission control
+switches to **Follow live** automatically. Edit the brief in
+`configs/campaign-click-utils-trial.json` first (drop the "must not touch the
+filesystem" sentence that caused the last rejection), then:
+
+```bash
+scripts/cloud.sh sync
+scripts/cloud.sh job utils-live 'uv run python scripts/record_campaign.py \
+  --manifest configs/campaign-click-utils-trial.json \
+  --destination artifacts/click-utils-live --harbor .harbor025-venv/bin/harbor \
+  --recording artifacts/click-utils-live.cast'
+```
+
+The outcome is not guaranteed: it may ship or be rejected. Both make a good
+segment, so narrate whatever happens. Say "live" only for this footage.
+
+## Troubleshooting while recording
+
+| Symptom | Fix |
+| --- | --- |
+| Live URL doesn't load | `scripts/cloud.sh status`; if stopped, `scripts/cloud.sh up` and wait 1 minute |
+| Black canvas or frozen scene | hard reload (`⌘⇧R`); the 3D libraries load from jsdelivr |
+| Left rail shows `CODEX OFFLINE` | `scripts/cloud.sh ssh codex login status`; the reading refreshes within a minute of logging in |
+| Camera keeps moving while you hover | press `D` to turn the director camera off |
+| Panels cover the scene | `H` hides them, `C` for full cinema |
+| Public URL down for good | `scripts/cloud.sh dash`, then record http://localhost:8765 (same view) |
 
 ## After recording
 
 1. Export MP4 (H.264, 1080p) and keep it under the upload limit.
 2. Upload it as a release asset or as an unlisted YouTube video, and put the link
-   in `submission/demo/README.md` and the slides' results page.
-3. Stop the VM: `scripts/cloud.sh down`.
+   in `submission/demo/README.md` and the slides' results page. Your local
+   `.gitignore` currently ignores `submission/`; use `git add -f` for that README
+   or remove the line.
+3. Turn the nightly shutdown back on: `scripts/cloud.sh autostop` (stops daily at
+   23:00 Singapore time, never auto-starts).
+4. When you no longer need the live link: `scripts/cloud.sh down`. The GitHub
+   Pages snapshot stays up.
