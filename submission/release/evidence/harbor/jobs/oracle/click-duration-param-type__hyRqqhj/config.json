@@ -1,0 +1,9 @@
+{
+    "task": {
+        "path": "/Users/mk/workspace/hackathon/innodata/artifacts/staging-tasks/click-duration-param-type",
+        "source": "staging-tasks"
+    },
+    "trial_name": "click-duration-param-type__hyRqqhj",
+    "trials_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/combined-harbor/jobs/oracle",
+    "job_id": "2fa90b7e-20f1-4271-805a-546eec0de024"
+}

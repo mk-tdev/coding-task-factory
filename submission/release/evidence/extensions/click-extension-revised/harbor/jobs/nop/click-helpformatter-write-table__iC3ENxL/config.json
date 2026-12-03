@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/packages/click-helpformatter-write-table",
+        "source": "packages"
+    },
+    "trial_name": "click-helpformatter-write-table__iC3ENxL",
+    "trials_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/jobs/nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "3cc14f95-2785-4798-adb4-85ad842ecc74"
+}

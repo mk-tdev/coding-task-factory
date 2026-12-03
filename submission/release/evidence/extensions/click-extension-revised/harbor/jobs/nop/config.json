@@ -1,0 +1,15 @@
+{
+    "job_name": "nop",
+    "jobs_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/harbor/jobs",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "datasets": [
+        {
+            "path": "/Users/mk/workspace/hackathon/innodata/artifacts/click-extension-revised/packages"
+        }
+    ]
+}

@@ -1,0 +1,130 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.25s
+FFFFFFFFF...F                                                            [100%]
+=================================== FAILURES ===================================
+__________________ test_write_table_api_and_string_conversion __________________
+/tests/feature_checks.py:40: in test_write_table_api_and_string_conversion
+    _write_table(formatter, (item for item in (header, 2)), [(body, None)])
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+_____________________ test_write_table_one_shot_iterables ______________________
+/tests/feature_checks.py:54: in test_write_table_one_shot_iterables
+    _write_table(formatter, headers, rows)
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+___________________ test_write_table_rejects_mismatched_row ____________________
+/tests/feature_checks.py:71: in test_write_table_rejects_mismatched_row
+    _write_table(formatter, ["A", "B"], rows)
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+________________________ test_write_table_empty_headers ________________________
+/tests/feature_checks.py:91: in test_write_table_empty_headers
+    _write_table(formatter, iter(()), UnconsumableRows())
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+____________________ test_write_table_headers_without_rows _____________________
+/tests/feature_checks.py:99: in test_write_table_headers_without_rows
+    _write_table(formatter, ["Name", "Description"], iter(()))
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+_______________________ test_write_table_ansi_alignment ________________________
+/tests/feature_checks.py:110: in test_write_table_ansi_alignment
+    _write_table(
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+_______________________ test_write_table_column_spacing ________________________
+/tests/feature_checks.py:123: in test_write_table_column_spacing
+    _write_table(zero, ["A", "B"], [["xx", "y"]], col_spacing=0)
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+______________________ test_write_table_wraps_last_column ______________________
+/tests/feature_checks.py:141: in test_write_table_wraps_last_column
+    _write_table(
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+________________________ test_write_table_single_column ________________________
+/tests/feature_checks.py:160: in test_write_table_single_column
+    _write_table(formatter, ["Head"], [["alpha beta"]])
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+___________________ test_write_table_subclass_write_override ___________________
+/tests/feature_checks.py:220: in test_write_table_subclass_write_override
+    _write_table(formatter, ["A", "B"], [["x", "y"]])
+/tests/feature_checks.py:9: in _write_table
+    assert callable(method), "HelpFormatter.write_table must be a public callable"
+E   AssertionError: HelpFormatter.write_table must be a public callable
+E   assert False
+E    +  where False = callable(None)
+=========================== short test summary info ============================
+FAILED ::test_write_table_api_and_string_conversion - AssertionError: HelpFor...
+FAILED ::test_write_table_one_shot_iterables - AssertionError: HelpFormatter....
+FAILED ::test_write_table_rejects_mismatched_row - AssertionError: HelpFormat...
+FAILED ::test_write_table_empty_headers - AssertionError: HelpFormatter.write...
+FAILED ::test_write_table_headers_without_rows - AssertionError: HelpFormatte...
+FAILED ::test_write_table_ansi_alignment - AssertionError: HelpFormatter.writ...
+FAILED ::test_write_table_column_spacing - AssertionError: HelpFormatter.writ...
+FAILED ::test_write_table_wraps_last_column - AssertionError: HelpFormatter.w...
+FAILED ::test_write_table_single_column - AssertionError: HelpFormatter.write...
+FAILED ::test_write_table_subclass_write_override - AssertionError: HelpForma...
+10 failed, 3 passed in 0.04s

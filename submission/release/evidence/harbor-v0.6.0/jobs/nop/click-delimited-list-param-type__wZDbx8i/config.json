@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/packages/click-delimited-list-param-type",
+        "source": "packages"
+    },
+    "trial_name": "click-delimited-list-param-type__wZDbx8i",
+    "trials_dir": "/Users/mk/workspace/hackathon/innodata/artifacts/click-ready/harbor/jobs/nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "ca2b080f-26b5-4682-ab3a-f9eb61a0f889"
+}
