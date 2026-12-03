@@ -23,15 +23,16 @@ shows 16 campaigns with Codex ONLINE.
 | --- | --- | --- |
 | VM is up | `scripts/cloud.sh status` | `RUNNING  IP: 35.197.130.139` (if not: `scripts/cloud.sh up`) |
 | Codex is logged in | `scripts/cloud.sh ssh codex login status` | `Logged in using ChatGPT` |
-| Live view answers | open https://35-197-130-139.sslip.io | boot sequence, then the island; bottom of the left rail shows `CODEX ONLINE` |
+| Keep it awake while you record | `scripts/cloud.sh keepawake on` | `Keep-awake ON` (otherwise it sleeps after 30 quiet minutes) |
+| Live view answers | open https://factory-gate-592877787845.asia-southeast1.run.app (or factory.pixeltrendanalytics.com once DNS is live) | boot sequence, then the island; bottom of the left rail shows `CODEX ONLINE` |
 
-Record from the **public live URL**, not the `localhost:8765` tunnel. It is
-exactly what judges get (no login, redacted paths), and it needs no tunnel. The
-tunnel (`scripts/cloud.sh dash`) is only a fallback if the public URL is down.
+Record from the **public live URL** (the wake gate), not the `localhost:8765`
+tunnel. It is exactly what judges get (no login, redacted paths). The tunnel
+(`scripts/cloud.sh dash`) is only a fallback if the public URL is down.
 
 ### 2. Browser tabs, in this order
 
-1. https://35-197-130-139.sslip.io (live mission control)
+1. https://factory-gate-592877787845.asia-southeast1.run.app (live mission control; factory.pixeltrendanalytics.com once DNS is live)
 2. https://mk-tdev.github.io/coding-task-factory/ (landing page)
 3. https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html (evidence dashboard)
 4. Optional: a terminal on the VM, `scripts/cloud.sh ssh`, then `cd ~/innodata`
@@ -156,15 +157,18 @@ Optional cutaway: the terminal on the VM showing
 
 **Screen:** Back to mission control. Point at the vitals panel at the bottom of the
 left rail: CPU, memory, boot cost, `CODEX ONLINE`. Then show the landing page tab
-with the **live · open** card.
+with the **live · wakes on visit** card.
 
 **Say:**
-> "Heavy runs happen on a Google Cloud VM that starts on demand and shuts itself
-> down every night. Mission control is live and open for judges, and the full
-> replay is on GitHub Pages even when the VM is off."
+> "Heavy runs happen on a Google Cloud VM that sleeps when nobody is watching.
+> Opening the live link wakes it in about a minute and a half, so judges can always
+> reach mission control, and the full replay is on GitHub Pages even while it
+> sleeps."
 
-The nightly shutdown is switched **off** while you record. Turn it back on
-before publishing the video (see "After recording") so this line stays true.
+Optional 5-second cutaway for this line: the wake screen ("Runner asleep" →
+"ACCESS GRANTED"). To capture it, run `scripts/cloud.sh keepawake off` and
+`scripts/cloud.sh down` beforehand, then open the live link and record the whole
+wake (about 90 seconds) and trim it.
 
 ### 2:48–3:00 · Close (12 s)
 
@@ -225,7 +229,7 @@ segment, so narrate whatever happens. Say "live" only for this footage.
 
 | Symptom | Fix |
 | --- | --- |
-| Live URL doesn't load | `scripts/cloud.sh status`; if stopped, `scripts/cloud.sh up` and wait 1 minute |
+| Wake screen instead of mission control | the VM was asleep; wait about 90 seconds, or `scripts/cloud.sh up` beforehand |
 | Black canvas or frozen scene | hard reload (`⌘⇧R`); the 3D libraries load from jsdelivr |
 | Left rail shows `CODEX OFFLINE` | `scripts/cloud.sh ssh codex login status`; the reading refreshes within a minute of logging in |
 | Camera keeps moving while you hover | press `D` to turn the director camera off |
@@ -239,7 +243,9 @@ segment, so narrate whatever happens. Say "live" only for this footage.
    in `submission/demo/README.md` and the slides' results page. Your local
    `.gitignore` currently ignores `submission/`; use `git add -f` for that README
    or remove the line.
-3. Turn the nightly shutdown back on: `scripts/cloud.sh autostop` (stops daily at
-   23:00 Singapore time, never auto-starts).
-4. When you no longer need the live link: `scripts/cloud.sh down`. The GitHub
-   Pages snapshot stays up.
+3. Let the VM sleep again: `scripts/cloud.sh keepawake off` (it then powers off
+   after 30 quiet minutes and wakes when someone opens the live link). Turn the
+   nightly backstop back on too: `scripts/cloud.sh autostop` (stops daily at
+   23:00 Singapore time).
+4. To sleep it right away: `scripts/cloud.sh down`. The live link still works:
+   it wakes the VM on the next visit. The GitHub Pages snapshot stays up.

@@ -156,6 +156,93 @@ CADDY
     remote "$VM_USER@$(ip)" "cd ~/$REMOTE_DIR && python3 scripts/mission_control.py --root . --snapshot docs/mission-control.html"
     rsync -az -e "ssh -i $KEY -o UserKnownHostsFile=$KNOWN" "$VM_USER@$(ip):~/$REMOTE_DIR/docs/mission-control*.html" "$ROOT/docs/"
     echo "Updated docs/mission-control.html (3D) and docs/mission-control-classic.html. Commit and push to publish it on GitHub Pages." ;;
+  install-idle)
+    # scripts/cloud.sh install-idle [MINUTES]  the VM powers itself off after MINUTES (default 30) with no
+    # reviewer visits, unless a factory job, a Docker container or an SSH session is active, or keepawake is on.
+    need_running
+    minutes="${2:-${IDLE_MINUTES:-30}}"
+    remote "$VM_USER@$(ip)" "set -e
+      sudo tee /usr/local/bin/runner-idle-check >/dev/null <<'CHECK'
+#!/bin/bash
+# Power off after IDLE_MIN quiet minutes. Installed by scripts/cloud.sh install-idle.
+set -u
+IDLE_MIN=\${IDLE_MIN:-30}
+HOME_DIR=/home/$VM_USER
+now=\$(date +%s)
+boot=\$(( now - \$(cut -d. -f1 /proc/uptime) ))
+visit=\$(stat -c %Y \$HOME_DIR/.mission-control-last-visit 2>/dev/null || echo 0)
+last=\$(( visit > boot ? visit : boot ))
+idle=\$(( (now - last) / 60 ))
+busy=()
+[ -e \$HOME_DIR/.keep-awake ] && busy+=(keepawake)
+pgrep -f 'task_factory|record_campaign|agent_study|extend_release|verify-package|harbor run|pytest|codex exec' >/dev/null && busy+=(job)
+[ -n \"\$(docker ps -q 2>/dev/null)\" ] && busy+=(containers)
+[ \"\$(ss -Htn state established '( sport = :22 )' | wc -l)\" -gt 0 ] && busy+=(ssh)
+if [ \${#busy[@]} -gt 0 ]; then echo \"idle \${idle}m, busy: \${busy[*]}\"; exit 0; fi
+echo \"idle \${idle}m of \${IDLE_MIN}m\"
+if [ \$idle -ge \$IDLE_MIN ]; then logger -t runner-idle \"no visitors for \${idle}m, powering off\"; systemctl poweroff; fi
+CHECK
+      sudo chmod 755 /usr/local/bin/runner-idle-check
+      sudo tee /etc/systemd/system/runner-idle.service >/dev/null <<UNIT
+[Unit]
+Description=Power the runner off when nobody has visited for a while
+
+[Service]
+Type=oneshot
+Environment=IDLE_MIN=$minutes
+ExecStart=/usr/local/bin/runner-idle-check
+UNIT
+      sudo tee /etc/systemd/system/runner-idle.timer >/dev/null <<UNIT
+[Unit]
+Description=Check runner idleness every 2 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=2min
+
+[Install]
+WantedBy=timers.target
+UNIT
+      sudo systemctl daemon-reload && sudo systemctl enable --now runner-idle.timer >/dev/null 2>&1
+      sudo systemctl enable mission-control-public caddy docker >/dev/null 2>&1 || true
+      sudo systemctl start runner-idle.service; journalctl -u runner-idle.service -n 1 --no-pager -o cat"
+    echo "Idle sleep on: the VM powers off after $minutes quiet minutes (keepawake on to pause it)." ;;
+  keepawake)
+    # scripts/cloud.sh keepawake on|off  pause idle sleep, e.g. while recording or running long jobs by hand.
+    need_running
+    case "${2:-}" in
+      on) remote "$VM_USER@$(ip)" 'touch ~/.keep-awake' && echo "Keep-awake ON: idle sleep paused (the nightly stop still applies)." ;;
+      off) remote "$VM_USER@$(ip)" 'rm -f ~/.keep-awake' && echo "Keep-awake OFF: the VM sleeps after quiet minutes again." ;;
+      *) remote "$VM_USER@$(ip)" '[ -e ~/.keep-awake ] && echo "keep-awake: on" || echo "keep-awake: off"; sudo /usr/local/bin/runner-idle-check | sed "s/^/now: /"' ;;
+    esac ;;
+  install-gate)
+    # Cloud Run wake gate (gate/): always reachable, starts the VM for visitors, then proxies to it.
+    sa="ctf-gate@$GCP_PROJECT.iam.gserviceaccount.com"; role="projects/$GCP_PROJECT/roles/ctfGateWaker"
+    gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project "$GCP_PROJECT" >/dev/null
+    gcloud iam service-accounts describe "$sa" --project "$GCP_PROJECT" >/dev/null 2>&1 ||
+      gcloud iam service-accounts create ctf-gate --project "$GCP_PROJECT" --display-name "Wake gate: may only get and start ctf-runner" >/dev/null
+    gcloud iam roles describe ctfGateWaker --project "$GCP_PROJECT" >/dev/null 2>&1 ||
+      gcloud iam roles create ctfGateWaker --project "$GCP_PROJECT" --title "Wake gate" \
+        --permissions compute.instances.get,compute.instances.start,compute.instances.resume --quiet >/dev/null
+    gcloud compute instances add-iam-policy-binding "$VM_NAME" "${G[@]}" --member "serviceAccount:$sa" --role "$role" --quiet >/dev/null
+    # The image builds under its own account, so the default compute account (the VM's) gains nothing.
+    builder="ctf-gate-builder@$GCP_PROJECT.iam.gserviceaccount.com"
+    gcloud iam service-accounts describe "$builder" --project "$GCP_PROJECT" >/dev/null 2>&1 || {
+      gcloud iam service-accounts create ctf-gate-builder --project "$GCP_PROJECT" --display-name "Builds the wake gate image" >/dev/null
+      gcloud projects add-iam-policy-binding "$GCP_PROJECT" --member "serviceAccount:$builder" --role roles/run.builder --condition=None --quiet >/dev/null; }
+    gcloud run deploy "${GATE_SERVICE:-factory-gate}" --project "$GCP_PROJECT" --region "$REGION" --source "$ROOT/gate" \
+      --service-account "$sa" --build-service-account "projects/$GCP_PROJECT/serviceAccounts/$builder" --allow-unauthenticated --min-instances 0 --max-instances 2 --memory 256Mi --cpu 1 \
+      --set-env-vars "GATE_PROJECT=$GCP_PROJECT,GATE_ZONE=$GCP_ZONE,GATE_INSTANCE=$VM_NAME,GATE_UPSTREAM=https://$(demo_host),GATE_SNAPSHOT_URL=https://${PAGES_URL:-}/docs/mission-control.html" \
+      --quiet
+    echo "Gate: $(gcloud run services describe "${GATE_SERVICE:-factory-gate}" --project "$GCP_PROJECT" --region "$REGION" --format='value(status.url)')" ;;
+  map-domain)
+    # scripts/cloud.sh map-domain factory.example.com  point a custom domain at the gate (domain must be verified).
+    domain="${2:-${GATE_DOMAIN:?give a domain}}"
+    gcloud beta run domain-mappings describe --domain "$domain" --project "$GCP_PROJECT" --region "$REGION" >/dev/null 2>&1 ||
+      gcloud beta run domain-mappings create --service "${GATE_SERVICE:-factory-gate}" --domain "$domain" --project "$GCP_PROJECT" --region "$REGION" --quiet
+    echo "DNS records to add at your DNS host:"
+    gcloud beta run domain-mappings describe --domain "$domain" --project "$GCP_PROJECT" --region "$REGION" \
+      --format='table(status.resourceRecords[].type,status.resourceRecords[].name,status.resourceRecords[].rrdata)' ;;
   demo)
     echo "Static (always on):  https://${PAGES_URL:-<user>.github.io/<repo>}/"
     if [[ "${DEMO_AUTH:-off}" == on ]]; then echo "Live (while the VM runs): https://$(demo_host)  user: ${DEMO_USER:-judge}  password: ${DEMO_PASSWORD:-<run install-demo>}"
@@ -176,6 +263,10 @@ Usage: scripts/cloud.sh COMMAND
   install-demo       password-protected live mission control over HTTPS (once)
   snapshot           refresh docs/mission-control.html (static page for GitHub Pages)
   demo               print the demo links and login
+  install-gate       deploy the Cloud Run wake gate (always-on link that wakes the VM)
+  map-domain DOMAIN  point a custom domain (e.g. factory.example.com) at the gate
+  install-idle [MIN] power the VM off after MIN quiet minutes (default 30)
+  keepawake on|off   pause or resume idle sleep (no argument: show state)
 HELP
     ;;
 esac

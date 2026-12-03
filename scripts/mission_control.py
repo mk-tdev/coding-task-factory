@@ -286,8 +286,34 @@ def scene_page():
         return PAGE  # fall back to the classic board
 
 
+VISIT_FILE = Path.home() / ".mission-control-last-visit"
+_last_mark = 0.0
+
+
+def mark_visit():
+    """Record reviewer activity for the VM's idle-sleep check (throttled to one write per 20 s)."""
+    global _last_mark
+    now = time.time()
+    if now - _last_mark >= 20:
+        _last_mark = now
+        try:
+            VISIT_FILE.touch()
+        except OSError:
+            pass
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == "/healthz":  # the wake gate's readiness probe; not a visit
+            body, content_type = b"ok", "text/plain"
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if PUBLIC:
+            mark_visit()
         if self.path.startswith("/api/state"):
             # Public demo: everyone shares one snapshot every 3 s, so visitors cannot load the VM.
             state = cached("public-snapshot", 3, snapshot) if PUBLIC else snapshot()

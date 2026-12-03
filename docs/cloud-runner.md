@@ -239,7 +239,14 @@ There are two public entry points. Neither exposes SSH or the private tunnel vie
 | Link | Always on? | What it is |
 | --- | --- | --- |
 | `https://<user>.github.io/<repo>/` (GitHub Pages) | Yes | Demo hub, evidence dashboard and a static mission control snapshot |
-| `https://<vm-ip-with-dashes>.sslip.io` | While the VM runs | Live mission control, open to anyone (read-only) |
+| `https://factory.<your-domain>` (wake gate on Cloud Run) | Yes, wakes the VM on visit | Live mission control, open to anyone (read-only) |
+
+The VM is **asleep by default**. A visitor to the gate sees a terminal-style
+"runner asleep, waking it" screen; the page asks the gate to start the VM, shows
+the real boot progress, and hands over to mission control on the same address
+after about 90 seconds. The VM powers itself off again after 30 minutes without
+visitors. The raw `https://<vm-ip-with-dashes>.sslip.io` link still works while
+the VM is up, but share the gate's address instead.
 
 Both public views are **redacted**: home paths, e-mail addresses and token-like
 strings are removed, and Codex shows only logged-in yes/no. The private tunnel
@@ -273,6 +280,53 @@ a login instead, set `DEMO_AUTH=on` in `.env.cloud` and re-run `install-demo`
 (it generates `DEMO_USER`/`DEMO_PASSWORD` there).
 
 To take the live view down: `gcloud compute instances remove-tags ctf-runner --tags demo-web`.
+
+### Wake on visit (once)
+
+```bash
+scripts/cloud.sh install-idle 30     # VM powers off after 30 quiet minutes
+scripts/cloud.sh install-gate        # deploy the Cloud Run gate; prints its URL
+scripts/cloud.sh map-domain factory.example.com   # after verifying the domain (below)
+```
+
+**How it works**
+
+- `gate/` is a small standard-library Python service on Cloud Run
+  (`factory-gate`, scales to zero, free tier). It runs as `ctf-gate`, a service
+  account with a custom role (`ctfGateWaker`) that may only get, start and resume
+  this one instance. Its image builds under its own account (`ctf-gate-builder`),
+  so the VM's default account gains nothing.
+- While the runner is ready (`/healthz` answers), the gate proxies every request to
+  it. Otherwise browsers get the wake page and API calls get `503`.
+- Only the wake page's script starts the VM (`POST /__gate/wake`, at most once per
+  20 s), so crawlers fetching the link wake nothing.
+- `runner-idle.timer` checks every 2 minutes. The public mission control touches
+  `~/.mission-control-last-visit` on each visitor request (not on the gate's health
+  probe), and the scene stops polling while its tab is hidden, so a forgotten
+  background tab does not keep the VM awake. The check never powers off while a
+  factory job, a Docker container or an SSH session (including the `dash` tunnel)
+  is active.
+- `scripts/cloud.sh keepawake on` pauses idle sleep (for recording or manual
+  work); `keepawake off` resumes it; `keepawake` alone shows the current state.
+  The nightly 23:00 stop (`autostop`) remains a backstop.
+
+**Custom domain.** Cloud Run needs proof that you own the domain, once:
+
+1. `gcloud domains verify example.com` opens Google Search Console. Sign in with the
+   same Google account as `GCP_ACCOUNT`, choose the **Domain** property, and copy
+   the `google-site-verification=...` TXT value.
+2. At your DNS host, add a **TXT** record: name `@`, value the string above. Click
+   **Verify** in Search Console (DNS can take a few minutes).
+3. `scripts/cloud.sh map-domain factory.example.com` prints the record to add,
+   normally a **CNAME** with name `factory` and target `ghs.googlehosted.com.`
+4. Google issues the HTTPS certificate automatically, usually within 15–60 minutes
+   of the CNAME going live.
+
+**Cost.** The gate costs nothing while idle (scale to zero, free-tier requests).
+The VM bills about $0.15/hour only while awake. While asleep you pay for its disk
+and for the reserved `demo-ip` address (about $0.01/hour). The gate reaches the
+VM through that address's `sslip.io` name; to save it, release `demo-ip` and
+redeploy the gate with an upstream that follows the VM's ephemeral IP.
 
 ---
 

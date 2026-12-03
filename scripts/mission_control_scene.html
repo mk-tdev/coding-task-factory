@@ -1008,9 +1008,14 @@ function ingest(d) {
   syncButtons();
 }
 async function poll() {
+  // Hidden tabs don't poll, so a forgotten tab can't keep the cloud runner awake.
+  if (document.hidden) return;
   try { ingest(await (await fetch("api/state", { cache: "no-store" })).json()); } catch (_) {}
   if (!SNAP && Date.now() - lastOk > 15000) { $("dot").className = "dot stale"; $("mode").textContent = "uplink lost"; }
+  // Behind the wake gate: if the runner went to sleep, reload so the gate's wake screen takes over.
+  if (!SNAP && lastOk && Date.now() - lastOk > 30000) location.reload();
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !SNAP) poll(); });
 setInterval(() => { $("clock").textContent = SNAP ? new Date(SNAP.time * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
   : new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); }, 1000);
 if (SNAP) ingest(SNAP); else { poll(); setInterval(poll, 5000); }
