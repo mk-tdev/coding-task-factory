@@ -1,0 +1,41 @@
+{
+  "export_image": "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "image": "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "limits": {
+    "command_seconds": 120.0,
+    "max_cost_usd": 5.0,
+    "max_elapsed_seconds": 2700.0,
+    "max_model_calls": 12,
+    "max_repair_cycles_per_task": 1,
+    "max_validation_attempts": 2,
+    "schema_version": "1"
+  },
+  "name": "click-utils-trial",
+  "provider": "codex",
+  "provider_settings": "codex.json",
+  "repositories": [
+    {
+      "path": "../artifacts/click-vm/retained-base",
+      "repository_id": "click",
+      "schema_version": "1",
+      "tree_sha256": "d1b0e07d55f21f08fa4549f5c67d00f5d297604a0870adce7c6adc21b1834b83"
+    }
+  ],
+  "schema_version": "1",
+  "tasks": [
+    {
+      "brief": "Add `click.utils.shorten_path(path, max_width=40, *, sep=None)`, a display helper that shortens a filesystem path for terminal messages by replacing a middle run of whole path components with `...`. It must accept `str` and `os.PathLike` values, return the path unchanged (as a `str`, via `os.fspath`) when its visible width already fits within `max_width`, and otherwise keep the first component (including a leading root or drive anchor) and as many trailing components as fit, always keeping the final component even when it alone exceeds the width. Elision must happen only at separator boundaries; `sep` defaults to `os.sep` and, when given, must be the only separator recognised. Width must be measured as visible terminal width, so ANSI styling does not count. Raise `ValueError` when `max_width` is less than 1. The result must never contain two adjacent ellipses, must not elide when doing so would not make the result shorter, and must not touch the filesystem. Export the function from the top-level `click` package. Compatibility requirements: preserve `format_filename`, `echo`, `make_str`, and every existing public name in `click.utils` and `click`; support Python 3.10. The solver may edit only `src/click/utils.py` and `src/click/__init__.py`; do not edit tests, documentation, factory artifacts, or graders.",
+      "context_paths": [
+        "src/click/utils.py",
+        "src/click/__init__.py",
+        "src/click/_compat.py",
+        "tests/test_utils.py"
+      ],
+      "name": "shorten-path-display",
+      "repository_id": "click",
+      "schema_version": "1",
+      "seed_parent": null
+    }
+  ],
+  "verify_harbor": true
+}
