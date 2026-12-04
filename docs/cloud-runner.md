@@ -25,9 +25,9 @@ git-ignored. Everything below uses those names.
 | 100 GB balanced disk, always | about $10 per month |
 | Stopped VM | disk only |
 
-Stop the VM whenever nothing is running (`scripts/cloud.sh down`). As a safety
-net it also **stops itself every day at 23:00 Singapore time** (step 9) and never
-starts on its own. With the $300 trial credit that leaves room for well over a
+The VM **sleeps by default**: it powers itself off after 30 minutes with no
+visitors and no active job ("Wake on visit" below), and only starts when someone
+opens the live app link or you run `scripts/cloud.sh up`. With the $300 trial credit that leaves room for well over a
 month of normal use.
 
 ---
@@ -128,7 +128,11 @@ scripts/cloud.sh install-dashboard
 This installs a systemd service that starts on boot and listens on
 `127.0.0.1:8765` on the VM only. It is not reachable from the internet.
 
-### 9. Stop the VM automatically every night
+### 9. Optional: stop the VM at a fixed time every night
+
+Not used in the current setup: idle sleep (`install-idle`) already powers the VM
+off after 30 quiet minutes, and a fixed nightly stop could cut off a reviewer.
+Use this only without the wake gate.
 
 ```bash
 scripts/cloud.sh autostop            # daily stop at 23:00 Asia/Singapore
@@ -186,7 +190,7 @@ scripts/cloud.sh job study 'CODEX_FORCE_AUTH_JSON=1 uv run python scripts/agent_
 ```bash
 scripts/cloud.sh pull                         # release, docs, research, artifacts
 scripts/cloud.sh pull submission/release      # or just one path
-scripts/cloud.sh down                         # stop billing for compute (23:00 auto-stop is the backstop)
+scripts/cloud.sh down                         # sleep now (it also sleeps by itself after 30 quiet minutes)
 ```
 
 ---
@@ -308,7 +312,8 @@ scripts/cloud.sh map-domain factory.example.com   # after verifying the domain (
   is active.
 - `scripts/cloud.sh keepawake on` pauses idle sleep (for recording or manual
   work); `keepawake off` resumes it; `keepawake` alone shows the current state.
-  The nightly 23:00 stop (`autostop`) remains a backstop.
+  There is deliberately no fixed nightly stop, so reviewers in any time zone can
+  wake it.
 
 **Custom domain.** Cloud Run needs proof that you own the domain, once:
 
@@ -342,8 +347,8 @@ redeploy the gate with an upstream that follows the VM's ephemeral IP.
 | `docker: permission denied` in a new shell | Log out and back in (the `docker` group applies to new sessions) |
 | Codex calls fail on the VM | `scripts/cloud.sh ssh codex login status`, then log in again |
 | Live demo link times out | The VM is stopped (`scripts/cloud.sh up`); Caddy and the service start on boot |
-| VM stopped by itself at night | Expected: the 23:00 auto-stop. `scripts/cloud.sh up` |
-| Need an overnight run | `scripts/cloud.sh autostop 6` for that night, then `scripts/cloud.sh autostop` to restore 23:00 |
+| VM stopped by itself | Expected: idle sleep after 30 quiet minutes. Open the live link or `scripts/cloud.sh up` |
+| Need a long run you won't watch | Jobs keep it awake automatically; for manual work use `scripts/cloud.sh keepawake on`, then `off` |
 
 ## Clean up after the hackathon
 

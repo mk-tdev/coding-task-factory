@@ -244,8 +244,8 @@ segment, so narrate whatever happens. Say "live" only for this footage.
    `.gitignore` currently ignores `submission/`; use `git add -f` for that README
    or remove the line.
 3. Let the VM sleep again: `scripts/cloud.sh keepawake off` (it then powers off
-   after 30 quiet minutes and wakes when someone opens the live link). Turn the
-   nightly backstop back on too: `scripts/cloud.sh autostop` (stops daily at
-   23:00 Singapore time).
+   after 30 quiet minutes and wakes when someone opens the live link). Don't
+   re-enable the nightly `autostop`: it could stop the VM while a reviewer is
+   using it.
 4. To sleep it right away: `scripts/cloud.sh down`. The live link still works:
    it wakes the VM on the next visit. The GitHub Pages snapshot stays up.
