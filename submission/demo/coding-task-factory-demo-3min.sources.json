@@ -1,0 +1,225 @@
+{
+  "duration_seconds": 180,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "recorded_date": "2026-12-03",
+  "voice": "en-US-AndrewNeural (generic synthesized narration)",
+  "editing": "Actual browser footage; compressed recorded replay, no new campaign claimed. Cuts and short fades. Captions burned in; SRT supplied separately. Voice normalized to -16 LUFS, -1.5 dBTP target.",
+  "git_commit": "f397bbd312cc5d9a8c545455ebde35ddd1b996f3",
+  "chapters": [
+    {
+      "id": "01-hook",
+      "duration": 15,
+      "title": "Real repository. Verified tasks.",
+      "label": "CODING TASK FACTORY",
+      "text": "This is Coding Task Factory. It turns a real open source repository into verified coding tasks for AI agents. Every task is generated, challenged, and checked, with the evidence available for review.",
+      "voice_speed_factor": 0.9547058823529412
+    },
+    {
+      "id": "02-pipeline",
+      "duration": 20,
+      "title": "A task must earn acceptance",
+      "label": "THE PIPELINE",
+      "text": "A benchmark task can look convincing while its tests reward a shortcut. We pin Click eight point five point one at a single commit. Codex writes a contract, a reference patch, and hidden tests in separate steps. Then nine acceptance gates challenge the result.",
+      "voice_speed_factor": 0.8129032258064515
+    },
+    {
+      "id": "03-campaign",
+      "duration": 35,
+      "title": "Generate. Challenge. Repair.",
+      "label": "RECORDED CAMPAIGN \u00b7 COMPRESSED REPLAY",
+      "text": "This is a replay of a recorded campaign. Each beam represents a model call at its actual stage. The gates check a healthy baseline, a genuine missing feature, independent solutions, and deliberately broken patches. In this campaign, one test was wrong. A bounded diagnosis repaired the test, and the factory accepted aligned, ANSI aware help tables. A second proposal failed because its tests passed even without the feature. The factory rejected it.",
+      "voice_speed_factor": 0.8185714285714286
+    },
+    {
+      "id": "04-refusal",
+      "duration": 25,
+      "title": "Refusal is part of the product",
+      "label": "RECORDED CAMPAIGN \u00b7 HUMAN REVIEW",
+      "text": "The factory also knows when to stop. In this earlier campaign, the brief and the tests contradicted each other. Instead of quietly changing the contract, it marked the work for human review. The original attempts remain in the evidence. Bounded repair means a limited recovery budget, with failed attempts preserved.",
+      "voice_speed_factor": 0.7810169491525423
+    },
+    {
+      "id": "05-proof",
+      "duration": 30,
+      "title": "Six tasks. Inspectable evidence.",
+      "label": "RELEASE VALIDATION",
+      "text": "The release contains six feature tasks across four Click subsystems. Each exports as a standard Harbor package, with instructions, an environment, tests, and a reference solution. Doing nothing scores zero. The reference scores one. All twelve Harbor trials behaved as expected. Across one hundred and fourteen isolated observations, the tests caught all twenty one fault variants.",
+      "voice_speed_factor": 0.803076923076923
+    },
+    {
+      "id": "06-agents",
+      "duration": 25,
+      "title": "Solvability, measured honestly",
+      "label": "CODEX AGENT STUDY",
+      "text": "We then asked a real coding agent to solve the tasks. Codex solved eighteen of eighteen final trials, three per task. An earlier run earned point nine partial credit, prompting a clearer instruction. The same model family generated and solved these tasks, so we report solvability, rather than independent difficulty.",
+      "voice_speed_factor": 0.8145762711864406
+    },
+    {
+      "id": "07-cloud",
+      "duration": 18,
+      "title": "Cloud compute when it is needed",
+      "label": "LIVE MISSION CONTROL",
+      "text": "Heavy runs happen on a Google Cloud virtual machine. It sleeps when idle, and the public link wakes it on a visit. Mission control shows the runner's current vitals. An always available snapshot and the evidence dashboard remain on GitHub Pages.",
+      "voice_speed_factor": 0.866024096385542
+    },
+    {
+      "id": "08-close",
+      "duration": 12,
+      "title": "Every decision on the record.",
+      "label": "PIXELTRENDANALYTICS",
+      "text": "Real repository in. Verified tasks out. With every decision on the record. Explore the code, tasks, and evidence at the link on screen. Coding Task Factory, by PixelTrendAnalytics.",
+      "voice_speed_factor": 1.1411320754716983
+    }
+  ],
+  "edit": [
+    {
+      "file": "hook.webm",
+      "start": 3,
+      "duration": 15,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "Release, cinema mode"
+    },
+    {
+      "file": "pipeline-correct.webm",
+      "start": 0.3,
+      "duration": 20,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "Paused campaign overview"
+    },
+    {
+      "file": "campaign.webm",
+      "start": 0.3,
+      "duration": 35,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "click-extension-revised replay, 1x, paused at settle"
+    },
+    {
+      "file": "refusal.webm",
+      "start": 0.3,
+      "duration": 25,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "click-extension replay, 2x, paused at needs-review"
+    },
+    {
+      "file": "release-cloud.webm",
+      "start": 0.3,
+      "duration": 8,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "Six-task release"
+    },
+    {
+      "file": "dashboard.webm",
+      "start": 0.3,
+      "duration": 11,
+      "source": "https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html",
+      "view": "Release collection"
+    },
+    {
+      "file": "package-proof-card.png",
+      "duration": 11,
+      "source": "submission/release/tasks/click-helpformatter-write-table/ and submission/release/evidence/summary.json",
+      "view": "Editorial package tree and validation totals from actual release files"
+    },
+    {
+      "file": "agents-table.webm",
+      "start": 0.3,
+      "duration": 11,
+      "source": "https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html",
+      "view": "Six per-task agent results"
+    },
+    {
+      "file": "agent-study-card.png",
+      "duration": 14,
+      "source": "submission/release/evidence/agent-study",
+      "view": "Editorial graphic from stored evidence"
+    },
+    {
+      "file": "release-cloud.webm",
+      "start": 10,
+      "duration": 10,
+      "source": "https://factory-gate-592877787845.asia-southeast1.run.app/",
+      "view": "Actual cloud telemetry during replay"
+    },
+    {
+      "file": "hub.webm",
+      "start": 0.3,
+      "duration": 8,
+      "source": "https://mk-tdev.github.io/coding-task-factory/",
+      "view": "Public hub and wake-on-visit link"
+    },
+    {
+      "file": "endcard.png",
+      "duration": 12,
+      "source": "submission/release/evidence/summary.json",
+      "view": "Editorial closing card"
+    }
+  ],
+  "audio_input_measurement": {
+    "input_i": "-20.21",
+    "input_tp": "-6.12",
+    "input_lra": "3.20",
+    "input_thresh": "-30.57",
+    "output_i": "-16.01",
+    "output_tp": "-1.50",
+    "output_lra": "3.30",
+    "output_thresh": "-26.40",
+    "normalization_type": "dynamic",
+    "target_offset": "0.01"
+  },
+  "evidence": {
+    "file": "submission/release/evidence/summary.json",
+    "sha256": "6282846aab963ea1aae3fcf984ef432dd2d4649414e33971b89bd37a638a4fcc"
+  },
+  "sources": [
+    {
+      "file": "hook.webm",
+      "sha256": "2fd95cf092bced2c53f10100cdf3ada39e52ee11863743c302eca89a6f331380"
+    },
+    {
+      "file": "pipeline-correct.webm",
+      "sha256": "574d5ad99f34085ca7c637d0b83edff0ad2fc81b45402e90946d90ab3e94f265"
+    },
+    {
+      "file": "campaign.webm",
+      "sha256": "ff0009749a398645d457f33901c7ccd5daae5cd971fd449219288144c85d9236"
+    },
+    {
+      "file": "refusal.webm",
+      "sha256": "e7f2645fa92e38b42a911466b0f77616d5ee8fd88b7113d8a5d18583fab55316"
+    },
+    {
+      "file": "release-cloud.webm",
+      "sha256": "8a787207de33d82faaf5f8d1ef8e81a59bbc0eef9ae9da63ce9755ae6d7dc656"
+    },
+    {
+      "file": "dashboard.webm",
+      "sha256": "8df91bf75ae948ba0f864021d77f5af3067ce0a2d96e55e13fb74ed960572990"
+    },
+    {
+      "file": "package-proof-card.png",
+      "sha256": "8ea240eb27f8ff244fe9a4af7bafdc78bcb0b085a5eead5f471e3417c11dfac1"
+    },
+    {
+      "file": "agents-table.webm",
+      "sha256": "9f9b49dff7412005ed996f75a2d87d42840042aac5496669c564a05b3a6e66de"
+    },
+    {
+      "file": "agent-study-card.png",
+      "sha256": "b49ce81cf8c6afc2e8a987e1253ed657bc3e7db2e6a531fbb8bc987ec51cd575"
+    },
+    {
+      "file": "release-cloud.webm",
+      "sha256": "8a787207de33d82faaf5f8d1ef8e81a59bbc0eef9ae9da63ce9755ae6d7dc656"
+    },
+    {
+      "file": "hub.webm",
+      "sha256": "13600a497295b4dce4748ac5fffaf45293326f37ff99a44a39fa912ba18bcbc6"
+    },
+    {
+      "file": "endcard.png",
+      "sha256": "53529e7ab41789fc1fcc5299400879631eb5f8e834a475d41877083fc7b0985c"
+    }
+  ],
+  "video_sha256": "6006da9c2fc7ba8fe11e9479d513b94639279e85adde3a98e97b709c0ecc3ab3"
+}

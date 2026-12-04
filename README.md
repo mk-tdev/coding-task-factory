@@ -8,6 +8,8 @@ tasks, writes a contract, reference patch and independent tests, attacks those
 tests with fault variants, and exports only accepted tasks as **Harbor 0.25.0**
 packages.
 
+**[Watch the 3-minute demo](https://youtu.be/u4Z0p24rUGY)** · **[Live app](https://factory-gate-592877787845.asia-southeast1.run.app)** (wakes in about 90 s) · **[Demo hub](https://mk-tdev.github.io/coding-task-factory/)**
+
 | Result | Value |
 | --- | --- |
 | Task packages | 6 Click feature tasks (4 subsystems) in [`submission/release/tasks`](submission/release/tasks) |

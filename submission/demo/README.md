@@ -84,8 +84,26 @@ Details: [docs/cloud-runner.md](../../docs/cloud-runner.md#sharing-the-demo).
 
 ## Demo video
 
-The 3-minute video follows [docs/demo-video-script.md](../../docs/demo-video-script.md).
-Link: *added after recording.*
+**[Watch the 3-minute demo on YouTube](https://youtu.be/u4Z0p24rUGY)**
+
+The current submission video is exactly **3:00**, **1920×1080 at 30 fps**, with
+English narration, captions, chapter titles and a PixelTrendAnalytics closing
+card. It covers the pipeline, the accepted/rejected extension campaign, human
+review, the six-task release, Harbor checks, the agent study and cloud operation.
+
+It uses actual captures of the public app and evidence dashboard. Campaigns are
+explicitly labeled as **recorded, compressed replay**. The package and agent-study
+graphics are derived from the release files. The generic voice is synthesized;
+there is no impersonation or fabricated execution output. The older release recording
+below remains available.
+
+- [English captions](coding-task-factory-demo-3min.en.srt) (also burned into the video).
+- [Narration transcript](coding-task-factory-demo-3min.transcript.md).
+- [Sources, chapter timings and SHA-256](coding-task-factory-demo-3min.sources.json).
+- [Production notes and rebuild commands](production/README.md).
+
+The original storyboard is [docs/demo-video-script.md](../../docs/demo-video-script.md);
+the exact recorded narration is in the transcript above.
 
 ---
 

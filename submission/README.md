@@ -13,7 +13,8 @@
 | Validation, failures and model traces | [Evidence](release/evidence) · [Summary](release/evidence/summary.json) |
 | Official-template slides | [PowerPoint](slides/PixelTrendAnalytics-Coding-Task-Factory.pptx) · [PDF](slides/PixelTrendAnalytics-Coding-Task-Factory.pdf) |
 | Editable slide deck | [Google Slides](https://docs.google.com/presentation/d/1yf_Q5B4uPIftFpC01ZKhuRuEqAg9D52Ybbyx1T3YjNM/edit) |
-| End-to-end walkthrough | [MP4 recording](https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.mp4) · [Original terminal output](demo/coding-task-factory-demo.cast) |
+| Current 3-minute demo | [Watch on YouTube](https://youtu.be/u4Z0p24rUGY) · [Captions](demo/coding-task-factory-demo-3min.en.srt) · [Video details](demo/README.md#demo-video) |
+| Archived CLI walkthrough | [Original MP4](https://github.com/mk-tdev/coding-task-factory/releases/download/v0.6.0/coding-task-factory-demo.mp4) · [Original terminal output](demo/coding-task-factory-demo.cast) |
 | Technical explanation and commands | [Runbook](../docs/submission-runbook.md) |
 | Task catalogue and variation | [Six tasks compared](../docs/tasks.md) · [Evidence dashboard](../docs/dashboard.html) |
 | Real coding-agent results | [Agent study](release/evidence/agent-study) |
@@ -32,7 +33,7 @@ All tasks start from pristine Click 8.5.1, commit
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause. Native baseline:
 2,434 passed, 24 skipped, one expected failure; 31,000 stress tests deselected by upstream default. Execution uses Python 3.12 Linux containers; skipped/deselected cases are not counted as passing tests.
 
-The video contains actual recorded CLI output; idle waits are shortened. Its timing/source sidecars preserve the link to original recordings. The deck retains all 11 organizer-template slides, with editable diagrams and the supplied team identity.
+The current three-minute video uses actual public app captures, explicitly labeled recorded campaign replay, release evidence graphics, synthesized English narration and captions. Its sources sidecar records chapter timings and checksums. It is published on [YouTube](https://youtu.be/u4Z0p24rUGY). The archived CLI walkthrough retains its original timing/source sidecars. The deck retains all 11 organizer-template slides, with editable diagrams and the supplied team identity.
 
 ## Review without model credentials
 

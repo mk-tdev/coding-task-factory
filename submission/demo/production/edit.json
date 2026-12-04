@@ -1,0 +1,14 @@
+[
+  {"file":"hook.webm","start":3,"duration":15,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"Release, cinema mode"},
+  {"file":"pipeline-correct.webm","start":0.3,"duration":20,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"Paused campaign overview"},
+  {"file":"campaign.webm","start":0.3,"duration":35,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"click-extension-revised replay, 1x, paused at settle"},
+  {"file":"refusal.webm","start":0.3,"duration":25,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"click-extension replay, 2x, paused at needs-review"},
+  {"file":"release-cloud.webm","start":0.3,"duration":8,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"Six-task release"},
+  {"file":"dashboard.webm","start":0.3,"duration":11,"source":"https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html","view":"Release collection"},
+  {"file":"package-proof-card.png","duration":11,"source":"submission/release/tasks/click-helpformatter-write-table/ and submission/release/evidence/summary.json","view":"Editorial package tree and validation totals from actual release files"},
+  {"file":"agents-table.webm","start":0.3,"duration":11,"source":"https://mk-tdev.github.io/coding-task-factory/docs/dashboard.html","view":"Six per-task agent results"},
+  {"file":"agent-study-card.png","duration":14,"source":"submission/release/evidence/agent-study","view":"Editorial graphic from stored evidence"},
+  {"file":"release-cloud.webm","start":10,"duration":10,"source":"https://factory-gate-592877787845.asia-southeast1.run.app/","view":"Actual cloud telemetry during replay"},
+  {"file":"hub.webm","start":0.3,"duration":8,"source":"https://mk-tdev.github.io/coding-task-factory/","view":"Public hub and wake-on-visit link"},
+  {"file":"endcard.png","duration":12,"source":"submission/release/evidence/summary.json","view":"Editorial closing card"}
+]

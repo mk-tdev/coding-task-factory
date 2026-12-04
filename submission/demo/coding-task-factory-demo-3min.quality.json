@@ -1,0 +1,20 @@
+{
+  "duration_seconds": 180.0,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 5400,
+  "video_codec": "h264",
+  "pixel_format": "yuv420p",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "audio_loudness_lufs": -16.01,
+  "audio_true_peak_dbtp": -1.91,
+  "caption_cues": 48,
+  "captions": "Burned in; separate SRT. All cues within 180 seconds, no overlaps; exact narration text.",
+  "bytes": 111043357,
+  "sha256": "6006da9c2fc7ba8fe11e9479d513b94639279e85adde3a98e97b709c0ecc3ab3",
+  "full_video_audio_decode": "passed; no errors",
+  "visual_review": "Opening, pipeline, campaign, refusal, evidence, agent study, cloud and closing checked; full-resolution representative frames inspected."
+}
